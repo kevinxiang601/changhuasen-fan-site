@@ -6,6 +6,10 @@ import {
   animateSpatialFoldIn,
   attach3DTilt,
   radialThemeTransition,
+  initLivingCanvas,
+  setLivingMotif,
+  setLivingPaused,
+  renderThemeStickers,
   initDynamicIsland,
   islandNotify,
   updateIslandCountdown,
@@ -203,8 +207,119 @@ function extractClientTags(text) {
   return hit.length ? hit : ['常华森'];
 }
 
+const CLIENT_HTML_ENTITIES = {
+  nbsp: ' ',
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  apos: "'",
+  ldquo: '“',
+  rdquo: '”',
+  lsquo: '‘',
+  rsquo: '’',
+  mdash: '—',
+  ndash: '–',
+  hellip: '…',
+  middot: '·',
+  ensp: ' ',
+  emsp: ' ',
+  thinsp: ' ',
+};
+
+function decodeHtmlEntitiesClient(str = '') {
+  let out = String(str);
+  for (let pass = 0; pass < 2; pass++) {
+    out = out
+      .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+        const cp = parseInt(hex, 16);
+        return Number.isFinite(cp) ? String.fromCodePoint(cp) : ' ';
+      })
+      .replace(/&#(\d+);/g, (_, dec) => {
+        const cp = parseInt(dec, 10);
+        return Number.isFinite(cp) ? String.fromCodePoint(cp) : ' ';
+      })
+      .replace(/&([a-z]+);/gi, (m, name) => CLIENT_HTML_ENTITIES[name.toLowerCase()] ?? m);
+  }
+  return out.replace(/\u00a0/g, ' ');
+}
+
 function stripHtmlClient(s = '') {
-  return String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return decodeHtmlEntitiesClient(String(s))
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\u00a0/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function isSummaryDuplicateClient(title = '', summary = '') {
+  const t = stripHtmlClient(title).replace(/[^\u4e00-\u9fa5a-z0-9]/gi, '').toLowerCase();
+  const s = stripHtmlClient(summary).replace(/[^\u4e00-\u9fa5a-z0-9]/gi, '').toLowerCase();
+  if (!s || s.length < 22) return true;
+  if (s === t) return true;
+  const prefix = t.slice(0, Math.min(18, t.length));
+  if (prefix.length >= 8 && s.includes(prefix) && s.length - t.length < 24) return true;
+  return false;
+}
+
+function unwrapBingUrlClient(rawUrl = '') {
+  try {
+    const u = new URL(rawUrl);
+    if (u.hostname.includes('bing.com') && u.searchParams.get('url')) {
+      return u.searchParams.get('url');
+    }
+  } catch {}
+  return rawUrl;
+}
+
+async function fetchRealArticleExcerptClient(url, title) {
+  const targetUrl = unwrapBingUrlClient(url);
+  if (!targetUrl || /news\.google\.com\/rss\/articles\//i.test(targetUrl)) return '';
+  const ac = new AbortController();
+  const timer = setTimeout(() => ac.abort(), 4500);
+  try {
+    const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`, { signal: ac.signal });
+    if (!res.ok) return '';
+    const html = (await res.text()).slice(0, 160000);
+    if (!html || html.length < 200) return '';
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    // 1. 尝试正文 <p> 段落提取
+    const paras = [];
+    for (const p of doc.querySelectorAll('article p, main p, .article p, p')) {
+      const txt = stripHtmlClient(p.textContent || '');
+      if (
+        txt.length >= 24 &&
+        /[\u4e00-\u9fa5]{8,}/.test(txt) &&
+        !/版权所有|免责声明|责任编辑|扫一扫|下载客户端|京ICP备|粤ICP备|登录/.test(txt) &&
+        !isSummaryDuplicateClient(title, txt)
+      ) {
+        paras.push(txt);
+        if (paras.join(' ').length >= 175) break;
+      }
+    }
+    if (paras.length) {
+      const joined = paras.join(' ').slice(0, 170).trim();
+      if (joined.length >= 28) return joined.length >= 170 ? `${joined}…` : joined;
+    }
+    // 2. 回退到 og:description / meta description
+    const metas = [
+      doc.querySelector('meta[property="og:description"]')?.getAttribute('content'),
+      doc.querySelector('meta[name="description"]')?.getAttribute('content'),
+    ];
+    for (const m of metas) {
+      const txt = stripHtmlClient(m || '');
+      if (txt.length >= 26 && !isSummaryDuplicateClient(title, txt)) {
+        return txt.length > 170 ? `${txt.slice(0, 170)}…` : txt;
+      }
+    }
+    return '';
+  } catch {
+    return '';
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function formatBjtFromDate(d) {
@@ -229,10 +344,13 @@ async function fetchLiveNewsFromBrowser(extraKeywords = []) {
     ...(extraKeywords || []).slice(0, 1).map((k) => `常华森 ${k}`),
   ];
 
-  const feedUrls = [
-    ...queries.map((q) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans`),
-    `https://www.bing.com/news/search?q=${encodeURIComponent('常华森 新聊斋')}&format=rss&mkt=zh-CN`,
-  ];
+  // Bing News RSS 自带真实中文正文摘要与原文链接，排在最前面优先采纳！
+  const bingFeeds = queries.slice(0, 2).map(
+    (q) => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&mkt=zh-CN`
+  );
+  const googleFeeds = queries.map(
+    (q) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans`
+  );
 
   const fetchViaRss2Json = async (rssUrl) => {
     const ac = new AbortController();
@@ -244,7 +362,7 @@ async function fetchLiveNewsFromBrowser(extraKeywords = []) {
       if (data.status !== 'ok' || !Array.isArray(data.items)) return [];
       return data.items.map((it) => ({
         title: stripHtmlClient(it.title || ''),
-        link: it.link || '',
+        link: unwrapBingUrlClient(it.link || ''),
         pubDate: it.pubDate || '',
         source: stripHtmlClient(it.author || data.feed?.title || '公开资讯'),
         description: stripHtmlClient(it.description || ''),
@@ -265,11 +383,11 @@ async function fetchLiveNewsFromBrowser(extraKeywords = []) {
       const doc = new DOMParser().parseFromString(xml, 'text/xml');
       return Array.from(doc.querySelectorAll('item')).slice(0, 10).map((node) => ({
         title: stripHtmlClient(node.querySelector('title')?.textContent || ''),
-        link: (node.querySelector('link')?.textContent || '').trim(),
+        link: unwrapBingUrlClient((node.querySelector('link')?.textContent || '').trim()),
         pubDate: node.querySelector('pubDate')?.textContent || '',
         source: stripHtmlClient(node.querySelector('source')?.textContent || '公开媒体源'),
         description: stripHtmlClient(node.querySelector('description')?.textContent || ''),
-        provider: '全网公开新闻源',
+        provider: rssUrl.includes('bing.com') ? 'Bing 中文实时新闻' : '全网公开新闻源',
       }));
     } finally {
       clearTimeout(timer);
@@ -277,8 +395,9 @@ async function fetchLiveNewsFromBrowser(extraKeywords = []) {
   };
 
   const settled = await Promise.allSettled([
-    ...feedUrls.map((u) => fetchViaRss2Json(u)),
-    fetchViaAllOrigins(feedUrls[0]),
+    ...bingFeeds.map((u) => fetchViaRss2Json(u)),
+    fetchViaAllOrigins(bingFeeds[0]),
+    ...googleFeeds.map((u) => fetchViaRss2Json(u)),
   ]);
 
   const raw = [];
@@ -321,24 +440,29 @@ async function handleStaticApiPost(url, payload) {
       if (ageH > 72 || ageH < -6) continue;
       const isDelayed = ageH > 26;
 
-      const cleanTitle = raw.title.replace(/\s*[-–—|]\s*[^-–—|]{2,22}$/, '').trim();
+      const cleanTitle = stripHtmlClient(raw.title).replace(/\s*[-–—|]\s*[^-–—|]{2,22}$/, '').trim();
+      let cleanSummary = stripHtmlClient(raw.description);
+      if (isSummaryDuplicateClient(cleanTitle, cleanSummary)) {
+        const fetchedExcerpt = await fetchRealArticleExcerptClient(raw.link, cleanTitle);
+        cleanSummary = fetchedExcerpt || `由 ${stripHtmlClient(raw.source || raw.provider)} 发布的相关公开报道，点击「原帖 ↗」直达阅读完整正文。`;
+      }
       seen.add(k);
       newlyAdded.push({
         id: `manual-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         category: classifyClientItem(fullText),
         credibility: judgeClientCredibility(fullText),
         title: cleanTitle,
-        summary: (raw.description && raw.description.length > 18 ? raw.description : `来源 ${raw.source} 发布的公开动态，请点击原帖核对完整内容。`).slice(0, 180),
+        summary: cleanSummary.slice(0, 180),
         platform: '公开媒体/资讯',
-        account: raw.source || raw.provider,
+        account: stripHtmlClient(raw.source || raw.provider),
         publishTimeBJT: pub.short,
         actualDate: pub.date,
         isDelayed,
         originalDate: isDelayed ? pub.date : '',
         url: raw.link,
-        sourceNote: `实时在线检索自 ${raw.provider}，请以原帖为准`,
+        sourceNote: '',
         mergedPlatforms: [],
-        tags: extractClientTags(fullText),
+        tags: extractClientTags(`${cleanTitle} ${cleanSummary}`),
         clipHighlight: '',
       });
       if (newlyAdded.length >= 10) break;
@@ -576,34 +700,53 @@ function calcStreak(signedDates = []) {
   return streak;
 }
 
-// ==================== Living Animated Background Motifs ====================
-const MOTIF_SETS = {
-  liaozhai: { glyphs: ['❄', '✦', '✻', '🏮', '✧'], colors: ['#60a5fa', '#f5c96b', '#e0505b', '#93c5fd'] },
-  maple: { glyphs: ['🍁', '✦', '🍂', '✧'], colors: ['#d94646', '#f97316', '#f59e0b', '#fb7185'] },
-  starlight: { glyphs: ['☾', '✦', '✧', '⋆'], colors: ['#8b5cf6', '#a78bfa', '#f5c96b', '#60a5fa'] },
-  music: { glyphs: ['♪', '♫', '🍃', '✦'], colors: ['#10b981', '#34d399', '#f5c96b', '#38bdf8'] },
-};
+// ==================== 静默预加载并解码所有剧集主题资源（切肤零卡顿关键） ====================
+const PRELOADED_IMG_SET = new Set();
+let heroBgUseAlt = false;
 
-function renderLivingBackground(motifKey = 'liaozhai') {
-  const container = document.getElementById('living-motifs');
-  if (!container) return;
-  const set = MOTIF_SETS[motifKey] || MOTIF_SETS.liaozhai;
-  container.innerHTML = '';
-  for (let i = 0; i < 14; i++) {
-    const span = document.createElement('span');
-    span.className = 'living-item';
-    span.textContent = set.glyphs[i % set.glyphs.length];
-    span.style.left = `${4 + Math.random() * 92}%`;
-    span.style.fontSize = `${12 + Math.random() * 11}px`;
-    span.style.color = set.colors[i % set.colors.length];
-    span.style.animationDuration = `${13 + Math.random() * 14}s`;
-    span.style.animationDelay = `${-Math.random() * 20}s`;
-    container.appendChild(span);
+function preloadImageUrl(url) {
+  if (!url || PRELOADED_IMG_SET.has(url)) return;
+  PRELOADED_IMG_SET.add(url);
+  const img = new Image();
+  img.decoding = 'async';
+  img.src = url;
+  if (typeof img.decode === 'function') {
+    img.decode().catch(() => {});
   }
 }
 
-// ==================== Drama Theme Packs (一键换剧主题包) ====================
-function applyThemePack(packId, { switchColor = true } = {}) {
+function preloadAllThemeAssets() {
+  const run = () => {
+    for (const p of THEME_PACKS || []) {
+      preloadImageUrl(p.avatarUrl);
+      preloadImageUrl(p.heroBgUrl);
+    }
+  };
+  if (typeof requestIdleCallback === 'function') {
+    requestIdleCallback(run, { timeout: 1500 });
+  } else {
+    setTimeout(run, 350);
+  }
+}
+
+function crossfadeHeroBackground(url) {
+  const primary = document.getElementById('hero-bg-art');
+  const alt = document.getElementById('hero-bg-art-alt');
+  if (!primary || !alt || !url) return;
+  if (heroBgUseAlt) {
+    primary.style.backgroundImage = `url('${url}')`;
+    alt.classList.remove('visible');
+    primary.style.opacity = '';
+  } else {
+    alt.style.backgroundImage = `url('${url}')`;
+    alt.classList.add('visible');
+    primary.style.opacity = '0';
+  }
+  heroBgUseAlt = !heroBgUseAlt;
+}
+
+// ==================== Drama Theme Packs (一键换剧主题包 · 差异化角色/场景/贴纸/动态画布) ====================
+function applyThemePack(packId, { switchColor = true, initial = false } = {}) {
   const pack = THEME_PACKS.find((p) => p.id === packId) || THEME_PACKS[0];
   if (!pack) return;
   activePack = pack;
@@ -613,17 +756,33 @@ function applyThemePack(packId, { switchColor = true } = {}) {
   document.getElementById('brand-title-text').textContent = pack.siteTitle;
   document.getElementById('brand-seal-text').textContent = pack.brandSeal;
   document.getElementById('brand-sub-text').textContent = pack.subtitle;
-  document.getElementById('brand-avatar-img').src = pack.avatarUrl;
+
+  const brandImg = document.getElementById('brand-avatar-img');
+  const mascotImg = document.getElementById('mascot-avatar-img');
+  if (brandImg && brandImg.getAttribute('src') !== pack.avatarUrl) {
+    brandImg.src = pack.avatarUrl;
+    brandImg.alt = `${pack.dramaTitle} ${pack.roleName}`;
+  }
+  if (mascotImg && mascotImg.getAttribute('src') !== pack.avatarUrl) {
+    mascotImg.src = pack.avatarUrl;
+    mascotImg.alt = `${pack.dramaTitle} ${pack.roleName}`;
+    if (!initial) jellyBounce(document.getElementById('mascot-btn'), 0.95);
+  }
 
   document.getElementById('island-title').textContent = pack.islandTitle;
-  document.getElementById('hero-bg-art').style.backgroundImage = `url('${pack.heroBgUrl}')`;
+  if (initial) {
+    const primary = document.getElementById('hero-bg-art');
+    if (primary) primary.style.backgroundImage = `url('${pack.heroBgUrl}')`;
+  } else {
+    crossfadeHeroBackground(pack.heroBgUrl);
+  }
+
   const kickerEl = document.getElementById('hero-kicker');
   if (kickerEl) kickerEl.textContent = pack.heroKicker;
   document.getElementById('hero-heading-prefix').textContent = pack.heroHeadingPrefix;
   document.getElementById('hero-heading-accent').textContent = pack.heroHeadingAccent;
   const descEl = document.getElementById('hero-desc');
   if (descEl) descEl.textContent = pack.heroDesc;
-  document.getElementById('mascot-avatar-img').src = pack.avatarUrl;
   document.getElementById('mascot-tag').textContent = pack.mascotTag;
 
   mascotIdx = 0;
@@ -631,12 +790,30 @@ function applyThemePack(packId, { switchColor = true } = {}) {
     document.getElementById('mascot-bubble').textContent = pack.mascotQuotes[0];
   }
 
-  renderLivingBackground(pack.ambientMotif || 'liaozhai');
+  // 每部剧专属流光光晕配色
+  const orbs = pack.orbColors || ['#60a5fa', '#e0505b', '#f5c96b'];
+  document.documentElement.style.setProperty('--orb-1', orbs[0]);
+  document.documentElement.style.setProperty('--orb-2', orbs[1]);
+  document.documentElement.style.setProperty('--orb-3', orbs[2]);
+
+  // 切换剧集专属 Canvas 物理动态背景 & 专属卡通 SVG 贴纸
+  setLivingMotif(pack.ambientMotif || 'liaozhai', initial);
+  renderThemeStickers(pack.stickerSet || pack.ambientMotif || 'liaozhai');
+
   if (switchColor && pack.defaultColorTheme) {
     applyTheme(pack.defaultColorTheme);
   }
   renderThemePacksUI();
-  if (APP_STATE) renderCheckins(); // update seal text
+
+  // 轻量化更新打卡页印章文字，避免重绘整张 Tab 导致卡顿
+  const sealLabel = pack.sealText || '飞雪印';
+  document.querySelectorAll('#seal-wall .seal-stamp.stamped span:first-child').forEach((el) => {
+    el.textContent = sealLabel;
+  });
+  const sealBtn = document.getElementById('btn-stamp-seal');
+  if (sealBtn) {
+    sealBtn.textContent = sealBtn.textContent.includes('已盖') ? `🏮 今日已盖${sealLabel}` : `🧧 盖下今日${sealLabel}`;
+  }
 }
 
 function renderThemePacksUI() {
@@ -647,7 +824,10 @@ function renderThemePacksUI() {
     headerList.innerHTML = THEME_PACKS.map(
       (p) => `
         <button class="pack-pill-btn ${p.id === curId ? 'active' : ''}" data-select-pack="${escapeHtml(p.id)}">
-          <span>${escapeHtml(p.name)}</span>
+          <span class="pack-pill-left">
+            <img class="pack-mini-avatar" src="${escapeHtml(p.avatarUrl)}" alt="" loading="lazy" />
+            <span>${escapeHtml(p.name)}</span>
+          </span>
           <span class="badge badge-cat">${escapeHtml(p.badge)}</span>
         </button>`
     ).join('');
@@ -659,12 +839,15 @@ function renderThemePacksUI() {
       (p) => `
         <button class="pack-card ${p.id === curId ? 'active' : ''}" data-select-pack="${escapeHtml(p.id)}">
           <div>
-            <span class="badge ${p.id === curId ? 'badge-official' : 'badge-media'}">${p.id === curId ? '当前使用' : escapeHtml(p.badge)}</span>
+            <div class="pack-card-top">
+              <img class="pack-card-avatar" src="${escapeHtml(p.avatarUrl)}" alt="${escapeHtml(p.roleName)}" loading="lazy" />
+              <span class="badge ${p.id === curId ? 'badge-official' : 'badge-media'}">${p.id === curId ? '当前使用' : escapeHtml(p.badge)}</span>
+            </div>
             <div class="pack-card-title">${escapeHtml(p.name)}</div>
             <div class="pack-card-sub">${escapeHtml(p.dramaTitle)} · ${escapeHtml(p.roleName)}</div>
           </div>
           <div style="margin-top:10px;font-size:0.8rem;color:var(--accent);font-weight:700;">
-            ${p.id === curId ? '✓ 已启用此主题包' : '点击一键切换 →'}
+            ${p.id === curId ? '✓ 已启用此主题包' : '点击丝滑换装 →'}
           </div>
         </button>`
     ).join('');
@@ -945,6 +1128,12 @@ function renderDigest() {
         : IS_MOBILE && item.url?.includes('v.qq.com/x/search/')
         ? 'https://m.v.qq.com/search.html?act=0&keyWord=%E6%96%B0%E8%81%8A%E6%96%8B'
         : item.url;
+      const cleanTitle = stripHtmlClient(item.title || '');
+      let cleanSummary = stripHtmlClient(item.summary || '');
+      const cleanAccount = stripHtmlClient(item.account || '');
+      if (isSummaryDuplicateClient(cleanTitle, cleanSummary)) {
+        cleanSummary = `${cleanAccount || '公开媒体'}发布的最新报道，点击「原帖 ↗」查看完整正文与配图。`;
+      }
       return `
       <article class="news-card">
         <div>
@@ -953,9 +1142,9 @@ function renderDigest() {
             <span class="badge badge-cat">${escapeHtml(item.category)}</span>
             ${delayedBadge}
           </div>
-          <h3 class="news-title">${escapeHtml(item.title)}</h3>
-          <p class="news-summary">${escapeHtml(item.summary)}</p>
-          <div class="news-meta-line">${escapeHtml(item.publishTimeBJT)} · ${escapeHtml(item.platform)} ${escapeHtml(item.account)}</div>
+          <h3 class="news-title">${escapeHtml(cleanTitle)}</h3>
+          <p class="news-summary">${escapeHtml(cleanSummary)}</p>
+          <div class="news-meta-line">${escapeHtml(item.publishTimeBJT)} · ${escapeHtml(item.platform)} ${escapeHtml(cleanAccount)}</div>
           ${clipHtml}
         </div>
         <div class="news-footer">
@@ -1346,6 +1535,7 @@ function bindEvents() {
   document.getElementById('toggle-snow-btn').addEventListener('click', (e) => {
     livingBgEnabled = !livingBgEnabled;
     document.getElementById('living-bg-layer').classList.toggle('paused', !livingBgEnabled);
+    setLivingPaused(!livingBgEnabled);
     e.currentTarget.textContent = livingBgEnabled ? '✨ 动态背景: 开' : '✨ 动态背景: 关';
   });
 
@@ -1383,7 +1573,7 @@ function bindEvents() {
       const id = packBtn.dataset.selectPack;
       const target = THEME_PACKS.find((p) => p.id === id);
       packPopover.classList.add('hidden');
-      radialThemeTransition(e, () => applyThemePack(id, { switchColor: true }));
+      radialThemeTransition(e, () => applyThemePack(id, { switchColor: true }), target?.rippleColor);
       showToast(`已切换剧集主题包「${target?.name || id}」`);
       return;
     }
@@ -1392,8 +1582,8 @@ function bindEvents() {
     if (swatch) {
       const id = swatch.dataset.themeId;
       jellyBounce(swatch, 0.9);
-      radialThemeTransition(e, () => applyTheme(id));
       const preset = THEME_PRESETS.find((t) => t.id === id);
+      radialThemeTransition(e, () => applyTheme(id), preset?.dot ? `${preset.dot}66` : undefined);
       if (id === 'night') triggerMeteorEgg();
       else showToast(`已切换为「${preset?.name || id}」背景风格`);
     }
@@ -1848,12 +2038,14 @@ async function init() {
   }
   selectedDigestDate = APP_STATE.digests?.[0]?.date || getBeijingNow().date;
 
+  initLivingCanvas('liaozhai');
   const savedPackId = localStorage.getItem('fx_pack_id') || THEME_PACKS[0]?.id;
   if (savedPackId) {
-    applyThemePack(savedPackId, { switchColor: false });
+    applyThemePack(savedPackId, { switchColor: false, initial: true });
   } else {
-    renderLivingBackground('liaozhai');
+    renderThemeStickers('liaozhai');
   }
+  preloadAllThemeAssets();
   renderAll();
 
   const alignNav = () => {

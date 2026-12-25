@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky-yn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff8ee"/>
+      <stop offset="50%" stop-color="#ffe6d0"/>
+      <stop offset="100%" stop-color="#ffd0be"/>
+    </linearGradient>
+    <radialGradient id="sun-yn" cx="76%" cy="32%" r="32%">
+      <stop offset="0%" stop-color="#fff9dc" stop-opacity="0.95"/>
+      <stop offset="55%" stop-color="#ffd28e" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffd28e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#sky-yn)"/>
+  <rect width="1200" height="420" fill="url(#sun-yn)"/>
+  <circle cx="910" cy="130" r="68" fill="#fff7d8" opacity="0.82"/>
+  <!-- 远山层叠 -->
+  <path d="M0,310 Q180,210 380,270 Q580,190 800,255 Q1020,185 1200,250 L1200,420 L0,420 Z" fill="#f3bda8" opacity="0.42"/>
+  <path d="M0,348 Q240,260 490,320 Q740,250 980,308 Q1100,282 1200,315 L1200,420 L0,420 Z" fill="#e59b87" opacity="0.38"/>
+  <!-- 关山飞檐楼阁剪影 -->
+  <g transform="translate(800,208)" fill="#b94842" opacity="0.48">
+    <path d="M-20,60 Q60,36 140,60 L124,68 L-4,68 Z"/>
+    <path d="M-6,36 Q60,14 126,36 L112,44 L8,44 Z"/>
+    <rect x="16" y="44" width="88" height="20"/>
+    <rect x="8" y="68" width="104" height="58"/>
+  </g>
+  <!-- 左侧与右侧红枫枝叶 -->
+  <g opacity="0.72">
+    <path d="M-10,0 Q90,70 190,62 M30,0 Q110,120 220,130" stroke="#82332c" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="90" cy="48" r="44" fill="#df4b45" opacity="0.48"/>
+    <circle cx="155" cy="70" r="36" fill="#f27149" opacity="0.46"/>
+    <circle cx="210" cy="118" r="28" fill="#d9383a" opacity="0.42"/>
+    <circle cx="1115" cy="58" r="54" fill="#df4b45" opacity="0.46"/>
+    <circle cx="1040" cy="96" r="38" fill="#f4844e" opacity="0.42"/>
+  </g>
+  <!-- 飘舞枫叶 -->
+  <g fill="#d63a3e" opacity="0.58">
+    <path d="M360,90 l8,-10 l4,8 l9,-4 l-6,9 l7,5 l-10,0 l-3,8 l-3,-8 l-10,0 l6,-5 z" transform="rotate(20 364 92)"/>
+    <path d="M580,140 l8,-10 l4,8 l9,-4 l-6,9 l7,5 l-10,0 l-3,8 l-3,-8 l-10,0 l6,-5 z" transform="rotate(-18 584 142)"/>
+    <path d="M740,86 l7,-9 l3,7 l8,-3 l-5,8 l6,4 l-9,0 l-2,7 l-3,-7 l-8,0 l5,-4 z" transform="rotate(34 744 88)"/>
+    <path d="M470,224 l6,-8 l3,6 l7,-3 l-5,7 l5,4 l-8,0 l-2,6 l-2,-6 l-7,0 l4,-4 z" transform="rotate(-10 473 226)"/>
+  </g>
+</svg>

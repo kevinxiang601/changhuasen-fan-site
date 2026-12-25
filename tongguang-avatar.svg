@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bg-tg" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#fff4e0"/>
+      <stop offset="55%" stop-color="#ffd5b8"/>
+      <stop offset="100%" stop-color="#e88a78"/>
+    </radialGradient>
+    <linearGradient id="cloak-tg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d4353d"/>
+      <stop offset="55%" stop-color="#a81d28"/>
+      <stop offset="100%" stop-color="#6e111b"/>
+    </linearGradient>
+    <linearGradient id="armor-tg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eef2f8"/>
+      <stop offset="50%" stop-color="#b4c0d0"/>
+      <stop offset="100%" stop-color="#768499"/>
+    </linearGradient>
+    <linearGradient id="gold-tg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff1b5"/>
+      <stop offset="50%" stop-color="#e8b44c"/>
+      <stop offset="100%" stop-color="#a97018"/>
+    </linearGradient>
+    <linearGradient id="hair-tg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c2f34"/>
+      <stop offset="55%" stop-color="#221b20"/>
+      <stop offset="100%" stop-color="#140f13"/>
+    </linearGradient>
+    <radialGradient id="skin-tg" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#fff6ee"/>
+      <stop offset="78%" stop-color="#fce3d2"/>
+      <stop offset="100%" stop-color="#f2cab4"/>
+    </radialGradient>
+    <filter id="glow-tg" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 暖金红枫夕阳背景 -->
+  <rect width="400" height="400" fill="url(#bg-tg)"/>
+  <circle cx="200" cy="148" r="126" fill="#fff7e2" opacity="0.58"/>
+  <circle cx="200" cy="148" r="96" fill="#ffdfaa" opacity="0.38"/>
+
+  <!-- 飘舞红枫叶背景 -->
+  <g fill="#d6383a" opacity="0.82">
+    <path d="M56,64 L64,52 L68,62 L79,57 L71,68 L80,74 L67,74 L63,84 L60,74 L48,74 L56,68 Z" transform="rotate(-18 64 68)"/>
+    <path d="M332,82 L340,70 L344,80 L355,75 L347,86 L356,92 L343,92 L339,102 L336,92 L324,92 L332,86 Z" transform="rotate(24 340 86)" fill="#e8543e"/>
+    <path d="M46,236 L52,226 L56,234 L65,230 L59,239 L66,244 L56,244 L53,252 L50,244 L40,244 L47,239 Z" transform="rotate(15 53 239)" fill="#c72830"/>
+    <path d="M342,272 L348,262 L352,270 L361,266 L355,275 L362,280 L352,280 L349,288 L346,280 L336,280 L343,275 Z" transform="rotate(-25 349 275)" fill="#f06e46"/>
+  </g>
+  <!-- 暖金星尘 -->
+  <g fill="#fff4c4" filter="url(#glow-tg)">
+    <circle cx="88" cy="120" r="3.5"/>
+    <circle cx="316" cy="142" r="4"/>
+    <circle cx="72" cy="186" r="2.8"/>
+    <circle cx="330" cy="212" r="3.2"/>
+  </g>
+
+  <!-- 飞扬红绸发带 -->
+  <path d="M225,84 Q282,78 318,118 Q294,124 268,112 Q245,102 224,98 Z" fill="#c92933" stroke="#361c1a" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M234,94 Q288,116 326,158 Q304,162 276,140 Q248,118 228,104 Z" fill="#e04343" stroke="#361c1a" stroke-width="3.2" stroke-linejoin="round"/>
+
+  <!-- 后披散黑发 -->
+  <path d="M126,152 Q112,216 118,274 Q146,264 156,244 L248,244 Q260,266 286,274 Q292,212 276,152 Z" fill="url(#hair-tg)" stroke="#231616" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- 绯红暗金将军披风 -->
+  <path d="M114,274 Q94,330 82,400 L318,400 Q306,330 286,274 Q248,254 200,254 Q152,254 114,274 Z" fill="url(#cloak-tg)" stroke="#331818" stroke-width="4.2"/>
+  <!-- 披风暗金云纹边 -->
+  <path d="M108,324 Q138,314 152,334 M292,324 Q262,314 248,334" fill="none" stroke="#f5cb73" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+
+  <!-- 银灰雕花战甲躯干 -->
+  <path d="M144,278 L256,278 L268,400 L132,400 Z" fill="url(#armor-tg)" stroke="#2c2429" stroke-width="4"/>
+  <!-- 胸甲交领与金线 -->
+  <path d="M164,278 L200,322 L236,278" fill="#a81d28" stroke="#2c2429" stroke-width="3.6" stroke-linejoin="round"/>
+  <path d="M170,278 L200,312 L230,278" fill="#fff7ec" stroke="#2c2429" stroke-width="3"/>
+  <!-- 银甲护肩（左右） -->
+  <path d="M114,282 Q132,256 164,268 L158,312 Q128,316 112,300 Z" fill="url(#armor-tg)" stroke="#2c2429" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M286,282 Q268,256 236,268 L242,312 Q272,316 288,300 Z" fill="url(#armor-tg)" stroke="#2c2429" stroke-width="3.8" stroke-linejoin="round"/>
+  <!-- 护肩金饰与胸扣 -->
+  <circle cx="142" cy="288" r="7" fill="url(#gold-tg)" stroke="#331c18" stroke-width="2.6"/>
+  <circle cx="258" cy="288" r="7" fill="url(#gold-tg)" stroke="#331c18" stroke-width="2.6"/>
+  <rect x="166" y="346" width="68" height="18" rx="6" fill="#422026" stroke="#2c2429" stroke-width="3.2"/>
+  <rect x="188" y="342" width="24" height="26" rx="5" fill="url(#gold-tg)" stroke="#331c18" stroke-width="2.8"/>
+
+  <!-- 佩剑与红缨（右下斜抱） -->
+  <g transform="translate(278,318) rotate(-22)">
+    <rect x="-5" y="-96" width="10" height="92" rx="3" fill="#edf4fc" stroke="#2c2429" stroke-width="3"/>
+    <line x1="0" y1="-92" x2="0" y2="-10" stroke="#9fb3ca" stroke-width="2"/>
+    <path d="M-20,-4 L20,-4 L13,8 L-13,8 Z" fill="url(#gold-tg)" stroke="#331c18" stroke-width="3"/>
+    <rect x="-5" y="8" width="10" height="32" rx="3" fill="#4a1d24" stroke="#331c18" stroke-width="2.8"/>
+    <circle cx="0" cy="43" r="6" fill="url(#gold-tg)" stroke="#331c18" stroke-width="2.5"/>
+    <!-- 剑穗红缨 -->
+    <path d="M0,49 Q10,68 4,84 Q-4,76 -6,62 Z" fill="#e0323c" stroke="#331c18" stroke-width="2.2"/>
+  </g>
+  <!-- Q版小手握剑 -->
+  <circle cx="268" cy="340" r="14" fill="url(#skin-tg)" stroke="#331c18" stroke-width="3.4"/>
+
+  <!-- 脖颈 -->
+  <rect x="185" y="248" width="30" height="28" rx="10" fill="#f3cbb5" stroke="#331c18" stroke-width="3.4"/>
+
+  <!-- Q版头脸 -->
+  <ellipse cx="122" cy="204" rx="13" ry="16" fill="url(#skin-tg)" stroke="#331c18" stroke-width="3.6"/>
+  <ellipse cx="278" cy="204" rx="13" ry="16" fill="url(#skin-tg)" stroke="#331c18" stroke-width="3.6"/>
+  <path d="M126,162 Q126,258 200,262 Q274,258 274,162 Q274,102 200,102 Q126,102 126,162 Z" fill="url(#skin-tg)" stroke="#331c18" stroke-width="4.2"/>
+
+  <!-- 脸颊红晕 -->
+  <ellipse cx="152" cy="218" rx="15" ry="8" fill="#ff9494" opacity="0.46"/>
+  <ellipse cx="248" cy="218" rx="15" ry="8" fill="#ff9494" opacity="0.46"/>
+
+  <!-- 标志性精致大眼睛 -->
+  <g>
+    <!-- 左眼 -->
+    <ellipse cx="164" cy="196" rx="17" ry="19" fill="#2c191a"/>
+    <ellipse cx="164" cy="202" rx="13" ry="11" fill="#80432b"/>
+    <circle cx="158" cy="189" r="6" fill="#ffffff"/>
+    <circle cx="171" cy="204" r="3" fill="#fff2cf"/>
+    <path d="M144,185 Q164,174 183,186" fill="none" stroke="#221415" stroke-width="4.2" stroke-linecap="round"/>
+    <!-- 标志性泪痣！ -->
+    <circle cx="147" cy="213" r="2.3" fill="#4a2824"/>
+
+    <!-- 右眼 -->
+    <ellipse cx="236" cy="196" rx="17" ry="19" fill="#2c191a"/>
+    <ellipse cx="236" cy="202" rx="13" ry="11" fill="#80432b"/>
+    <circle cx="230" cy="189" r="6" fill="#ffffff"/>
+    <circle cx="243" cy="204" r="3" fill="#fff2cf"/>
+    <path d="M217,186 Q236,174 256,185" fill="none" stroke="#221415" stroke-width="4.2" stroke-linecap="round"/>
+  </g>
+
+  <!-- 少年英气剑眉与傲娇浅笑 -->
+  <path d="M145,168 Q164,160 182,168" fill="none" stroke="#26191a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M218,168 Q236,160 255,168" fill="none" stroke="#26191a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M190,231 Q200,238 212,230" fill="none" stroke="#5a2c29" stroke-width="3.4" stroke-linecap="round"/>
+
+  <!-- 前发刘海与两颊碎发 -->
+  <path d="M116,186 Q108,118 156,88 Q200,72 244,88 Q292,118 284,186 Q272,158 258,142 L252,172 Q238,148 226,136 L214,170 Q200,146 194,134 L178,172 Q168,146 154,136 L142,174 Q130,154 116,186 Z" fill="url(#hair-tg)" stroke="#1e1416" stroke-width="4" stroke-linejoin="round"/>
+  <!-- 头发高光 -->
+  <path d="M150,118 Q174,104 196,114 M214,114 Q236,104 256,120" fill="none" stroke="#6d5660" stroke-width="4.5" stroke-linecap="round" opacity="0.65"/>
+
+  <!-- 顶部束发发髻与银金将军发冠 -->
+  <ellipse cx="200" cy="76" rx="26" ry="22" fill="url(#hair-tg)" stroke="#1e1416" stroke-width="3.8"/>
+  <path d="M174,82 L182,50 L200,62 L218,50 L226,82 Z" fill="url(#gold-tg)" stroke="#331c18" stroke-width="3.2" stroke-linejoin="round"/>
+  <circle cx="200" cy="71" r="6" fill="#d92b36" stroke="#331c18" stroke-width="2.2"/>
+  <line x1="160" y1="68" x2="240" y2="68" stroke="#f6d57a" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

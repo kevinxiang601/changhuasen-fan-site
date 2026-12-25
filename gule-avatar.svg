@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bg-gl" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#f6fffb"/>
+      <stop offset="56%" stop-color="#d2f3e6"/>
+      <stop offset="100%" stop-color="#88cfb8"/>
+    </radialGradient>
+    <linearGradient id="hair-silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="52%" stop-color="#e5ecfa"/>
+      <stop offset="100%" stop-color="#bac6e3"/>
+    </linearGradient>
+    <linearGradient id="robe-gl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="58%" stop-color="#e2ecff"/>
+      <stop offset="100%" stop-color="#b9c6ec"/>
+    </linearGradient>
+    <linearGradient id="pipa-wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f8d89c"/>
+      <stop offset="55%" stop-color="#d49552"/>
+      <stop offset="100%" stop-color="#965d28"/>
+    </linearGradient>
+    <radialGradient id="skin-gl" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#fffaf6"/>
+      <stop offset="78%" stop-color="#fce9de"/>
+      <stop offset="100%" stop-color="#f0d3c6"/>
+    </radialGradient>
+    <filter id="glow-gl" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 青竹清晨薄雾背景 -->
+  <rect width="400" height="400" fill="url(#bg-gl)"/>
+  <circle cx="200" cy="148" r="124" fill="#ffffff" opacity="0.54"/>
+
+  <!-- 两侧青竹叶剪影 -->
+  <g fill="#4ca68a" opacity="0.45">
+    <path d="M24,62 Q64,46 84,74 Q50,82 24,62 Z"/>
+    <path d="M18,96 Q58,88 74,116 Q42,118 18,96 Z"/>
+    <path d="M376,72 Q336,56 316,84 Q350,92 376,72 Z"/>
+    <path d="M380,108 Q340,100 324,128 Q356,130 380,108 Z"/>
+  </g>
+  <!-- 飘舞金色音符与白鹤羽 -->
+  <g fill="#e6a92e" filter="url(#glow-gl)">
+    <text x="58" y="156" font-size="30" font-weight="900">♪</text>
+    <text x="318" y="142" font-size="32" font-weight="900">♫</text>
+    <text x="328" y="232" font-size="24" font-weight="900">♪</text>
+  </g>
+  <path d="M54,232 Q74,210 92,226 Q76,242 54,232 Z" fill="#ffffff" stroke="#85a4c2" stroke-width="2" opacity="0.9"/>
+
+  <!-- 标志性垂落银白色长发背影 -->
+  <path d="M118,148 Q98,236 104,316 Q142,304 158,268 L242,268 Q258,304 296,316 Q302,232 282,148 Z" fill="url(#hair-silver)" stroke="#5b6685" stroke-width="3.8" stroke-linejoin="round"/>
+
+  <!-- 水墨白蓝紫流光乐灵仙袍 -->
+  <path d="M112,276 Q92,330 82,400 L318,400 Q308,330 288,276 Q248,256 200,256 Q152,256 112,276 Z" fill="url(#robe-gl)" stroke="#485370" stroke-width="4"/>
+  <!-- 仙袍蓝紫流光飘带与白羽肩饰 -->
+  <path d="M120,284 Q146,262 170,280 Q148,302 120,298 Z" fill="#ffffff" stroke="#5b6685" stroke-width="3"/>
+  <path d="M280,284 Q254,262 230,280 Q252,302 280,298 Z" fill="#ffffff" stroke="#5b6685" stroke-width="3"/>
+  <path d="M164,274 L200,324 L236,274" fill="#9fb2e8" stroke="#485370" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M172,274 L200,310 L228,274" fill="#ffffff" stroke="#485370" stroke-width="3"/>
+
+  <!-- 怀抱古风琵琶（千晓经典乐灵元素） -->
+  <g transform="translate(244,336) rotate(26)">
+    <rect x="-5" y="-82" width="10" height="58" rx="4" fill="#7a4720" stroke="#3d2415" stroke-width="2.8"/>
+    <ellipse cx="0" cy="8" rx="32" ry="44" fill="url(#pipa-wood)" stroke="#3d2415" stroke-width="3.4"/>
+    <line x1="-8" y1="-70" x2="-8" y2="38" stroke="#fff2c2" stroke-width="1.4"/>
+    <line x1="-2.5" y1="-70" x2="-2.5" y2="38" stroke="#fff2c2" stroke-width="1.4"/>
+    <line x1="2.5" y1="-70" x2="2.5" y2="38" stroke="#fff2c2" stroke-width="1.4"/>
+    <line x1="8" y1="-70" x2="8" y2="38" stroke="#fff2c2" stroke-width="1.4"/>
+    <rect x="-14" y="22" width="28" height="7" rx="3" fill="#6b3d1a"/>
+  </g>
+  <!-- 轻抚琴弦的Q版小手 -->
+  <circle cx="212" cy="342" r="13" fill="url(#skin-gl)" stroke="#485370" stroke-width="3"/>
+
+  <!-- 脖颈与头脸 -->
+  <rect x="185" y="248" width="30" height="28" rx="10" fill="#f0d3c6" stroke="#485370" stroke-width="3.2"/>
+  <ellipse cx="122" cy="204" rx="13" ry="16" fill="url(#skin-gl)" stroke="#485370" stroke-width="3.4"/>
+  <ellipse cx="278" cy="204" rx="13" ry="16" fill="url(#skin-gl)" stroke="#485370" stroke-width="3.4"/>
+  <path d="M126,162 Q126,258 200,262 Q274,258 274,162 Q274,102 200,102 Q126,102 126,162 Z" fill="url(#skin-gl)" stroke="#485370" stroke-width="4"/>
+
+  <!-- 额间淡蓝仙灵花钿！ -->
+  <path d="M200,152 L205,162 L200,170 L195,162 Z" fill="#5da6e8" stroke="#366ea6" stroke-width="1.6"/>
+  <circle cx="200" cy="146" r="2.6" fill="#7ac2f5"/>
+
+  <!-- 脸颊红晕 -->
+  <ellipse cx="152" cy="218" rx="14" ry="7.5" fill="#f8a6b6" opacity="0.4"/>
+  <ellipse cx="248" cy="218" rx="14" ry="7.5" fill="#f8a6b6" opacity="0.4"/>
+
+  <!-- 清冷温柔眸子 -->
+  <g>
+    <ellipse cx="164" cy="196" rx="17" ry="18.5" fill="#2c3554"/>
+    <ellipse cx="164" cy="202" rx="13" ry="10.5" fill="#5c8ad6"/>
+    <circle cx="158" cy="189" r="6" fill="#ffffff"/>
+    <circle cx="171" cy="204" r="3" fill="#e0f7ff"/>
+    <path d="M144,185 Q164,175 183,186" fill="none" stroke="#2c3554" stroke-width="3.8" stroke-linecap="round"/>
+
+    <ellipse cx="236" cy="196" rx="17" ry="18.5" fill="#2c3554"/>
+    <ellipse cx="236" cy="202" rx="13" ry="10.5" fill="#5c8ad6"/>
+    <circle cx="230" cy="189" r="6" fill="#ffffff"/>
+    <circle cx="243" cy="204" r="3" fill="#e0f7ff"/>
+    <path d="M217,186 Q236,175 256,185" fill="none" stroke="#2c3554" stroke-width="3.8" stroke-linecap="round"/>
+  </g>
+
+  <!-- 淡银眉与温柔浅笑 -->
+  <path d="M148,169 Q164,164 182,170" fill="none" stroke="#6c7899" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M218,170 Q236,164 252,169" fill="none" stroke="#6c7899" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M192,231 Q200,236 208,231" fill="none" stroke="#6d5664" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- 银白飘逸刘海 -->
+  <path d="M116,186 Q108,118 156,88 Q200,72 244,88 Q292,118 284,186 Q272,158 258,142 L252,174 Q238,148 226,136 L216,164 Q202,140 198,132 L184,166 Q170,144 156,136 L144,174 Q130,154 116,186 Z" fill="url(#hair-silver)" stroke="#5b6685" stroke-width="3.8" stroke-linejoin="round"/>
+  <path d="M150,118 Q174,104 196,114 M214,114 Q236,104 256,120" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+
+  <!-- 银白发髻与玉银仙冠 -->
+  <ellipse cx="200" cy="76" rx="25" ry="21" fill="url(#hair-silver)" stroke="#5b6685" stroke-width="3.6"/>
+  <path d="M176,82 L186,48 L200,60 L214,48 L224,82 Z" fill="#e6f0ff" stroke="#5b6685" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="200" cy="70" r="5.5" fill="#5da6e8" stroke="#3c5e8a" stroke-width="2"/>
+</svg>

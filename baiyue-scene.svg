@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky-by" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f4ff"/>
+      <stop offset="52%" stop-color="#e8dfff"/>
+      <stop offset="100%" stop-color="#d2dcff"/>
+    </linearGradient>
+    <radialGradient id="moon-glow" cx="78%" cy="30%" r="34%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.96"/>
+      <stop offset="48%" stop-color="#d9caff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#d9caff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#sky-by)"/>
+  <rect width="1200" height="420" fill="url(#moon-glow)"/>
+  <!-- 白月银轮 -->
+  <path d="M936,58 A62,62 0 1,0 996,142 A50,50 0 1,1 936,58 Z" fill="#ffffff" opacity="0.92"/>
+  <!-- 仙雾星轨 -->
+  <g stroke="#9678e5" stroke-opacity="0.32" fill="none">
+    <path d="M120,110 Q420,40 720,130 T1160,96" stroke-width="2" stroke-dasharray="6 9"/>
+    <circle cx="280" cy="86" r="4" fill="#a78bfa"/>
+    <circle cx="520" cy="92" r="3" fill="#f5c96b"/>
+    <circle cx="718" cy="128" r="4.5" fill="#8b5cf6"/>
+  </g>
+  <!-- 仙侠浮岛玉阁 -->
+  <path d="M0,330 Q210,255 440,305 Q690,235 930,295 Q1080,260 1200,292 L1200,420 L0,420 Z" fill="#c7b8f5" opacity="0.42"/>
+  <path d="M0,364 Q300,296 600,348 Q900,290 1200,342 L1200,420 L0,420 Z" fill="#b4c4fa" opacity="0.4"/>
+  <g transform="translate(760,214)" fill="#7d64c4" opacity="0.42">
+    <path d="M-12,56 Q56,34 124,56 L108,64 L4,64 Z"/>
+    <path d="M4,34 Q56,14 108,34 L96,42 L16,42 Z"/>
+    <rect x="22" y="42" width="68" height="18"/>
+    <rect x="14" y="64" width="84" height="54"/>
+  </g>
+  <!-- 星芒点缀 -->
+  <g fill="#fff8d6" opacity="0.9">
+    <path d="M210,120 l3,-9 l3,9 l9,3 l-9,3 l-3,9 l-3,-9 l-9,-3 z"/>
+    <path d="M620,76 l2.5,-7 l2.5,7 l7,2.5 l-7,2.5 l-2.5,7 l-2.5,-7 l-7,-2.5 z"/>
+    <path d="M1040,190 l3,-8 l3,8 l8,3 l-8,3 l-3,8 l-3,-8 l-8,-3 z"/>
+  </g>
+</svg>

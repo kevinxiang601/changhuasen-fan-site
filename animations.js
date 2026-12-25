@@ -283,49 +283,465 @@ export function attach3DTilt(selector) {
   });
 }
 
-// ==================== 5. 快速径向主题切换 (不卡顿、可连点！) ====================
-let activeViewTransition = null;
+// ==================== 5. 60fps 零卡顿径向流光切换 (GPU Compositor Only!) ====================
+let switchPauseTimer = null;
+let rippleAnim = null;
 
-export function radialThemeTransition(clickEvent, applyFn) {
-  // 如果上一次转场还在运行，直接跳过动画立即切换，保证连点零延迟
-  if (activeViewTransition) {
-    try { activeViewTransition.skipTransition?.(); } catch {}
-    activeViewTransition = null;
-    applyFn();
-    return;
-  }
-
-  const x = clickEvent?.clientX ?? window.innerWidth - 180;
-  const y = clickEvent?.clientY ?? 46;
+export function radialThemeTransition(clickEvent, applyFn, rippleColor = 'rgba(96, 165, 250, 0.24)') {
+  const x = clickEvent?.clientX ?? window.innerWidth * 0.65;
+  const y = clickEvent?.clientY ?? 68;
   const maxR = Math.hypot(
     Math.max(x, window.innerWidth - x),
     Math.max(y, window.innerHeight - y)
   );
 
-  if (typeof document.startViewTransition === 'function') {
-    const transition = document.startViewTransition(() => {
-      applyFn();
-    });
-    activeViewTransition = transition;
-    transition.ready
-      .then(() => {
-        document.documentElement.animate(
-          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxR}px at ${x}px ${y}px)`] },
-          {
-            duration: 360,
-            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-            pseudoElement: '::view-transition-new(root)',
-          }
-        );
-      })
-      .catch(() => {});
-    transition.finished.finally(() => {
-      if (activeViewTransition === transition) activeViewTransition = null;
-    });
-    return;
+  // 短暂冻结连续旋转流光边框与高开销模糊，把全部 GPU 算力让给 60fps 切肤过渡
+  document.documentElement.classList.add('is-theme-switching');
+  clearTimeout(switchPauseTimer);
+  switchPauseTimer = setTimeout(() => {
+    document.documentElement.classList.remove('is-theme-switching');
+  }, 360);
+
+  // 启动纯 GPU transform+opacity 径向柔光涟漪（不截屏、不阻塞主线程、连点零延迟！）
+  const wave = document.getElementById('theme-ripple-wave');
+  if (wave) {
+    if (rippleAnim) {
+      try { rippleAnim.cancel(); } catch {}
+    }
+    const size = Math.ceil(maxR * 2.15);
+    wave.style.width = `${size}px`;
+    wave.style.height = `${size}px`;
+    wave.style.left = `${x}px`;
+    wave.style.top = `${y}px`;
+    wave.style.background = `radial-gradient(circle, ${rippleColor} 0%, rgba(255,255,255,0.22) 48%, transparent 74%)`;
+    rippleAnim = wave.animate(
+      [
+        { transform: 'translate(-50%, -50%) scale(0.02)', opacity: 0.92 },
+        { transform: 'translate(-50%, -50%) scale(1)', opacity: 0 },
+      ],
+      { duration: 480, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', fill: 'forwards' }
+    );
   }
 
-  applyFn();
+  // 下一帧立即应用新主题，配合 CSS 变量平滑过渡，丝滑度拉满！
+  requestAnimationFrame(() => {
+    applyFn();
+  });
+}
+
+// ==================== 5B. 四大剧集专属动态背景画布引擎 (60fps Canvas Physics) ====================
+let livingCanvas = null;
+let livingCtx = null;
+let livingMotif = 'liaozhai';
+let livingParticles = [];
+let livingShootingStars = [];
+let livingRaf = null;
+let livingPaused = false;
+let livingW = 0;
+let livingH = 0;
+let livingLastTs = 0;
+let livingStarCooldown = 2600;
+
+function spawnLivingParticle(motif, randomY = false) {
+  const w = livingW || window.innerWidth;
+  const h = livingH || window.innerHeight;
+  if (motif === 'liaozhai') {
+    const isFirefly = Math.random() < 0.28;
+    return {
+      motif,
+      kind: isFirefly ? 'firefly' : 'snow',
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : isFirefly ? h + 20 : -20,
+      vx: (Math.random() - 0.5) * (isFirefly ? 0.45 : 0.65),
+      vy: isFirefly ? -(0.35 + Math.random() * 0.5) : 0.55 + Math.random() * 0.85,
+      size: isFirefly ? 3.5 + Math.random() * 4 : 5 + Math.random() * 6.5,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.022,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0,
+      maxAlpha: isFirefly ? 0.62 : 0.48,
+      color: isFirefly ? (Math.random() < 0.6 ? '#f59e0b' : '#ef4444') : (Math.random() < 0.5 ? '#7cb4fc' : '#ffffff'),
+      fadingOut: false,
+    };
+  }
+  if (motif === 'maple') {
+    const isEmber = Math.random() < 0.3;
+    const leafColors = ['#d9383a', '#e85d3c', '#f28243', '#c82834'];
+    return {
+      motif,
+      kind: isEmber ? 'ember' : 'maple',
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : isEmber ? h + 16 : -24,
+      vx: isEmber ? (Math.random() - 0.5) * 0.55 : 0.6 + Math.random() * 0.9,
+      vy: isEmber ? -(0.55 + Math.random() * 0.8) : 0.65 + Math.random() * 0.95,
+      size: isEmber ? 2.4 + Math.random() * 3 : 8 + Math.random() * 7.5,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.035,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0,
+      maxAlpha: isEmber ? 0.68 : 0.52,
+      color: isEmber ? '#fbbf24' : leafColors[Math.floor(Math.random() * leafColors.length)],
+      fadingOut: false,
+    };
+  }
+  if (motif === 'starlight') {
+    const isMoon = Math.random() < 0.22;
+    const cols = ['#8b5cf6', '#a78bfa', '#f5c96b', '#60a5fa'];
+    return {
+      motif,
+      kind: isMoon ? 'moon' : 'twinkle',
+      x: Math.random() * w,
+      y: randomY ? Math.random() * h : Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: -(0.12 + Math.random() * 0.24),
+      size: isMoon ? 8 + Math.random() * 5 : 4.5 + Math.random() * 6,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.012,
+      phase: Math.random() * Math.PI * 2,
+      alpha: 0,
+      maxAlpha: isMoon ? 0.44 : 0.56,
+      color: isMoon ? '#f5d47a' : cols[Math.floor(Math.random() * cols.length)],
+      fadingOut: false,
+    };
+  }
+  // music (古乐风华录 · 青竹叶 + 金色音符 + 白鹤羽)
+  const r = Math.random();
+  const kind = r < 0.45 ? 'bamboo' : r < 0.8 ? 'note' : 'feather';
+  return {
+    motif,
+    kind,
+    x: Math.random() * w,
+    y: randomY ? Math.random() * h : kind === 'note' ? h + 20 : -24,
+    vx: kind === 'bamboo' ? 0.55 + Math.random() * 0.7 : (Math.random() - 0.5) * 0.45,
+    vy: kind === 'note' ? -(0.42 + Math.random() * 0.55) : 0.45 + Math.random() * 0.65,
+    size: kind === 'note' ? 14 + Math.random() * 8 : 8 + Math.random() * 7,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.02,
+    phase: Math.random() * Math.PI * 2,
+    glyph: Math.random() < 0.55 ? '♪' : '♫',
+    alpha: 0,
+    maxAlpha: kind === 'feather' ? 0.6 : 0.48,
+    color: kind === 'bamboo' ? '#10b981' : kind === 'note' ? '#d99b1e' : '#ffffff',
+    fadingOut: false,
+  };
+}
+
+function drawSnowflake(c, r) {
+  c.strokeStyle = c.fillStyle;
+  c.lineWidth = Math.max(1.2, r * 0.16);
+  c.lineCap = 'round';
+  for (let i = 0; i < 3; i++) {
+    c.save();
+    c.rotate((Math.PI * i) / 3);
+    c.beginPath();
+    c.moveTo(-r, 0);
+    c.lineTo(r, 0);
+    c.stroke();
+    c.restore();
+  }
+  c.beginPath();
+  c.arc(0, 0, r * 0.22, 0, Math.PI * 2);
+  c.fill();
+}
+
+function drawMapleLeaf(c, r) {
+  c.beginPath();
+  c.moveTo(0, -r);
+  c.lineTo(r * 0.28, -r * 0.35);
+  c.lineTo(r * 0.92, -r * 0.42);
+  c.lineTo(r * 0.42, r * 0.08);
+  c.lineTo(r * 0.72, r * 0.55);
+  c.lineTo(0, r * 0.32);
+  c.lineTo(-r * 0.72, r * 0.55);
+  c.lineTo(-r * 0.42, r * 0.08);
+  c.lineTo(-r * 0.92, -r * 0.42);
+  c.lineTo(-r * 0.28, -r * 0.35);
+  c.closePath();
+  c.fill();
+}
+
+function drawCrescent(c, r) {
+  c.beginPath();
+  c.arc(0, 0, r, 0.25 * Math.PI, 1.75 * Math.PI, false);
+  c.arc(r * 0.38, -r * 0.12, r * 0.78, 1.65 * Math.PI, 0.35 * Math.PI, true);
+  c.closePath();
+  c.fill();
+}
+
+function drawBambooLeaf(c, r) {
+  c.beginPath();
+  c.moveTo(-r * 1.1, 0);
+  c.quadraticCurveTo(0, -r * 0.55, r * 1.1, 0);
+  c.quadraticCurveTo(0, r * 0.42, -r * 1.1, 0);
+  c.closePath();
+  c.fill();
+}
+
+function livingLoop(ts) {
+  if (livingPaused || document.hidden || !livingCtx) {
+    livingRaf = null;
+    return;
+  }
+  const dt = Math.min(48, ts - (livingLastTs || ts)) / 16.67;
+  livingLastTs = ts;
+
+  livingCtx.clearRect(0, 0, livingW, livingH);
+
+  // Starlight 模式偶尔划过一道优雅银紫流星
+  if (livingMotif === 'starlight') {
+    livingStarCooldown -= dt * 16.67;
+    if (livingStarCooldown <= 0 && livingShootingStars.length < 2) {
+      livingStarCooldown = 3600 + Math.random() * 4200;
+      livingShootingStars.push({
+        x: livingW * (0.45 + Math.random() * 0.5),
+        y: livingH * (0.04 + Math.random() * 0.22),
+        vx: -(7.5 + Math.random() * 4),
+        vy: 3.1 + Math.random() * 2,
+        life: 1,
+      });
+    }
+  }
+  for (let i = livingShootingStars.length - 1; i >= 0; i--) {
+    const s = livingShootingStars[i];
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.life -= 0.022 * dt;
+    if (s.life <= 0) {
+      livingShootingStars.splice(i, 1);
+      continue;
+    }
+    const grad = livingCtx.createLinearGradient(s.x, s.y, s.x - s.vx * 11, s.y - s.vy * 11);
+    grad.addColorStop(0, `rgba(255, 248, 214, ${s.life * 0.85})`);
+    grad.addColorStop(0.45, `rgba(167, 139, 250, ${s.life * 0.45})`);
+    grad.addColorStop(1, 'rgba(167, 139, 250, 0)');
+    livingCtx.strokeStyle = grad;
+    livingCtx.lineWidth = 2.2;
+    livingCtx.lineCap = 'round';
+    livingCtx.beginPath();
+    livingCtx.moveTo(s.x, s.y);
+    livingCtx.lineTo(s.x - s.vx * 11, s.y - s.vy * 11);
+    livingCtx.stroke();
+  }
+
+  for (let i = livingParticles.length - 1; i >= 0; i--) {
+    const p = livingParticles[i];
+    p.phase += 0.028 * dt;
+    p.x += (p.vx + Math.sin(p.phase) * 0.38) * dt;
+    p.y += p.vy * dt;
+    p.rot += p.vrot * dt;
+
+    if (p.fadingOut) {
+      p.alpha -= 0.036 * dt;
+      if (p.alpha <= 0) {
+        livingParticles.splice(i, 1);
+        continue;
+      }
+    } else if (p.alpha < p.maxAlpha) {
+      p.alpha = Math.min(p.maxAlpha, p.alpha + 0.02 * dt);
+    }
+
+    // 边界循环回收
+    if (!p.fadingOut) {
+      if (p.y > livingH + 34) {
+        p.y = -24;
+        p.x = Math.random() * livingW;
+      } else if (p.y < -34) {
+        p.y = livingH + 24;
+        p.x = Math.random() * livingW;
+      }
+      if (p.x > livingW + 34) p.x = -24;
+      if (p.x < -34) p.x = livingW + 24;
+    }
+
+    const pulse = p.kind === 'twinkle' || p.kind === 'firefly' ? 0.65 + 0.35 * Math.sin(p.phase * 1.8) : 1;
+    livingCtx.save();
+    livingCtx.globalAlpha = Math.max(0, p.alpha * pulse);
+    livingCtx.translate(p.x, p.y);
+    livingCtx.rotate(p.rot);
+    livingCtx.fillStyle = p.color;
+
+    if (p.kind === 'snow') {
+      drawSnowflake(livingCtx, p.size);
+    } else if (p.kind === 'firefly' || p.kind === 'ember') {
+      livingCtx.shadowColor = p.color;
+      livingCtx.shadowBlur = 10;
+      livingCtx.beginPath();
+      livingCtx.arc(0, 0, p.size, 0, Math.PI * 2);
+      livingCtx.fill();
+    } else if (p.kind === 'maple') {
+      livingCtx.scale(1, 0.55 + 0.45 * Math.abs(Math.cos(p.phase)));
+      drawMapleLeaf(livingCtx, p.size);
+    } else if (p.kind === 'moon') {
+      drawCrescent(livingCtx, p.size);
+    } else if (p.kind === 'twinkle') {
+      drawFourPointStar(livingCtx, p.size);
+    } else if (p.kind === 'bamboo') {
+      drawBambooLeaf(livingCtx, p.size);
+    } else if (p.kind === 'feather') {
+      livingCtx.strokeStyle = 'rgba(130, 170, 200, 0.45)';
+      livingCtx.lineWidth = 1;
+      drawBambooLeaf(livingCtx, p.size * 1.15);
+      livingCtx.stroke();
+    } else if (p.kind === 'note') {
+      livingCtx.rotate(-p.rot * 0.7);
+      livingCtx.font = `700 ${Math.round(p.size)}px sans-serif`;
+      livingCtx.fillText(p.glyph || '♪', -p.size * 0.3, p.size * 0.3);
+    }
+    livingCtx.restore();
+  }
+
+  livingRaf = requestAnimationFrame(livingLoop);
+}
+
+export function initLivingCanvas(initialMotif = 'liaozhai') {
+  livingCanvas = document.getElementById('living-bg-canvas');
+  if (!livingCanvas) return;
+  livingCtx = livingCanvas.getContext('2d');
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+    livingW = window.innerWidth;
+    livingH = window.innerHeight;
+    livingCanvas.width = livingW * dpr;
+    livingCanvas.height = livingH * dpr;
+    livingCanvas.style.width = `${livingW}px`;
+    livingCanvas.style.height = `${livingH}px`;
+    livingCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !livingPaused && !livingRaf) {
+      livingLastTs = performance.now();
+      livingRaf = requestAnimationFrame(livingLoop);
+    }
+  });
+  setLivingMotif(initialMotif, true);
+}
+
+export function setLivingMotif(motifKey = 'liaozhai', immediate = false) {
+  livingMotif = motifKey;
+  if (!livingCanvas) return;
+  const count = window.innerWidth < 680 ? 15 : 22;
+  if (immediate || !livingParticles.length) {
+    livingParticles = Array.from({ length: count }, () => spawnLivingParticle(motifKey, true));
+  } else {
+    // 旧主题粒子柔和淡出，新主题粒子丝滑浮现，彻底告别生硬闪切！
+    for (const p of livingParticles) p.fadingOut = true;
+    for (let i = 0; i < count; i++) {
+      livingParticles.push(spawnLivingParticle(motifKey, true));
+    }
+  }
+  if (!livingPaused && !livingRaf) {
+    livingLastTs = performance.now();
+    livingRaf = requestAnimationFrame(livingLoop);
+  }
+}
+
+export function setLivingPaused(paused) {
+  livingPaused = Boolean(paused);
+  if (!livingPaused && !livingRaf && livingCanvas) {
+    livingLastTs = performance.now();
+    livingRaf = requestAnimationFrame(livingLoop);
+  }
+}
+
+// ==================== 5C. 四大剧集专属卡通贴纸系统 ====================
+const STICKER_PACKS = {
+  liaozhai: {
+    burstColors: ['#60a5fa', '#e0505b', '#f5c96b', '#ffffff'],
+    heroStickers: [
+      {
+        pos: 'st-tl',
+        title: '聊斋红灯笼 · 点亮灯火',
+        svg: `<svg viewBox="0 0 64 64" width="44" height="44"><line x1="32" y1="4" x2="32" y2="14" stroke="#8a3b2c" stroke-width="3"/><rect x="24" y="13" width="16" height="5" rx="2" fill="#f5c96b" stroke="#3d2220" stroke-width="2"/><ellipse cx="32" cy="34" rx="18" ry="16" fill="#e0464f" stroke="#3d2220" stroke-width="2.5"/><path d="M24,19 Q21,34 24,49 M40,19 Q43,34 40,49" fill="none" stroke="#ff9aa2" stroke-width="1.6" opacity="0.7"/><rect x="25" y="49" width="14" height="4" rx="2" fill="#f5c96b" stroke="#3d2220" stroke-width="2"/><line x1="32" y1="53" x2="32" y2="61" stroke="#e0464f" stroke-width="3" stroke-linecap="round"/></svg>`,
+      },
+      {
+        pos: 'st-br',
+        title: '捉妖司灵符 · 点击撒雪',
+        svg: `<svg viewBox="0 0 64 64" width="44" height="44"><g transform="rotate(8 32 32)"><rect x="16" y="8" width="32" height="48" rx="6" fill="#ffe48f" stroke="#b91c1c" stroke-width="2.8"/><line x1="22" y1="18" x2="42" y2="18" stroke="#b91c1c" stroke-width="2"/><text x="32" y="39" text-anchor="middle" font-size="18" font-weight="900" fill="#b91c1c">雪</text><circle cx="32" cy="48" r="3" fill="#b91c1c"/></g></svg>`,
+      },
+    ],
+    briefSticker: `<svg viewBox="0 0 64 46" width="52" height="38"><path d="M12,40 L17,12 L30,24 Z" fill="#fffaf2" stroke="#3b2620" stroke-width="2.5" stroke-linejoin="round"/><path d="M52,40 L47,12 L34,24 Z" fill="#fffaf2" stroke="#3b2620" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="32" cy="34" rx="22" ry="14" fill="#fffaf2" stroke="#3b2620" stroke-width="2.5"/><circle cx="24" cy="31" r="2.6" fill="#3b2620"/><circle cx="40" cy="31" r="2.6" fill="#3b2620"/><circle cx="19" cy="35" r="3.5" fill="#ffb3c1" opacity="0.8"/><circle cx="45" cy="35" r="3.5" fill="#ffb3c1" opacity="0.8"/><polygon points="30,34 34,34 32,37" fill="#e0505b"/></svg>`,
+  },
+  maple: {
+    burstColors: ['#d9383a', '#f97316', '#f5c96b', '#fb7185'],
+    heroStickers: [
+      {
+        pos: 'st-tl',
+        title: '关山赤枫 · 点击飘枫',
+        svg: `<svg viewBox="0 0 64 64" width="46" height="46"><g transform="rotate(-14 32 32)"><path d="M32,8 L38,23 L54,20 L42,32 L50,45 L34,39 L32,54 L29,39 L14,45 L22,32 L10,20 L26,23 Z" fill="#df3b3e" stroke="#471819" stroke-width="2.5" stroke-linejoin="round"/><path d="M32,16 L32,46 M32,31 L20,24 M32,31 L44,24" stroke="#ffd59e" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/></g></svg>`,
+      },
+      {
+        pos: 'st-br',
+        title: '长庆侯红缨剑 · 点击出鞘',
+        svg: `<svg viewBox="0 0 64 64" width="46" height="46"><g transform="rotate(35 32 32)"><rect x="29" y="8" width="6" height="30" rx="2" fill="#e8eff8" stroke="#2c2429" stroke-width="2.4"/><path d="M20,38 L44,38 L39,44 L25,44 Z" fill="#e8b44c" stroke="#331c18" stroke-width="2.2"/><rect x="29" y="44" width="6" height="11" rx="2" fill="#521d24" stroke="#331c18" stroke-width="2.2"/><path d="M32,55 Q39,62 31,64 Q25,60 28,55 Z" fill="#e0323c"/></g></svg>`,
+      },
+    ],
+    briefSticker: `<svg viewBox="0 0 64 46" width="52" height="38"><circle cx="38" cy="22" r="14" fill="#ffe19c" opacity="0.85"/><path d="M22,22 L27,13 L30,20 L38,17 L32,25 L37,31 L28,29 L25,36 L23,29 L14,31 L20,25 L14,17 L21,20 Z" fill="#d9383a" stroke="#471819" stroke-width="2" stroke-linejoin="round"/></svg>`,
+  },
+  starlight: {
+    burstColors: ['#8b5cf6', '#c4b5fd', '#f5c96b', '#60a5fa'],
+    heroStickers: [
+      {
+        pos: 'st-tl',
+        title: '白月银轮 · 点击洒月华',
+        svg: `<svg viewBox="0 0 64 64" width="44" height="44"><path d="M36,10 A20,20 0 1,0 52,40 A15,15 0 1,1 36,10 Z" fill="#fff3b8" stroke="#4f378b" stroke-width="2.6" stroke-linejoin="round"/><path d="M46,14 L48,9 L50,14 L55,16 L50,18 L48,23 L46,18 L41,16 Z" fill="#a78bfa"/></svg>`,
+      },
+      {
+        pos: 'st-br',
+        title: '梵星星轨罗盘 · 点击星爆',
+        svg: `<svg viewBox="0 0 64 64" width="44" height="44"><circle cx="32" cy="32" r="20" fill="#efe9ff" stroke="#6d47c7" stroke-width="2.6"/><circle cx="32" cy="32" r="12" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="3 3"/><path d="M32,14 L35,28 L49,32 L35,36 L32,50 L29,36 L15,32 L29,28 Z" fill="#7c3aed" stroke="#3b2075" stroke-width="1.8"/></svg>`,
+      },
+    ],
+    briefSticker: `<svg viewBox="0 0 64 46" width="52" height="38"><path d="M22,10 A14,14 0 1,0 34,32 A11,11 0 1,1 22,10 Z" fill="#f5d47a" stroke="#5b3ea8" stroke-width="2"/><path d="M44,14 L46,8 L48,14 L54,16 L48,18 L46,24 L44,18 L38,16 Z" fill="#8b5cf6"/></svg>`,
+  },
+  music: {
+    burstColors: ['#10b981', '#f5c96b', '#38bdf8', '#ffffff'],
+    heroStickers: [
+      {
+        pos: 'st-tl',
+        title: '翡翠青竹 · 点击清风',
+        svg: `<svg viewBox="0 0 64 64" width="44" height="44"><line x1="20" y1="54" x2="28" y2="10" stroke="#2d8a6b" stroke-width="4.5" stroke-linecap="round"/><path d="M25,22 Q44,10 52,24 Q36,30 25,22 Z" fill="#34d399" stroke="#1e5e49" stroke-width="2.2"/><path d="M23,36 Q42,30 48,44 Q32,46 23,36 Z" fill="#10b981" stroke="#1e5e49" stroke-width="2.2"/></svg>`,
+      },
+      {
+        pos: 'st-br',
+        title: '千晓古琵琶 · 点击拨弦',
+        svg: `<svg viewBox="0 0 64 64" width="46" height="46"><g transform="rotate(22 32 32)"><rect x="29.5" y="8" width="5" height="20" rx="2" fill="#7a4720" stroke="#3d2415" stroke-width="2"/><ellipse cx="32" cy="40" rx="13" ry="17" fill="#eab36c" stroke="#3d2415" stroke-width="2.4"/><line x1="29" y1="14" x2="29" y2="50" stroke="#fff6d6" stroke-width="1.2"/><line x1="35" y1="14" x2="35" y2="50" stroke="#fff6d6" stroke-width="1.2"/><text x="43" y="24" font-size="16" font-weight="900" fill="#d99b1e">♪</text></g></svg>`,
+      },
+    ],
+    briefSticker: `<svg viewBox="0 0 64 46" width="52" height="38"><path d="M12,28 Q28,12 48,22 Q32,36 12,28 Z" fill="#ffffff" stroke="#5b7aa6" stroke-width="2"/><text x="38" y="34" font-size="22" font-weight="900" fill="#d99b1e">♫</text></svg>`,
+  },
+};
+
+export function renderThemeStickers(stickerSet = 'liaozhai') {
+  const pack = STICKER_PACKS[stickerSet] || STICKER_PACKS.liaozhai;
+  const heroLayer = document.getElementById('hero-stickers-layer');
+  if (heroLayer) {
+    heroLayer.innerHTML = pack.heroStickers
+      .map(
+        (st, idx) => `
+        <button type="button" class="theme-sticker ${st.pos}" title="${st.title}" style="--st-delay:${idx * 0.08}s">
+          ${st.svg}
+        </button>`
+      )
+      .join('');
+    heroLayer.querySelectorAll('.theme-sticker').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        jellyBounce(btn, 1.35);
+        const r = btn.getBoundingClientRect();
+        burstParticles(r.left + r.width / 2, r.top + r.height / 2, {
+          colors: pack.burstColors,
+          count: 18,
+          speed: 4.8,
+        });
+      });
+    });
+  }
+  const briefCorner = document.getElementById('brief-corner-sticker');
+  if (briefCorner) {
+    briefCorner.innerHTML = pack.briefSticker;
+  }
 }
 
 // ==================== 6. 动态岛变形（随时可点 + 零卡顿极速响应） ====================

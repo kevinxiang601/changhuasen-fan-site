@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
-  <link rel="stylesheet" href="./styles.css?v=9" />
+  <link rel="stylesheet" href="./styles.css?v=10" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
 <body class="theme-sky theme-light-mode">
@@ -35,12 +35,15 @@
   <!-- 全屏粒子消散画布层 -->
   <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
 
-  <!-- 有生机的动态背景层（随剧集主题包切换漂浮元素与柔和流光云雾） -->
+  <!-- 60fps GPU 径向流光切肤涟漪层（零卡顿替代重型全屏截屏转场） -->
+  <div id="theme-ripple-wave" class="theme-ripple-wave" aria-hidden="true"></div>
+
+  <!-- 有生机的动态背景层（每部剧拥有独立物理画布动态与柔光流云） -->
   <div id="living-bg-layer" class="living-bg-layer" aria-hidden="true">
     <div class="aurora-orb orb-1"></div>
     <div class="aurora-orb orb-2"></div>
     <div class="aurora-orb orb-3"></div>
-    <div id="living-motifs" class="living-motifs"></div>
+    <canvas id="living-bg-canvas" class="living-bg-canvas"></canvas>
   </div>
 
   <!-- 🏝️ 飞雪灵动岛（动态岛变形 + 彩蛋收集进度 + 快捷换肤） -->
@@ -168,10 +171,12 @@
   </header>
 
   <main class="container main-content">
-    <!-- 紧凑精炼版 Hero（让今日快报首屏直达，不再刷半天） -->
+    <!-- 紧凑精炼版 Hero（让今日快报首屏直达 + 剧集专属贴纸与双层无闪淡入背景） -->
     <section class="hero-card glow-border">
       <div id="hero-bg-art" class="hero-bg-art" style="background-image: url('./liaozhai-scene.jpg');"></div>
+      <div id="hero-bg-art-alt" class="hero-bg-art hero-bg-alt" aria-hidden="true"></div>
       <div class="hero-overlay"></div>
+      <div id="hero-stickers-layer" class="hero-stickers-layer"></div>
 
       <div class="hero-grid hero-compact-grid">
         <div class="hero-left">
@@ -222,6 +227,7 @@
       </div>
 
       <div class="digest-brief-card glow-border-soft">
+        <div id="brief-corner-sticker" class="brief-corner-sticker" aria-hidden="true"></div>
         <div class="brief-top-row">
           <div class="brief-date-line">
             <span class="seal-tag" id="digest-day-tag">今日快报</span>
@@ -732,6 +738,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=9"></script>
+  <script type="module" src="./app.js?v=10"></script>
 </body>
 </html>

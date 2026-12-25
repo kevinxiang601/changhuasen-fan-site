@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky-gl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7fffb"/>
+      <stop offset="52%" stop-color="#dff8ec"/>
+      <stop offset="100%" stop-color="#c9efe1"/>
+    </linearGradient>
+    <radialGradient id="mist-gl" cx="72%" cy="34%" r="36%">
+      <stop offset="0%" stop-color="#fffce8" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#bbf2dc" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#bbf2dc" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#sky-gl)"/>
+  <rect width="1200" height="420" fill="url(#mist-gl)"/>
+  <!-- 青绿水墨远山 -->
+  <path d="M0,322 Q220,235 460,295 Q700,220 960,285 Q1100,255 1200,282 L1200,420 L0,420 Z" fill="#a2dec7" opacity="0.45"/>
+  <path d="M0,360 Q280,296 580,342 Q880,282 1200,336 L1200,420 L0,420 Z" fill="#7fc9ae" opacity="0.38"/>
+  <!-- 飞翔白鹤剪影 -->
+  <path d="M840,126 Q868,104 892,126 Q914,104 942,124 Q910,124 892,138 Q872,126 840,126 Z" fill="#ffffff" opacity="0.88"/>
+  <!-- 左右翠竹与竹叶 -->
+  <g stroke="#3d9979" stroke-opacity="0.45" fill="#46ab88" fill-opacity="0.42">
+    <line x1="78" y1="0" x2="64" y2="420" stroke-width="8"/>
+    <line x1="128" y1="0" x2="140" y2="420" stroke-width="5"/>
+    <path d="M74,88 Q120,66 146,96 Q106,104 74,88 Z"/>
+    <path d="M70,164 Q118,148 138,176 Q102,184 70,164 Z"/>
+    <line x1="1124" y1="0" x2="1138" y2="420" stroke-width="8"/>
+    <path d="M1126,96 Q1074,76 1052,106 Q1092,114 1126,96 Z"/>
+    <path d="M1132,176 Q1084,158 1064,188 Q1100,196 1132,176 Z"/>
+  </g>
+  <!-- 淡金飘浮古乐音符 -->
+  <g fill="#dfa22a" opacity="0.52" font-weight="900">
+    <text x="340" y="130" font-size="32">♪</text>
+    <text x="588" y="98" font-size="36">♫</text>
+    <text x="770" y="182" font-size="26">♪</text>
+  </g>
+</svg>

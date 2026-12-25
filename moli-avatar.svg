@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <radialGradient id="bg-ml" cx="50%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#f7f2ff"/>
+      <stop offset="52%" stop-color="#dfd3ff"/>
+      <stop offset="100%" stop-color="#7c68b8"/>
+    </radialGradient>
+    <linearGradient id="robe-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#dbeeff"/>
+      <stop offset="100%" stop-color="#b5d3f8"/>
+    </linearGradient>
+    <linearGradient id="robe-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#583c8c"/>
+      <stop offset="55%" stop-color="#332059"/>
+      <stop offset="100%" stop-color="#1b1133"/>
+    </linearGradient>
+    <linearGradient id="silver-ml" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#d5e2f7"/>
+      <stop offset="100%" stop-color="#8b9cc4"/>
+    </linearGradient>
+    <linearGradient id="hair-ml" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2c2640"/>
+      <stop offset="55%" stop-color="#1a1529"/>
+      <stop offset="100%" stop-color="#0f0c1a"/>
+    </linearGradient>
+    <radialGradient id="skin-ml" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#fff8f4"/>
+      <stop offset="78%" stop-color="#fbe6db"/>
+      <stop offset="100%" stop-color="#efd0c2"/>
+    </radialGradient>
+    <filter id="glow-ml" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- 幽兰白月星海背景 -->
+  <rect width="400" height="400" fill="url(#bg-ml)"/>
+  <!-- 背景大白月光晕 -->
+  <circle cx="200" cy="145" r="120" fill="#ffffff" opacity="0.45"/>
+  <path d="M308,52 A38,38 0 1,0 342,102 A30,30 0 1,1 308,52 Z" fill="#fffbe6" filter="url(#glow-ml)"/>
+
+  <!-- 星空星轨与紫金星芒 -->
+  <g stroke="#ffffff" stroke-opacity="0.45" fill="none">
+    <ellipse cx="200" cy="196" rx="164" ry="74" transform="rotate(-16 200 196)" stroke-width="1.8" stroke-dasharray="6 8"/>
+  </g>
+  <g fill="#fff8d6" filter="url(#glow-ml)">
+    <path d="M68,82 L71,72 L74,82 L84,85 L74,88 L71,98 L68,88 L58,85 Z"/>
+    <path d="M332,202 L334,195 L336,202 L343,204 L336,206 L334,213 L332,206 L325,204 Z"/>
+    <circle cx="96" cy="240" r="3.2"/>
+    <circle cx="316" cy="146" r="3.8"/>
+    <circle cx="56" cy="166" r="2.6"/>
+  </g>
+
+  <!-- 长发背影 -->
+  <path d="M122,152 Q104,230 108,302 Q144,292 158,260 L242,260 Q258,292 292,302 Q296,226 278,152 Z" fill="url(#hair-ml)" stroke="#1a1428" stroke-width="4"/>
+
+  <!-- 双面宿命仙袍：左侧清冷白蓝（重昭）+ 右侧暗紫星纹披风（陌离） -->
+  <path d="M112,276 Q92,330 82,400 L205,400 L205,256 Q152,256 112,276 Z" fill="url(#robe-light)" stroke="#241c38" stroke-width="4"/>
+  <path d="M198,256 Q252,256 288,276 Q308,330 318,400 L198,400 Z" fill="url(#robe-dark)" stroke="#241c38" stroke-width="4"/>
+  <!-- 仙袍交领与星纹银边 -->
+  <path d="M156,274 L200,328 L244,274" fill="none" stroke="#8fb8ee" stroke-width="5"/>
+  <path d="M168,274 L200,312 L232,274" fill="#ffffff" stroke="#241c38" stroke-width="3.2"/>
+  <path d="M212,298 L284,322 M218,342 L296,368" stroke="#cbb8ff" stroke-width="2.4" stroke-dasharray="4 5" opacity="0.8"/>
+  <!-- 腰间银月玉佩 -->
+  <rect x="160" y="346" width="80" height="16" rx="6" fill="#463278" stroke="#241c38" stroke-width="3"/>
+  <circle cx="200" cy="354" r="11" fill="url(#silver-ml)" stroke="#241c38" stroke-width="2.8"/>
+  <path d="M197,348 A6,6 0 1,0 205,358 A4.5,4.5 0 1,1 197,348 Z" fill="#6b46c1"/>
+
+  <!-- 悬浮在指尖的紫金仙月灵力球 -->
+  <g transform="translate(88,312)" filter="url(#glow-ml)">
+    <circle cx="0" cy="0" r="24" fill="#c4b5fd" opacity="0.45"/>
+    <circle cx="0" cy="0" r="14" fill="#ffffff" opacity="0.9"/>
+    <path d="M-4,-8 A9,9 0 1,0 7,6 A7,7 0 1,1 -4,-8 Z" fill="#7c3aed"/>
+  </g>
+  <circle cx="114" cy="346" r="13" fill="url(#skin-ml)" stroke="#241c38" stroke-width="3.2"/>
+
+  <!-- 脖颈与头脸 -->
+  <rect x="185" y="248" width="30" height="28" rx="10" fill="#eed0c2" stroke="#241c38" stroke-width="3.2"/>
+  <ellipse cx="122" cy="204" rx="13" ry="16" fill="url(#skin-ml)" stroke="#241c38" stroke-width="3.6"/>
+  <ellipse cx="278" cy="204" rx="13" ry="16" fill="url(#skin-ml)" stroke="#241c38" stroke-width="3.6"/>
+  <path d="M126,162 Q126,258 200,262 Q274,258 274,162 Q274,102 200,102 Q126,102 126,162 Z" fill="url(#skin-ml)" stroke="#241c38" stroke-width="4.2"/>
+
+  <!-- 淡粉脸晕 -->
+  <ellipse cx="152" cy="218" rx="14" ry="7.5" fill="#f3a6cf" opacity="0.42"/>
+  <ellipse cx="248" cy="218" rx="14" ry="7.5" fill="#f3a6cf" opacity="0.42"/>
+
+  <!-- 星眸大眼（带紫金流光虹膜） -->
+  <g>
+    <ellipse cx="164" cy="196" rx="17" ry="19" fill="#23193b"/>
+    <ellipse cx="164" cy="202" rx="13" ry="11" fill="#7b61bf"/>
+    <circle cx="158" cy="189" r="6" fill="#ffffff"/>
+    <circle cx="171" cy="204" r="3.2" fill="#ffe89e"/>
+    <path d="M144,185 Q164,174 183,186" fill="none" stroke="#1b1430" stroke-width="4" stroke-linecap="round"/>
+
+    <ellipse cx="236" cy="196" rx="17" ry="19" fill="#23193b"/>
+    <ellipse cx="236" cy="202" rx="13" ry="11" fill="#7b61bf"/>
+    <circle cx="230" cy="189" r="6" fill="#ffffff"/>
+    <circle cx="243" cy="204" r="3.2" fill="#ffe89e"/>
+    <path d="M217,186 Q236,174 256,185" fill="none" stroke="#1b1430" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- 温润星眉与浅笑 -->
+  <path d="M146,169 Q164,163 182,169" fill="none" stroke="#241c38" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M218,169 Q236,163 254,169" fill="none" stroke="#241c38" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M192,231 Q200,236 208,231" fill="none" stroke="#52375c" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- 飘逸仙侠刘海 -->
+  <path d="M116,186 Q108,118 156,88 Q200,72 244,88 Q292,118 284,186 Q274,156 260,142 L254,174 Q240,148 228,136 L216,168 Q202,144 196,132 L180,170 Q168,144 156,136 L144,174 Q132,154 116,186 Z" fill="url(#hair-ml)" stroke="#161124" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M150,118 Q174,104 196,114 M214,114 Q236,104 256,120" fill="none" stroke="#6c5ea1" stroke-width="4.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- 银玉白月发冠 -->
+  <ellipse cx="200" cy="76" rx="25" ry="21" fill="url(#hair-ml)" stroke="#161124" stroke-width="3.8"/>
+  <path d="M175,82 L185,48 L200,60 L215,48 L225,82 Z" fill="url(#silver-ml)" stroke="#241c38" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M196,62 A8,8 0 1,0 206,74 A6,6 0 1,1 196,62 Z" fill="#8b5cf6"/>
+</svg>
