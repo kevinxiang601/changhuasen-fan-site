@@ -3,8 +3,8 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798177467954,
-    "lastCutoffBJT": "2026-12-25 13:44 (北京时间)",
+    "lastCutoffMs": 1798179956321,
+    "lastCutoffBJT": "2026-12-25 14:25 (北京时间)",
     "lastRefreshAddedCount": 18,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
@@ -83,17 +83,19 @@
   "digests": [
     {
       "date": "2026-12-25",
-      "cutoffTimeBJT": "2026-12-25 13:44 (北京时间)",
+      "cutoffTimeBJT": "2026-12-25 14:25 (北京时间)",
       "windowDescription": "云端自动同步：覆盖 2026-12-24 11:59 至 2026-12-25 11:59（北京时间，已实时去重）。",
       "hasReliableNewItems": true,
       "topSummary": [
-        "【今日重点】12月25日《新聊斋》热播期持续推进，超话圣诞追剧打卡、夏飞雪×喜悦剧情安利与 B站/小红书二创讨论保持高位。",
-        "【快截止提醒】2026微博之夜线上投票（年度星光人物 / 微博KING）总截止 2027-01-06 12:00，每日任务票次日清零，今晚前务必投完！",
-        "【跨年与商务核实】范思哲品牌大使商务稳步曝光；截至今日 10:15，各大卫视 2026-2027 跨年晚会暂未检索到常华森官宣名单，请以工作室官宣为准。"
+        "🔴 直播预警：@常华森「祝大家都平平安安健健康康的，明天直播见吧」",
+        "🌟 本人发声（12-24 22:31）：「祝大家都平平安安健健康康的，明天直播见吧」",
+        "🎬 工作室更新（视频）：🩸  哪怕前路坎坷，哪怕遍体鳞伤，夏飞雪 @常华森 定要为公道而为之。  常华森Waston工",
+        "🔥 热门看点（630赞）：#常华森被纸人庆生好接地府#"
       ],
       "urgentDeadlines": [
-        "2026微博之夜每日免费推荐票：今晚 23:59 前清空当日票（总截止 2027-01-06 12:00）",
-        "《新聊斋》每日追剧更新：今晚 18:00 腾讯视频 VIP/SVIP 准时更新 2 集"
+        "🔴 直播提醒：@常华森 · 祝大家都平平安安健健康康的，明天直播见吧",
+        "📺 今晚 18:00 腾讯视频《新聊斋》VIP/SVIP 更新 2 集",
+        "⏰ 2026微博之夜每日免费票 23:59 清零（总截止 1月6日 12:00）"
       ],
       "platformStatus": [
         {
@@ -114,31 +116,14 @@
       ],
       "items": [
         {
-          "id": "wb-5379780228946717",
-          "category": "本人及工作室更新",
-          "credibility": "官宣",
-          "title": "常华森更博：晚安",
-          "summary": "@常华森 于 2026-12-24 22:37 发布微博：“晚安”，点击原帖可查看完整内容。",
-          "platform": "微博",
-          "account": "@常华森",
-          "publishTimeBJT": "2026-12-24 22:37",
-          "actualDate": "2026-12-24",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://m.weibo.cn/detail/5379780228946717",
-          "sourceNote": "实时同步自微博移动端公开检索（本人/工作室时间线），请以原帖为准",
-          "mergedPlatforms": [],
-          "tags": [
-            "常华森"
-          ],
-          "clipHighlight": ""
-        },
-        {
           "id": "wb-5379778804976248",
           "category": "本人及工作室更新",
           "credibility": "官宣",
-          "title": "常华森更博：祝大家都平平安安健健康康的，明天直播见吧",
-          "summary": "@常华森 于 2026-12-24 22:31 发布微博：“祝大家都平平安安健健康康的，明天直播见吧”，点击原帖可查看完整内容。",
+          "isOfficialAuthor": true,
+          "isSelf": true,
+          "isShortQuote": true,
+          "title": "常华森本人发声",
+          "summary": "祝大家都平平安安健健康康的，明天直播见吧",
           "platform": "微博",
           "account": "@常华森",
           "publishTimeBJT": "2026-12-24 22:31",
@@ -146,7 +131,16 @@
           "isDelayed": false,
           "originalDate": "",
           "url": "https://m.weibo.cn/detail/5379778804976248",
-          "sourceNote": "实时同步自微博移动端公开检索（本人/工作室时间线），请以原帖为准",
+          "images": [
+            "https://wx1.sinaimg.cn/thumbnail/005Lq3P4ly8ik1vs67nc4j30u00u0wkw.jpg"
+          ],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 678,
+            "comments": 2903,
+            "likes": 6909
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "常华森"
@@ -157,8 +151,11 @@
           "id": "wb-5379744251773658",
           "category": "本人及工作室更新",
           "credibility": "官宣",
-          "title": "工作室更博：🩸 #常华森夏飞雪雪条补给站# 哪怕前路坎坷，哪怕遍体鳞伤，夏飞雪 @…",
-          "summary": "🩸 #常华森夏飞雪雪条补给站# 哪怕前路坎坷，哪怕遍体鳞伤，夏飞雪 @常华森 定要为公道而为之。 #新聊斋# 常华森Waston工作室的微博视频（含视频）",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "title": "工作室：🩸 #常华森夏飞雪雪条补给站# 哪怕前路坎坷，哪怕遍体鳞伤，夏飞雪…",
+          "summary": "🩸 #常华森夏飞雪雪条补给站# 哪怕前路坎坷，哪怕遍体鳞伤，夏飞雪 @常华森 定要为公道而为之。 #新聊斋# 常华森Waston工作室的微博视频",
           "platform": "微博",
           "account": "@常华森Waston工作室",
           "publishTimeBJT": "2026-12-24 20:14",
@@ -166,20 +163,32 @@
           "isDelayed": false,
           "originalDate": "",
           "url": "https://m.weibo.cn/detail/5379744251773658",
-          "sourceNote": "实时同步自微博移动端公开检索（本人/工作室时间线），请以原帖为准",
+          "images": [
+            "https://wx2.sinaimg.cn/orj480/008gyNjpgy1ikc872nu95j31hc0u1k0u.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 133,
+            "comments": 105,
+            "likes": 972
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "新聊斋",
             "夏飞雪"
           ],
-          "clipHighlight": "含视频动态，可前往微博原帖播放"
+          "clipHighlight": ""
         },
         {
           "id": "wb-5379688501351275",
           "category": "本人及工作室更新",
           "credibility": "官宣",
-          "title": "工作室更博：🎨 #常华森夏飞雪雪条补给站# 一卷入画以寻迹，纸傀藏梦以鉴心，嗔痴难…",
-          "summary": "🎨 #常华森夏飞雪雪条补给站# 一卷入画以寻迹，纸傀藏梦以鉴心，嗔痴难断勘妄念…前路又见一程山色，且随夏飞雪 @常华森 一道共赏浮生百态。 #新聊斋#（含9张图）",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "title": "工作室：🎨 #常华森夏飞雪雪条补给站# 一卷入画以寻迹，纸傀藏梦以鉴心，嗔…",
+          "summary": "🎨 #常华森夏飞雪雪条补给站# 一卷入画以寻迹，纸傀藏梦以鉴心，嗔痴难断勘妄念…前路又见一程山色，且随夏飞雪 @常华森 一道共赏浮生百态。 #新聊斋#",
           "platform": "微博",
           "account": "@常华森Waston工作室",
           "publishTimeBJT": "2026-12-24 16:32",
@@ -187,20 +196,34 @@
           "isDelayed": false,
           "originalDate": "",
           "url": "https://m.weibo.cn/detail/5379688501351275",
-          "sourceNote": "实时同步自微博移动端公开检索（本人/工作室时间线），请以原帖为准",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikc1prhvfxj31jk28g7wj.jpg",
+            "https://wx1.sinaimg.cn/orj360/008gyNjpgy1ikc1q05lx6j31jk28gnpe.jpg",
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikc1q6wmojj31jk28ge82.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 126,
+            "comments": 118,
+            "likes": 1479
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "新聊斋",
             "夏飞雪"
           ],
-          "clipHighlight": "含 9 张配图"
+          "clipHighlight": ""
         },
         {
           "id": "wb-5379638518089389",
           "category": "本人及工作室更新",
           "credibility": "官宣",
-          "title": "工作室更博：👺 #常华森夏飞雪雪条补给站# 寻真之路纵千难万险仍无惧，夏飞雪 @常…",
-          "summary": "👺 #常华森夏飞雪雪条补给站# 寻真之路纵千难万险仍无惧，夏飞雪 @常华森 只求沉冤昭雪，以安故人之魂。 #新聊斋#（含9张图）",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "title": "工作室：👺 #常华森夏飞雪雪条补给站# 寻真之路纵千难万险仍无惧，夏飞雪 …",
+          "summary": "👺 #常华森夏飞雪雪条补给站# 寻真之路纵千难万险仍无惧，夏飞雪 @常华森 只求沉冤昭雪，以安故人之魂。 #新聊斋#",
           "platform": "微博",
           "account": "@常华森Waston工作室",
           "publishTimeBJT": "2026-12-24 13:13",
@@ -208,31 +231,55 @@
           "isDelayed": false,
           "originalDate": "",
           "url": "https://m.weibo.cn/detail/5379638518089389",
-          "sourceNote": "实时同步自微博移动端公开检索（本人/工作室时间线），请以原帖为准",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikbv17n3s5j32dc3k0kjo.jpg",
+            "https://wx2.sinaimg.cn/orj360/008gyNjpgy1ikbv1cbz2wj32dc3k0u10.jpg",
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikbv1if12uj32dc3k0nph.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 97,
+            "comments": 114,
+            "likes": 1411
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "新聊斋",
             "夏飞雪"
           ],
-          "clipHighlight": "含 9 张配图"
+          "clipHighlight": ""
         },
         {
-          "id": "wb-5379974757352081",
-          "category": "线下公开活动与直播",
-          "credibility": "媒体报道",
-          "title": "@新聊斋官微：#新聊斋养花局# 爱人如养花，今晚只谈真心，不设樊笼。今日17点，众人相…",
-          "summary": "#新聊斋养花局# 爱人如养花，今晚只谈真心，不设樊笼。今日17点，众人相聚直播间，聊一聊花海幻境的圈套、知己相逢的欢喜，诚邀各位“斋主”准时参加~ #新聊斋# @腾讯视频 独家热播。 点击预约： 网页链接（含1张图）（转114 / 评158 / 赞1742）",
+          "id": "wb-5379387697401819",
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "title": "工作室：🔥 #常华森夏飞雪雪条补给站# 遇魑魅亦逢善友，并肩便不畏前行！ …",
+          "summary": "🔥 #常华森夏飞雪雪条补给站# 遇魑魅亦逢善友，并肩便不畏前行！ 恭喜 #新聊斋# 腾讯视频站内热度值破26000，成功进入腾讯视频爱看俱乐部🎊承蒙厚爱，继续和夏飞雪 @常华森 一起闯关历险吧！",
           "platform": "微博",
-          "account": "@新聊斋官微",
-          "publishTimeBJT": "2026-12-25 11:30",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://m.weibo.cn/detail/5379974757352081",
-          "sourceNote": "实时同步自微博移动端公开检索（关键词搜索），请以原帖为准",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-23 20:37",
+          "actualDate": "2026-12-23",
+          "isDelayed": true,
+          "originalDate": "2026-12-23",
+          "url": "https://m.weibo.cn/detail/5379387697401819",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikb397h0m0j36683h0hee.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 461,
+            "comments": 447,
+            "likes": 3089
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
-            "新聊斋"
+            "新聊斋",
+            "夏飞雪"
           ],
           "clipHighlight": ""
         },
@@ -240,8 +287,11 @@
           "id": "wb-5379589733354630",
           "category": "线下公开活动与直播",
           "credibility": "媒体报道",
-          "title": "@伯文：#常华森被纸人庆生好接地府# #常华森剧组生日惊喜变惊吓# 常华森直播时…",
-          "summary": "#常华森被纸人庆生好接地府# #常华森剧组生日惊喜变惊吓# 常华森直播时说他拍夏飞雪时在剧组过生日恰逢中元节，于是有了以下场景⬇️周围围着这么一大群纸人给他过生日有点过于接地府了，这惊喜也变惊吓了吧 #新聊斋# 常华森（含视频、6张图）（转55 / 评33 / 赞621）",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "title": "#常华森被纸人庆生好接地府#",
+          "summary": "#常华森被纸人庆生好接地府# #常华森剧组生日惊喜变惊吓# 常华森直播时说他拍夏飞雪时在剧组过生日恰逢中元节，于是有了以下场景⬇️周围围着这么一大群纸人给他过生日有点过于接地府了，这惊喜也变惊吓了吧 #新聊斋# 常华森",
           "platform": "微博",
           "account": "@伯文",
           "publishTimeBJT": "2026-12-24 10:00",
@@ -249,49 +299,53 @@
           "isDelayed": true,
           "originalDate": "2026-12-24",
           "url": "https://m.weibo.cn/detail/5379589733354630",
-          "sourceNote": "实时同步自微博移动端公开检索（关键词搜索），请以原帖为准",
+          "images": [
+            "https://wx4.sinaimg.cn/orj360/0065YCtDgy1ikbq1g257oj30k00lcjs2.jpg",
+            "https://wx1.sinaimg.cn/orj360/0065YCtDgy1ikbq1rushxj30ey0dewem.jpg",
+            "https://wx1.sinaimg.cn/orj360/0065YCtDgy1ikbq1t9mc1j30f40qomy6.jpg"
+          ],
+          "mediaLabel": "视频 · 6图",
+          "metrics": {
+            "reposts": 56,
+            "comments": 34,
+            "likes": 630
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "新聊斋",
             "夏飞雪"
           ],
-          "clipHighlight": "含视频动态，可前往微博原帖播放"
+          "clipHighlight": ""
         },
         {
-          "id": "wb-5379356449833500",
-          "category": "线下公开活动与直播",
-          "credibility": "媒体报道",
-          "title": "@芒果捞MangoLove：张淼怡 常华森 #新聊斋# 喜悦夏飞雪胆小鬼陪看局直播全程回看20261…",
-          "summary": "张淼怡 常华森 #新聊斋# 喜悦夏飞雪胆小鬼陪看局直播全程回看20261223 芒果捞MangoLove的微博视频（含视频）（转25 / 评9 / 赞411）",
+          "id": "wb-5379393920961412",
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "title": "纸傀飞雪✖️夏飞雪",
+          "summary": "纸傀飞雪✖️夏飞雪",
           "platform": "微博",
-          "account": "@芒果捞MangoLove",
-          "publishTimeBJT": "2026-12-23 18:33",
+          "account": "@偷一口盐-",
+          "publishTimeBJT": "2026-12-23 21:01",
           "actualDate": "2026-12-23",
           "isDelayed": true,
           "originalDate": "2026-12-23",
-          "url": "https://m.weibo.cn/detail/5379356449833500",
-          "sourceNote": "实时同步自微博移动端公开检索（关键词搜索），请以原帖为准",
-          "mergedPlatforms": [],
-          "tags": [
-            "新聊斋",
-            "夏飞雪"
+          "url": "https://m.weibo.cn/detail/5379393920961412",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/006mvMsSly1ikb3spq4kgj31hc1z4kjl.jpg",
+            "https://wx3.sinaimg.cn/orj360/006mvMsSly1ikb3ta9defj31kw1s04qq.jpg",
+            "https://wx4.sinaimg.cn/orj360/006mvMsSly1ikb3sxlhy2j31kw2o0e82.jpg"
           ],
-          "clipHighlight": "含视频动态，可前往微博原帖播放"
-        },
-        {
-          "id": "wb-5379761368468089",
-          "category": "剧综与幕后花絮",
-          "credibility": "媒体报道",
-          "title": "@东义郡慈：当我看到这一闪而过的白嫩锁骨时… …… … 色差有了大了啊喂 这到底给他…",
-          "summary": "当我看到这一闪而过的白嫩锁骨时… …… … 色差有了大了啊喂 这到底给他上了多少黑粉啊 #常华森夏飞雪雪条补给站#（含1张图）（转64 / 评28 / 赞240）",
-          "platform": "微博",
-          "account": "@东义郡慈",
-          "publishTimeBJT": "2026-12-24 21:22",
-          "actualDate": "2026-12-24",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://m.weibo.cn/detail/5379761368468089",
-          "sourceNote": "实时同步自微博移动端公开检索（关键词搜索），请以原帖为准",
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 145,
+            "comments": 102,
+            "likes": 96
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "夏飞雪"
@@ -299,22 +353,100 @@
           "clipHighlight": ""
         },
         {
-          "id": "wb-5379387948273996",
+          "id": "wb-5379348292962134",
           "category": "剧综与幕后花絮",
           "credibility": "媒体报道",
-          "title": "@是么凹猫aaa：截止目前，常华森一年两部男主剧都进了腾讯爱看俱乐部，一部热度峰值2710…",
-          "summary": "截止目前，常华森一年两部男主剧都进了腾讯爱看俱乐部，一部热度峰值27101，一部暂时热度峰值26000以上🔥足以可见常华森一直是高回报率演员，不仅能把每一个小角色都诠释满分，当主角更是旺剧体质。 森毛更是全程为剧保驾护航式兜底 7w座ybc助力，在新聊斋几乎下沉没铺开营销的 .（含3张图）（转32 / 评31 / 赞297）",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "title": "#常华森夏飞雪#",
+          "summary": "这衙门地府把我们夏飞雪当成捏捏了 #常华森夏飞雪# 📿 #常华森新聊斋# @常华森 下周日_chs的微博视频",
           "platform": "微博",
-          "account": "@是么凹猫aaa",
-          "publishTimeBJT": "2026-12-23 20:38",
+          "account": "@下周日_chs",
+          "publishTimeBJT": "2026-12-23 18:00",
           "actualDate": "2026-12-23",
           "isDelayed": true,
           "originalDate": "2026-12-23",
-          "url": "https://m.weibo.cn/detail/5379387948273996",
-          "sourceNote": "实时同步自微博移动端公开检索（关键词搜索），请以原帖为准",
+          "url": "https://m.weibo.cn/detail/5379348292962134",
+          "images": [
+            "https://wx1.sinaimg.cn/orj480/0096yHenly1ikaypq81aoj30u00gx43p.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 122,
+            "comments": 37,
+            "likes": 219
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
-            "新聊斋"
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5379356449833500",
+          "category": "线下公开活动与直播",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "title": "#新聊斋#",
+          "summary": "张淼怡 常华森 #新聊斋# 喜悦夏飞雪胆小鬼陪看局直播全程回看20261223 芒果捞MangoLove的微博视频",
+          "platform": "微博",
+          "account": "@芒果捞MangoLove",
+          "publishTimeBJT": "2026-12-23 18:33",
+          "actualDate": "2026-12-23",
+          "isDelayed": true,
+          "originalDate": "2026-12-23",
+          "url": "https://m.weibo.cn/detail/5379356449833500",
+          "images": [
+            "https://wx4.sinaimg.cn/orj480/001UctmBgy1ikazkbexb3j60k00zkdiv02.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 25,
+            "comments": 9,
+            "likes": 411
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5379761368468089",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "当我看到这一闪而过的白嫩锁骨时… …… … 色差有了大了啊喂 这到底给他上了多少黑粉啊 #常华森夏飞雪雪条补给站#",
+          "platform": "微博",
+          "account": "@东义郡慈",
+          "publishTimeBJT": "2026-12-24 21:22",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5379761368468089",
+          "images": [
+            "https://wx4.sinaimg.cn/orj360/007eccaily1ikcado82m8j30db09z0tj.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 64,
+            "comments": 28,
+            "likes": 248
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪"
           ],
           "clipHighlight": ""
         },
@@ -323,7 +455,7 @@
           "category": "粉丝原创与社交平台讨论",
           "credibility": "粉丝记录",
           "title": "我真的觉得常华森和张淼怡两个人好配哦。就很有那种感觉，清冷道士和小太阳狐狸精的搭配，太般配啦。",
-          "summary": "来自豆瓣「emoji乐子组」的讨论帖，已有 10 条回复（2026-12-24 18:27 发布）。点击「原帖 ↗」可查看完整讨论。",
+          "summary": "",
           "platform": "豆瓣",
           "account": "emoji乐子组",
           "publishTimeBJT": "2026-12-24 18:27",
@@ -331,7 +463,10 @@
           "isDelayed": false,
           "originalDate": "",
           "url": "https://www.douban.com/group/topic/509652730/",
-          "sourceNote": "豆瓣小组公开讨论搜索（按最新发布时间排序）自动同步，请以原帖为准",
+          "metrics": {
+            "replies": 10
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "常华森"
@@ -343,7 +478,7 @@
           "category": "粉丝原创与社交平台讨论",
           "credibility": "粉丝记录",
           "title": "常华森现在是找到自己的赛道了吗，专门演大侠",
-          "summary": "来自豆瓣「¤LOMO¤」的讨论帖，已有 7 条回复（2026-12-24 14:27 发布）。点击「原帖 ↗」可查看完整讨论。",
+          "summary": "",
           "platform": "豆瓣",
           "account": "¤LOMO¤",
           "publishTimeBJT": "2026-12-24 14:27",
@@ -351,7 +486,10 @@
           "isDelayed": false,
           "originalDate": "",
           "url": "https://www.douban.com/group/topic/509631165/",
-          "sourceNote": "豆瓣小组公开讨论搜索（按最新发布时间排序）自动同步，请以原帖为准",
+          "metrics": {
+            "replies": 7
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "常华森"
@@ -363,7 +501,7 @@
           "category": "粉丝原创与社交平台讨论",
           "credibility": "粉丝记录",
           "title": "新聊斋这几集常华森变好看了",
-          "summary": "来自豆瓣「emoji乐子组」的讨论帖，已有 3 条回复（2026-12-24 12:44 发布）。点击「原帖 ↗」可查看完整讨论。",
+          "summary": "",
           "platform": "豆瓣",
           "account": "emoji乐子组",
           "publishTimeBJT": "2026-12-24 12:44",
@@ -371,7 +509,10 @@
           "isDelayed": false,
           "originalDate": "",
           "url": "https://www.douban.com/group/topic/509620212/",
-          "sourceNote": "豆瓣小组公开讨论搜索（按最新发布时间排序）自动同步，请以原帖为准",
+          "metrics": {
+            "replies": 3
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "新聊斋"
@@ -383,7 +524,7 @@
           "category": "粉丝原创与社交平台讨论",
           "credibility": "粉丝记录",
           "title": "张淼怡常华森演的真好啊啊啊吧",
-          "summary": "来自豆瓣「聊斋」的讨论帖，已有 2 条回复（2026-12-23 21:48 发布）。点击「原帖 ↗」可查看完整讨论。",
+          "summary": "",
           "platform": "豆瓣",
           "account": "聊斋",
           "publishTimeBJT": "2026-12-23 21:48",
@@ -391,10 +532,44 @@
           "isDelayed": true,
           "originalDate": "2026-12-23",
           "url": "https://www.douban.com/group/topic/509574335/",
-          "sourceNote": "豆瓣小组公开讨论搜索（按最新发布时间排序）自动同步，请以原帖为准",
+          "metrics": {
+            "replies": 2
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1YcSYzsEJ4",
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "真心被辜负的，总要承受双倍的痛苦#新聊斋 #孙凡清 #王一鸣 #姥姥 #梵煦 #宋祖儿# 常华森 #张淼怡",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 爱浪少年",
+          "publishTimeBJT": "2026-12-25 13:01",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1YcSYzsEJ4",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/0e24fd20f82ab71d21764b01ba31d3099a4218ff.jpg"
+          ],
+          "mediaLabel": "时长 0:46",
+          "metrics": {
+            "play": 474,
+            "danmaku": 0,
+            "favorites": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
           ],
           "clipHighlight": ""
         },
@@ -403,7 +578,7 @@
           "category": "粉丝原创与社交平台讨论",
           "credibility": "粉丝记录",
           "title": "“月落乌啼霜满天”",
-          "summary": "B站UP主「SiraEcho」发布的视频；简介：rm:HC★B；播放 18 · 弹幕 0 · 收藏 2",
+          "summary": "rm:HC★B",
           "platform": "B站",
           "account": "UP主 SiraEcho",
           "publishTimeBJT": "2026-12-25 09:13",
@@ -411,20 +586,29 @@
           "isDelayed": false,
           "originalDate": "",
           "url": "https://www.bilibili.com/video/BV1wPSezGESJ",
-          "sourceNote": "Bilibili 视频公开搜索（按发布时间排序）自动同步，请以原视频为准",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/8c3cfe464f8863b138f7ea2d6644f26806a3c4dd.jpg"
+          ],
+          "mediaLabel": "时长 0:12",
+          "metrics": {
+            "play": 27,
+            "danmaku": 0,
+            "favorites": 4
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "夏飞雪",
             "B站"
           ],
-          "clipHighlight": "可前往 B 站查看原片弹幕与高能节点"
+          "clipHighlight": ""
         },
         {
           "id": "bili-BV1DoStzrEqm",
           "category": "粉丝原创与社交平台讨论",
           "credibility": "粉丝记录",
           "title": "“狐妖女徒喜悦拜师捉妖师 夏飞雪 ，历经市井风波、师徒磨合与议婚，师父最终赠她定制宝剑，携手行走江湖”",
-          "summary": "B站UP主「晴沫恋雪」发布的视频；简介：BGM：一介书生；播放 119 · 弹幕 0 · 收藏 4",
+          "summary": "BGM：一介书生",
           "platform": "B站",
           "account": "UP主 晴沫恋雪",
           "publishTimeBJT": "2026-12-25 09:00",
@@ -432,331 +616,54 @@
           "isDelayed": false,
           "originalDate": "",
           "url": "https://www.bilibili.com/video/BV1DoStzrEqm",
-          "sourceNote": "Bilibili 视频公开搜索（按发布时间排序）自动同步，请以原视频为准",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/373c8310da4474e4fd1ec454024b1021350f5c7b.jpg"
+          ],
+          "mediaLabel": "时长 4:58",
+          "metrics": {
+            "play": 134,
+            "danmaku": 0,
+            "favorites": 4
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "新聊斋",
             "夏飞雪",
             "B站"
           ],
-          "clipHighlight": "可前往 B 站查看原片弹幕与高能节点"
+          "clipHighlight": ""
         },
         {
-          "id": "bili-BV1UnStzKE47",
+          "id": "bili-BV1keStz4EEM",
           "category": "粉丝原创与社交平台讨论",
           "credibility": "粉丝记录",
-          "title": "被虐被打被缚，惨但实在好味｜ 常华森 ｜ 夏飞雪 ｜重昭｜梵云飞｜",
-          "summary": "B站UP主「起床攀月亮」发布的视频；简介：惨惨的，美美的，很会演。；播放 1293 · 弹幕 1 · 收藏 31",
+          "title": "你和我，真的“空心”吗｜纸傀雪×千晓",
+          "summary": "",
           "platform": "B站",
-          "account": "UP主 起床攀月亮",
-          "publishTimeBJT": "2026-12-24 21:55",
+          "account": "UP主 厂花森森宝",
+          "publishTimeBJT": "2026-12-24 22:21",
           "actualDate": "2026-12-24",
           "isDelayed": false,
           "originalDate": "",
-          "url": "https://www.bilibili.com/video/BV1UnStzKE47",
-          "sourceNote": "Bilibili 视频公开搜索（按发布时间排序）自动同步，请以原视频为准",
+          "url": "https://www.bilibili.com/video/BV1keStz4EEM",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/2fe75542046387a0bee397d0e5c32b2afc003f76.jpg"
+          ],
+          "mediaLabel": "时长 1:0",
+          "metrics": {
+            "play": 122,
+            "danmaku": 0,
+            "favorites": 4
+          },
+          "sourceNote": "",
           "mergedPlatforms": [],
           "tags": [
             "夏飞雪",
+            "千晓",
             "B站"
           ],
-          "clipHighlight": "可前往 B 站查看原片弹幕与高能节点"
-        },
-        {
-          "id": "bili-BV19dStzGENA",
-          "category": "粉丝原创与社交平台讨论",
-          "credibility": "粉丝记录",
-          "title": "【 夏飞雪 | 常华森 】哎呀，被撩的不敢看她啦",
-          "summary": "B站UP主「吐司遇森森_」发布的视频；播放 220 · 弹幕 0 · 收藏 3",
-          "platform": "B站",
-          "account": "UP主 吐司遇森森_",
-          "publishTimeBJT": "2026-12-24 21:04",
-          "actualDate": "2026-12-24",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://www.bilibili.com/video/BV19dStzGENA",
-          "sourceNote": "Bilibili 视频公开搜索（按发布时间排序）自动同步，请以原视频为准",
-          "mergedPlatforms": [],
-          "tags": [
-            "新聊斋",
-            "夏飞雪",
-            "B站"
-          ],
-          "clipHighlight": "可前往 B 站查看原片弹幕与高能节点"
-        },
-        {
-          "id": "cloud-1798176321468-33sw",
-          "category": "剧综与幕后花絮",
-          "credibility": "媒体报道",
-          "title": "没点真本事就别演捉妖师!理工男出身的 常华森 ,在《新聊斋》把夏...",
-          "summary": "理工男出身的 常华森 ,在《新聊斋》把夏飞雪演成了这副样子 对于《新聊斋》这部剧,开播前,人们的关注度其实并不算高。毕竟,常华森这位演员,并非科班出身,高考成绩610分,而且之前出演的古...",
-          "platform": "百度资讯",
-          "account": "6天前",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://yule.sohu.com/a/1116947354_121968705",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "新聊斋",
-            "夏飞雪"
-          ],
           "clipHighlight": ""
-        },
-        {
-          "id": "cloud-1798176321469-a6y0",
-          "category": "剧综与幕后花絮",
-          "credibility": "媒体报道",
-          "title": "追剧脸盲了! 常华森 、陈鑫海、周柯宇傻傻分不清,他们3个也太像了吧",
-          "summary": "周柯宇、 常华森 、陈鑫海,都走过选秀,周柯宇2021年《创造营2021》进的INTO1,常华森《青春有你3》,陈鑫海《少年之名》。年龄挨着,清冷少年骨相,眉眼一收、下颌线一偏,侧面尤其难分。常华森和陈鑫海后来接了《八尾》,10月30号横店开机,一人一狐双男主,路透出来代拍直接把...",
-          "platform": "百度资讯",
-          "account": "12月10日",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://yule.sohu.com/a/1112759971_123035703",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "常华森"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "cloud-1798176321469-s4zx",
-          "category": "剧综与幕后花絮",
-          "credibility": "媒体报道",
-          "title": "常华森 分享进入娱乐圈经历,常华森吃拉面被递名片以为诈骗",
-          "summary": "00:38 0 来自北京市 潇湘晨报 记录平凡,看见温暖",
-          "platform": "百度资讯",
-          "account": "5月9日",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://fashion.ifeng.com/c/8szKen55Yme",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "常华森"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "cloud-1798176321469-2jrr",
-          "category": "剧综与幕后花絮",
-          "credibility": "媒体报道",
-          "title": "狐厂大明星| 常华森 回应“痞萌”标签 爆笑回忆偶遇白鹿名场面",
-          "summary": "常华森 :不过最近我也开始当 “现代人” 了,后面还是会回横店的,大家放心。 搜狐娱乐:那有没有什么事儿,是你拍古装之前完全不会,但现在已经练得挺熟练的呀? 常华森:也不能说非常熟练吧,...",
-          "platform": "百度资讯",
-          "account": "2025年11月11日",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://yule.sohu.com/a/953160558_114941",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "常华森"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "cloud-1798176321469-f18d",
-          "category": "剧综与幕后花絮",
-          "credibility": "媒体报道",
-          "title": "常华森 解读苏昌河:暗河传中的真实与矛盾,他想为这个角色正名!",
-          "summary": "他在拍摄《暗河传》的过程中,展现出了他对角色的深刻理解与独特见解。近日, 常华森 在一次...",
-          "platform": "百度资讯",
-          "account": "2025年11月8日",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://yule.sohu.com/a/952223438_122094388",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "常华森"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "cloud-1798176321469-indm",
-          "category": "剧综与幕后花絮",
-          "credibility": "媒体报道",
-          "title": "常华森 :我想为苏昌河正个名",
-          "summary": "常华森 ：我觉得在《暗河传》里，他做的事情挺对的，他做的选择也是挺对的。如果是我，站在结尾对刚开始的苏昌河说一句话，我会说，“相信你自己的选择。”我想为《暗河传》里的苏昌河正...",
-          "platform": "百度资讯",
-          "account": "2025年11月8日",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://baijiahao.baidu.com/s?id=1848187978280500621&wfr=spider&for=pc",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "常华森"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "cloud-1798176321469-eecq",
-          "category": "剧综与幕后花絮",
-          "credibility": "媒体报道",
-          "title": "三部热剧重要角色霸屏, 常华森 为什么资源这么好,到底什么来头?",
-          "summary": "常华森 不仅参演了《暗河传》、《水龙吟》和《天地剑心》这三部剧,而且在其中的角色各具特色...",
-          "platform": "百度资讯",
-          "account": "2025年11月3日",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://yule.sohu.com/a/950464841_122435024",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "常华森"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "cloud-1798176321469-us9g",
-          "category": "粉丝原创与社交平台讨论",
-          "credibility": "粉丝记录",
-          "title": "常华森 谈作为演员的收获 收获了成长和历练",
-          "summary": "【# 常华森 谈作为演员的收获# 收获了成长和历练】#常华森说还有很长一段路要走# 近日，@常华森 谈自己作为演员的得失，失去的是假期，是和曾经的大学同学很难再见的时光，收获的是作为青年演员的成长和历练。#常华森[超话]#2022年第一次来横店，是为了《一念关山》的试...",
-          "platform": "百度资讯",
-          "account": "2025年11月2日",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://baijiahao.baidu.com/s?id=1847642641156477737&wfr=spider&for=pc",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "一念关山"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "cloud-1798176321470-v9ru",
-          "category": "线下公开活动与直播",
-          "credibility": "粉丝记录",
-          "title": "明星 常华森 开直播讲高数引热议,倒也不必上升到“误人子弟”",
-          "summary": "12月19日，“ 常华森 ，内娱第一个直播讲高数的明星”词条在微博引发热议。事情还要追溯到12月17日，因为个人粉丝数量突破300万，常华森在微博给粉丝发福利，最终决定的福利内容是直播给...",
-          "platform": "百度资讯",
-          "account": "2023年12月19日",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://baijiahao.baidu.com/s?id=1785700166290311670&wfr=spider&for=pc",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "常华森"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "cloud-1798176321470-n9v4",
-          "category": "剧综与幕后花絮",
-          "credibility": "媒体报道",
-          "title": "常华森 :喜欢《一念关山》中情感饱满的戏",
-          "summary": "虽然非科班出身，但如今 常华森 非常喜欢演员这个职业且充满信心，“希望可以演好我能接到的每一个角色。”常华森在近期热播剧《一念关山》中饰演李同光。 受访者供图 常华森 出生日期：...",
-          "platform": "百度资讯",
-          "account": "2023年12月18日",
-          "publishTimeBJT": "2026-12-25 13:25",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://baijiahao.baidu.com/s?id=1785611174687981085&wfr=spider&for=pc",
-          "sourceNote": "",
-          "mergedPlatforms": [],
-          "tags": [
-            "一念关山"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "d20261225-01",
-          "category": "粉丝原创与社交平台讨论",
-          "credibility": "粉丝记录",
-          "title": "圣诞当日超话打卡、微博之夜双赛道冲票与 B站/小红书夏飞雪二创升温",
-          "summary": "12月25日当天，#常华森[超话]# 持续开展《新聊斋》安利打卡及2026微博之夜（年度星光人物、微博KING）每日投票；B站与小红书涌现大量夏飞雪雨中撑伞、白衣打戏、星光大赏红毯美学混剪。",
-          "platform": "微博超话 / B站 / 小红书",
-          "account": "#常华森[超话]# & 各平台二创作者",
-          "publishTimeBJT": "2026-12-25 09:30",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://weibo.com/p/231522b2b1b36be9ca2830f6a27e742a78f307",
-          "sourceNote": "合并跨平台粉丝讨论，不含非公开行程",
-          "mergedPlatforms": [
-            "B站“常华森 夏飞雪”标签",
-            "小红书剧粉安利帖"
-          ],
-          "tags": [
-            "超话打卡",
-            "微博之夜",
-            "二创安利",
-            "新聊斋"
-          ],
-          "clipHighlight": "雨中撑伞动态感 + 打戏凌厉转身切片为当前 B 站高播放卡点素材"
-        },
-        {
-          "id": "d20261225-02",
-          "category": "采访/杂志/商务",
-          "credibility": "媒体报道",
-          "title": "商务与跨年核实：范思哲品牌大使稳步曝光，跨年卫视阵容暂未官宣",
-          "summary": "商务方面常华森此前已升任范思哲（Versace）品牌大使，年末曝光稳定；待播储备《古乐风华录》《美人余》《从红月开始》持续受关注。经核查，目前各大卫视 2026-2027 跨年晚会暂未官宣常华森加盟，网络仅见“阿乐星愿跨年云盛典”等线上星光评选互动，切勿轻信未证实网传名单。",
-          "platform": "媒体综合核实",
-          "account": "官方公开资料交叉核验",
-          "publishTimeBJT": "2026-12-25 09:50",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AEWaston%E5%B7%A5%E4%BD%9C%E5%AE%A4",
-          "sourceNote": "严守“不传无依据爆料”原则，明确区分已确认商务身份与未官宣跨年行程",
-          "mergedPlatforms": [],
-          "tags": [
-            "范思哲",
-            "待播剧",
-            "跨年核实",
-            "避谣"
-          ],
-          "clipHighlight": ""
-        },
-        {
-          "id": "d20261225-03",
-          "category": "剧综与幕后花絮",
-          "credibility": "官宣",
-          "title": "《新聊斋》今晚 18:00 腾讯视频继续双更，海外 WeTV / Disney+ 同步热播",
-          "summary": "古装志怪单元剧《新聊斋》（全40集）每晚 18:00 在腾讯视频 VIP/SVIP 稳定日更2集，夏飞雪与喜悦串联六大单元，预计 2027年1月上旬迎来 VIP 大结局。",
-          "platform": "腾讯视频",
-          "account": "腾讯视频 / @新聊斋官微",
-          "publishTimeBJT": "2026-12-25 08:00",
-          "actualDate": "2026-12-25",
-          "isDelayed": false,
-          "originalDate": "",
-          "url": "https://v.qq.com/x/search/?q=%E6%96%B0%E8%81%8A%E6%96%8B",
-          "sourceNote": "按官方追剧日历核实；具体单元加更请以腾讯视频站内弹窗为准",
-          "mergedPlatforms": [
-            "WeTV / Disney+ 海外同步"
-          ],
-          "tags": [
-            "新聊斋",
-            "夏飞雪",
-            "追剧日历"
-          ],
-          "clipHighlight": "关注每晚新集白衣捉妖打戏与角色高光台词"
         }
       ]
     },
@@ -958,6 +865,36 @@
     }
   ],
   "events": [
+    {
+      "id": "evt-cloud-1798179969639-wi7",
+      "title": "#新聊斋#",
+      "status": "最新动态",
+      "credibility": "媒体报道",
+      "type": "公开活动",
+      "date": "2026-12-23",
+      "dateDisplay": "2026-12-23",
+      "deadlineBJT": "",
+      "city": "以官宣为准",
+      "venue": "@芒果捞MangoLove",
+      "requirement": "张淼怡 常华森 #新聊斋# 喜悦夏飞雪胆小鬼陪看局直播全程回看20261223 芒果捞MangoLove的微博视频",
+      "entryUrl": "https://m.weibo.cn/detail/5379356449833500",
+      "changes": "自动同步（2026-12-25 14:25）"
+    },
+    {
+      "id": "evt-cloud-1798179969639-127",
+      "title": "#常华森被纸人庆生好接地府#",
+      "status": "最新动态",
+      "credibility": "媒体报道",
+      "type": "公开活动",
+      "date": "2026-12-24",
+      "dateDisplay": "2026-12-24",
+      "deadlineBJT": "",
+      "city": "以官宣为准",
+      "venue": "@伯文",
+      "requirement": "#常华森被纸人庆生好接地府# #常华森剧组生日惊喜变惊吓# 常华森直播时说他拍夏飞雪时在剧组过生日恰逢中元节，于是有了以下场景⬇️周围围着这么一大群纸人给他过生日有点过于接地府了，这惊喜也变惊吓了吧 #新聊斋# 常华森",
+      "entryUrl": "https://m.weibo.cn/detail/5379589733354630",
+      "changes": "自动同步（2026-12-25 14:25）"
+    },
     {
       "id": "evt-cloud-1798177479190-k2u",
       "title": "@芒果捞MangoLove：张淼怡 常华森 #新聊斋# 喜悦夏飞雪胆小鬼陪看局直播全程回看20261…",
