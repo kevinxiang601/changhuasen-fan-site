@@ -922,32 +922,153 @@ body.theme-night .aurora-orb { opacity: 0.26; }
   }
 }
 
-@media (max-width: 600px) {
+.hero-compact-grid {
+  grid-template-columns: 1.85fr 0.65fr;
+  padding: 16px 24px;
+  gap: 18px;
+}
+
+.hero-compact-grid .hero-heading {
+  font-size: 1.95rem;
+  margin-bottom: 12px;
+}
+
+.hero-compact-grid .mascot-frame {
+  width: 150px;
+  padding: 5px;
+  border-radius: 20px;
+}
+
+.hero-compact-grid .mascot-img {
+  height: 136px;
+  border-radius: 15px;
+}
+
+.hero-compact-grid .mascot-bubble {
+  font-size: 0.82rem;
+  padding: 6px 11px;
+  max-width: 220px;
+}
+
+.portals-bottom {
+  margin-top: 26px;
+  margin-bottom: 4px;
+}
+
+.portals-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.portal-env-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.news-meta-line {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+@media (max-width: 680px) {
   html {
-    font-size: calc(15.5px * var(--font-scale));
+    font-size: calc(17px * var(--font-scale));
   }
   .container {
-    padding: 0 14px;
+    padding: 0 13px;
   }
   .site-header {
-    padding-top: 46px;
+    padding-top: 44px;
+  }
+  .header-inner {
+    padding-top: 8px;
+    padding-bottom: 6px;
+    gap: 8px;
+  }
+  .brand-sub,
+  .bjt-clock {
+    display: none;
+  }
+  .brand-badge {
+    width: 40px;
+    height: 40px;
+  }
+  .brand-title {
+    font-size: 1.32rem;
+  }
+  .header-actions {
+    gap: 6px;
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .header-actions .btn {
+    padding: 6px 10px;
+    font-size: 0.82rem;
+  }
+  .main-content {
+    padding-top: 12px;
+  }
+  .hero-compact-grid {
+    grid-template-columns: 1fr auto;
+    padding: 13px 14px;
+    gap: 10px;
+    align-items: center;
+  }
+  .hero-compact-grid .hero-heading {
+    font-size: 1.32rem;
+    margin-bottom: 8px;
+  }
+  .hero-compact-grid .hero-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .stat-chip {
+    padding: 7px 9px;
+    border-radius: 10px;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+  }
+  .stat-chip strong {
+    font-size: 0.86rem;
+  }
+  .hero-compact-grid .mascot-bubble {
+    display: none;
+  }
+  .hero-compact-grid .mascot-frame {
+    width: 96px;
+    padding: 4px;
+    border-radius: 16px;
+  }
+  .hero-compact-grid .mascot-img {
+    height: 90px;
+    border-radius: 12px;
+  }
+  .hero-compact-grid .mascot-tag {
+    font-size: 0.68rem;
+    margin-top: 3px;
   }
   .island-compact {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     gap: 5px;
   }
-  .hero-grid {
-    padding: 18px 16px;
-    gap: 16px;
+  .digest-brief-card,
+  .news-card,
+  .card {
+    padding: 15px;
   }
-  .hero-heading {
-    font-size: 1.65rem;
+  .news-title {
+    font-size: 1.12rem;
   }
-  .mascot-frame {
-    width: 184px;
-  }
-  .mascot-img {
-    height: 170px;
+  .news-summary,
+  .bullet-list {
+    font-size: 0.96rem;
   }
   .roles-grid-compact,
   .drama-units-grid,
@@ -956,13 +1077,13 @@ body.theme-night .aurora-orb { opacity: 0.26; }
   .form-row-2 {
     grid-template-columns: 1fr;
   }
-  .bjt-clock {
-    font-size: 0.76rem;
-    padding: 5px 10px;
-  }
   .search-input {
     min-width: 100%;
     width: 100%;
+  }
+  .portal-chip {
+    padding: 8px 13px;
+    font-size: 0.9rem;
   }
 }
 

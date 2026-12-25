@@ -17,8 +17,12 @@ const EGG_META = {
 };
 const TOTAL_EGGS = Object.keys(EGG_META).length;
 
-// 新版本 key（自动重置之前已解锁的测试记录，从 0/12 重新开始探索！）
-const EGG_STORAGE_KEY = 'fx_eggs_v2';
+// 重置彩蛋进度（清除旧版记录，从 0/12 全新开始探索）
+const EGG_STORAGE_KEY = 'fx_eggs_v3';
+try {
+  localStorage.removeItem('fx_eggs_v1');
+  localStorage.removeItem('fx_eggs_v2');
+} catch {}
 let unlockedEggs = new Set(JSON.parse(localStorage.getItem(EGG_STORAGE_KEY) || '[]'));
 
 // ==================== 1. 弹性果冻 (Elastic Jelly Physics) ====================

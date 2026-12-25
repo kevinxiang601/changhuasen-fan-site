@@ -617,10 +617,12 @@ function applyThemePack(packId, { switchColor = true } = {}) {
 
   document.getElementById('island-title').textContent = pack.islandTitle;
   document.getElementById('hero-bg-art').style.backgroundImage = `url('${pack.heroBgUrl}')`;
-  document.getElementById('hero-kicker').textContent = pack.heroKicker;
+  const kickerEl = document.getElementById('hero-kicker');
+  if (kickerEl) kickerEl.textContent = pack.heroKicker;
   document.getElementById('hero-heading-prefix').textContent = pack.heroHeadingPrefix;
   document.getElementById('hero-heading-accent').textContent = pack.heroHeadingAccent;
-  document.getElementById('hero-desc').textContent = pack.heroDesc;
+  const descEl = document.getElementById('hero-desc');
+  if (descEl) descEl.textContent = pack.heroDesc;
   document.getElementById('mascot-avatar-img').src = pack.avatarUrl;
   document.getElementById('mascot-tag').textContent = pack.mascotTag;
 
@@ -826,16 +828,46 @@ function switchToTab(tabId) {
 }
 
 // ==================== Renderers ====================
+// ==================== Mobile / WeChat Smart App-Wake URLs ====================
+const IS_WECHAT = /MicroMessenger/i.test(navigator.userAgent);
+const IS_MOBILE = IS_WECHAT || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+function resolvePortalUrl(p) {
+  if (!IS_MOBILE) return p.url;
+  const name = p.name || '';
+  if (name.includes('常华森 · 微博')) return 'https://m.weibo.cn/n/%E5%B8%B8%E5%8D%8E%E6%A3%AE';
+  if (name.includes('工作室 · 微博')) return 'https://m.weibo.cn/n/%E5%B8%B8%E5%8D%8E%E6%A3%AEWaston%E5%B7%A5%E4%BD%9C%E5%AE%A4';
+  if (name.includes('超话')) return 'https://m.weibo.cn/p/index?containerid=100808b2b1b36be9ca2830f6a27e742a78f307';
+  if (name.includes('新聊斋官微')) return 'https://m.weibo.cn/n/%E6%96%B0%E8%81%8A%E6%96%8B%E5%AE%98%E5%BE%AE';
+  if (name.includes('腾讯视频')) return 'https://m.v.qq.com/search.html?act=0&keyWord=%E6%96%B0%E8%81%8A%E6%96%8B';
+  if (name.includes('B站')) return 'https://m.bilibili.com/search?keyword=%E5%B8%B8%E5%8D%8E%E6%A3%AE%20%E5%A4%8F%E9%A3%9E%E9%9B%AA';
+  if (name.includes('豆瓣')) return 'https://m.douban.com/search/?query=%E6%96%B0%E8%81%8A%E6%96%8B';
+  if (name.includes('常华森 · 抖音')) return 'https://m.douyin.com/share/user/MS4wLjABAAAAi9mQ08rLq963gJgKjY29aHk14xX2gW88b50XlV5bY64';
+  if (name.includes('工作室 · 抖音')) return 'https://www.iesdouyin.com/share/search/chsstudio';
+  if (name.includes('小红书')) return 'https://www.xiaohongshu.com/search_result?keyword=%E5%B8%B8%E5%8D%8E%E6%A3%AE';
+  return p.url;
+}
+
 function renderPortals() {
+  const envBadge = document.getElementById('portal-env-badge');
+  if (envBadge) {
+    envBadge.textContent = IS_WECHAT
+      ? '📱 微信模式 · 点击进入支持一键打开 App 的移动页'
+      : IS_MOBILE
+      ? '📱 手机模式 · 已切换移动唤起页'
+      : '';
+  }
   const list = document.getElementById('portals-list');
   list.innerHTML = (APP_STATE.officialPortals || [])
-    .map(
-      (p) => `
-      <a class="portal-chip" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(p.handle)}">
-        <span>${escapeHtml(p.name)}</span>
+    .map((p) => {
+      const targetUrl = resolvePortalUrl(p);
+      const wxTag = IS_WECHAT && p.name.includes('腾讯视频') ? ' · 微信直开' : '';
+      return `
+      <a class="portal-chip" href="${escapeHtml(targetUrl)}" ${IS_WECHAT ? '' : 'target="_blank" rel="noopener noreferrer"'}>
+        <span>${escapeHtml(p.name)}${wxTag}</span>
         <span aria-hidden="true">↗</span>
-      </a>`
-    )
+      </a>`;
+    })
     .join('');
 }
 
@@ -870,8 +902,7 @@ function renderDigest() {
 
   document.getElementById('digest-day-tag').textContent = digest.date === todayStr ? '今日快报' : '历史快报';
   document.getElementById('digest-date-heading').textContent = digest.date;
-  document.getElementById('digest-cutoff-label').textContent = `截至 ${digest.cutoffTimeBJT}`;
-  document.getElementById('digest-window-desc').textContent = digest.windowDescription || '';
+  document.getElementById('digest-cutoff-label').textContent = (digest.cutoffTimeBJT || '').replace(' (北京时间)', '');
 
   document.getElementById('digest-top-summary').innerHTML = (digest.topSummary || [])
     .map((s) => `<li>${escapeHtml(s)}</li>`)
@@ -896,24 +927,24 @@ function renderDigest() {
   if (!filtered.length) {
     container.innerHTML = `
       <div class="empty-bulletin">
-        <h3>🏮 当前筛选条件下暂无新增公开条目</h3>
-        <p class="muted">严格遵循「无可靠新增时不填充旧消息」原则。你可以切换历史日期、点击右上角「⚡ 实时更新新闻」，或通过上方官方直达入口核对一手更新。</p>
+        <h3>🏮 暂无匹配条目</h3>
       </div>`;
     return;
   }
 
   container.innerHTML = filtered
     .map((item) => {
-      const mergedHtml =
-        item.mergedPlatforms && item.mergedPlatforms.length
-          ? `<div class="news-merged">🔗 已合并跨平台搬运/同源：${escapeHtml(item.mergedPlatforms.join('、'))}</div>`
-          : '';
       const clipHtml = item.clipHighlight
-        ? `<div class="news-clip-tip">🎬 <strong>看点 / 可剪辑亮点：</strong>${escapeHtml(item.clipHighlight)}</div>`
+        ? `<div class="news-clip-tip">🎬 ${escapeHtml(item.clipHighlight)}</div>`
         : '';
       const delayedBadge = item.isDelayed
-        ? `<span class="badge badge-delayed">📌 补收 · 原日期 ${escapeHtml(item.originalDate || item.actualDate)}</span>`
+        ? `<span class="badge badge-delayed">原日期 ${escapeHtml(item.originalDate || item.actualDate)}</span>`
         : '';
+      const postUrl = IS_MOBILE && item.url?.includes('weibo.com/n/')
+        ? item.url.replace('https://weibo.com/n/', 'https://m.weibo.cn/n/')
+        : IS_MOBILE && item.url?.includes('v.qq.com/x/search/')
+        ? 'https://m.v.qq.com/search.html?act=0&keyWord=%E6%96%B0%E8%81%8A%E6%96%8B'
+        : item.url;
       return `
       <article class="news-card">
         <div>
@@ -924,25 +955,16 @@ function renderDigest() {
           </div>
           <h3 class="news-title">${escapeHtml(item.title)}</h3>
           <p class="news-summary">${escapeHtml(item.summary)}</p>
-          <div class="news-meta-grid">
-            <span>🕒 发布时间：${escapeHtml(item.publishTimeBJT)}</span>
-            <span>📅 实际发生：${escapeHtml(item.actualDate)}</span>
-            <span>📱 平台：${escapeHtml(item.platform)}</span>
-            <span>👤 账号：${escapeHtml(item.account)}</span>
-          </div>
+          <div class="news-meta-line">${escapeHtml(item.publishTimeBJT)} · ${escapeHtml(item.platform)} ${escapeHtml(item.account)}</div>
           ${clipHtml}
-          ${mergedHtml}
         </div>
-        <div>
-          <div class="muted" style="font-size:0.82rem;margin-bottom:8px;">来源说明：${escapeHtml(item.sourceNote || '公开信息核实')}</div>
-          <div class="news-footer">
-            <div class="tags-row">
-              ${(item.tags || []).map((t) => `<span class="tag-mini">#${escapeHtml(t)}</span>`).join('')}
-            </div>
-            <div style="display:flex;gap:8px;align-items:center;">
-              <button class="btn btn-ghost btn-sm jelly-btn" data-save-to-archive="${escapeHtml(item.id)}">📥 收入百宝箱</button>
-              <a class="btn btn-outline btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>
-            </div>
+        <div class="news-footer">
+          <div class="tags-row">
+            ${(item.tags || []).map((t) => `<span class="tag-mini">#${escapeHtml(t)}</span>`).join('')}
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-ghost btn-sm jelly-btn" data-save-to-archive="${escapeHtml(item.id)}">📥 收藏</button>
+            <a class="btn btn-outline btn-sm" href="${escapeHtml(postUrl)}" ${IS_WECHAT ? '' : 'target="_blank" rel="noopener noreferrer"'}>原帖 ↗</a>
           </div>
         </div>
       </article>`;

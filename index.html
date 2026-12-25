@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
-  <link rel="stylesheet" href="./styles.css?v=7" />
+  <link rel="stylesheet" href="./styles.css?v=9" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
 <body class="theme-sky theme-light-mode">
@@ -168,56 +168,43 @@
   </header>
 
   <main class="container main-content">
-    <!-- Hero 标题画卷（流光边框 + 风格统一 + 3D互动角色头像） -->
+    <!-- 紧凑精炼版 Hero（让今日快报首屏直达，不再刷半天） -->
     <section class="hero-card glow-border">
       <div id="hero-bg-art" class="hero-bg-art" style="background-image: url('./liaozhai-scene.jpg');"></div>
       <div class="hero-overlay"></div>
 
-      <div class="hero-grid">
+      <div class="hero-grid hero-compact-grid">
         <div class="hero-left">
-          <div id="hero-kicker" class="hero-kicker">《新聊斋》热播中 · 黑衣捉妖师夏飞雪 · 星光大赏年度新势力艺人</div>
           <h2 class="hero-heading"><span id="hero-heading-prefix">提灯踏雪入聊斋，</span><span id="hero-heading-accent" class="accent-text">常来皆为森</span></h2>
-          <p id="hero-desc" class="hero-desc">
-            常华森每日公开动态实时聚合与追星手账：追剧日历、活动日程、物料百宝箱与每日快报全站联动更新，支持按日期回看往日快报。
-          </p>
-
           <div class="hero-stats">
             <div class="stat-chip">
-              <span class="stat-label">最新快报更新</span>
-              <strong id="stat-cutoff">--</strong>
-            </div>
-            <div class="stat-chip">
-              <span class="stat-label">今晚 18:00 追剧倒计时</span>
+              <span class="stat-label">今晚18:00追剧</span>
               <strong id="stat-drama-countdown" class="accent-text">--</strong>
             </div>
             <div class="stat-chip">
-              <span class="stat-label">微博之夜投票截止</span>
+              <span class="stat-label">微博之夜截止</span>
               <strong id="stat-vote-countdown" class="red-text">--</strong>
             </div>
             <div class="stat-chip">
-              <span class="stat-label">超话连续打卡</span>
+              <span class="stat-label">超话连签</span>
               <strong id="stat-streak">0 天</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">最新更新</span>
+              <strong id="stat-cutoff">--</strong>
             </div>
           </div>
         </div>
 
         <div class="hero-mascot-wrap">
           <div class="mascot-bubble" id="mascot-bubble">
-            “一袭黑衣抱剑入聊斋，夏飞雪前来报到！花生们今天追剧了吗？”
+            “夏飞雪前来报到！今天追剧了吗？”
           </div>
           <button class="mascot-frame glow-border tilt-3d" id="mascot-btn">
             <img id="mascot-avatar-img" src="./feixue-avatar.jpg?v=2" alt="Q版新聊斋黑衣捉妖师夏飞雪" class="mascot-img" />
-            <span id="mascot-tag" class="mascot-tag">⚔️ 戳戳黑衣小夏</span>
+            <span id="mascot-tag" class="mascot-tag">⚔️ 戳戳小夏</span>
           </button>
         </div>
-      </div>
-    </section>
-
-    <!-- 清爽官方直达条 -->
-    <section class="portals-bar" aria-label="官方与高频平台直达">
-      <div class="portals-inline">
-        <span class="portals-title">🧭 官方直达：</span>
-        <div class="portals-list" id="portals-list"></div>
       </div>
     </section>
 
@@ -225,40 +212,35 @@
     <section id="tab-digest" class="tab-panel active">
       <div class="history-bar">
         <div class="history-left">
-          <span class="history-label">🗓️ 每日快报归档：</span>
-          <button class="btn btn-outline btn-sm jelly-btn" id="btn-prev-day" title="查看更早一天">← 前一日</button>
+          <button class="btn btn-outline btn-sm jelly-btn" id="btn-prev-day" title="前一日">←</button>
           <div id="digest-date-pills" class="date-pills"></div>
-          <button class="btn btn-outline btn-sm jelly-btn" id="btn-next-day" title="查看更新一天">后一日 →</button>
+          <button class="btn btn-outline btn-sm jelly-btn" id="btn-next-day" title="后一日">→</button>
         </div>
         <div class="history-right">
           <select id="digest-date-select" class="date-select" aria-label="选择历史日报日期"></select>
-          <span class="auto-badge" title="每日定时联网更新并独立保存，支持随时翻阅前几日快报">🔄 每日自动更新 · 可查往日</span>
         </div>
       </div>
 
       <div class="digest-brief-card glow-border-soft">
         <div class="brief-top-row">
-          <div>
-            <div class="brief-date-line">
-              <span class="seal-tag" id="digest-day-tag">今日快报</span>
-              <strong class="brief-date-big" id="digest-date-heading">2026-12-25</strong>
-              <span class="cutoff-badge" id="digest-cutoff-label">--</span>
-            </div>
-            <p class="window-desc" id="digest-window-desc">--</p>
+          <div class="brief-date-line">
+            <span class="seal-tag" id="digest-day-tag">今日快报</span>
+            <strong class="brief-date-big" id="digest-date-heading">2026-12-25</strong>
+            <span class="cutoff-badge" id="digest-cutoff-label">--</span>
           </div>
           <div class="brief-actions">
-            <button class="btn btn-gold btn-sm jelly-btn" id="btn-copy-digest">📋 复制纯文本日报</button>
-            <button class="btn btn-outline btn-sm jelly-btn" id="btn-open-add-digest">➕ 手动收录一条</button>
+            <button class="btn btn-gold btn-sm jelly-btn" id="btn-copy-digest">📋 复制日报</button>
+            <button class="btn btn-outline btn-sm jelly-btn" id="btn-open-add-digest">➕ 收录</button>
           </div>
         </div>
 
         <div class="brief-columns">
           <div class="brief-box">
-            <h3>✨ 最重要新增速览</h3>
+            <h3>✨ 今日重点</h3>
             <ul id="digest-top-summary" class="bullet-list"></ul>
           </div>
           <div class="brief-box brief-box-urgent">
-            <h3>⏰ 快截止 / 当日必做提醒</h3>
+            <h3>⏰ 快截止提醒</h3>
             <ul id="digest-urgent-list" class="bullet-list"></ul>
           </div>
         </div>
@@ -292,10 +274,7 @@
     <!-- ==================== TAB 2: 活动日历 & 追剧日历 ==================== -->
     <section id="tab-calendar" class="tab-panel">
       <div class="section-banner">
-        <div>
-          <h2>🏮 公开活动日历 & 《新聊斋》追剧画卷</h2>
-          <p>仅收录已官宣或可核实的公开行程、直播、投票与剧播节点，不追踪任何非公开行程。</p>
-        </div>
+        <h2>🏮 活动与追剧日历</h2>
         <div class="cal-month-switch">
           <button class="btn btn-outline btn-sm active jelly-btn" data-month="2026-12">2026年12月</button>
           <button class="btn btn-outline btn-sm jelly-btn" data-month="2027-01">2027年1月</button>
@@ -346,10 +325,7 @@
       <div class="checkin-grid">
         <div class="card">
           <div class="card-head-row">
-            <div>
-              <h2>🔖 今日花生应援打卡清单</h2>
-              <p class="muted">按北京时间每日 00:00 自动开启新一天，做完即可加盖“飞雪捉妖司”朱红印章！</p>
-            </div>
+            <h2>🔖 今日打卡清单</h2>
             <span class="level-badge" id="fan-level-badge">见习小花生</span>
           </div>
 
@@ -396,10 +372,7 @@
     <!-- ==================== TAB 4: 物料归档百宝箱 ==================== -->
     <section id="tab-archive" class="tab-panel">
       <div class="section-banner">
-        <div>
-          <h2>🎞️ 物料归档百宝箱 · 精选收藏与剪辑指南</h2>
-          <p>收录值得收藏的高清剧照、原声直拍、访谈直播与高燃二创，附看点与可剪辑亮点。</p>
-        </div>
+        <h2>🎞️ 物料百宝箱</h2>
         <button class="btn btn-crimson jelly-btn" id="btn-open-add-archive">➕ 归档新物料</button>
       </div>
 
@@ -423,21 +396,15 @@
     <section id="tab-garden" class="tab-panel">
       <div class="card diy-theme-card">
         <div class="card-head-row">
-          <div>
-            <h2>🎭 剧集主题包中心 · 一键换剧（支持未来新剧扩展）</h2>
-            <p class="muted">《新聊斋》只是其中一个主题包！以后常华森上线《古乐风华录》《美人余》等新剧，可在此一键切换或 10 秒新建专属新剧主题包。</p>
-          </div>
-          <button class="btn btn-crimson btn-sm jelly-btn" id="btn-open-new-pack">➕ 新建新剧主题包</button>
+          <h2>🎭 剧集主题包</h2>
+          <button class="btn btn-crimson btn-sm jelly-btn" id="btn-open-new-pack">➕ 新建主题包</button>
         </div>
         <div id="garden-pack-grid" class="pack-cards-grid"></div>
       </div>
 
       <div class="card diy-theme-card">
         <div class="card-head-row">
-          <div>
-            <h2>🎨 飞雪小筑背景颜色 DIY（径向水波切换）</h2>
-            <p class="muted">点击任意配色卡片，从指尖绽放径向水波换肤！支持纯白、樱粉、浅绿、浅蓝、暖纸、浅紫、暖杏与暗夜星光。</p>
-          </div>
+          <h2>🎨 背景颜色 DIY</h2>
         </div>
         <div class="swatch-grid swatch-grid-wide" id="garden-swatch-grid"></div>
       </div>
@@ -510,13 +477,21 @@
         <div id="lanterns-sky" class="lanterns-sky"></div>
       </div>
     </section>
+
+    <!-- 官方直达（置于页面最下方，并自动适配微信/手机唤起 App） -->
+    <section class="portals-bar portals-bottom" aria-label="官方与高频平台直达">
+      <div class="portals-head-row">
+        <span class="portals-title">🧭 官方直达</span>
+        <span id="portal-env-badge" class="portal-env-badge"></span>
+      </div>
+      <div class="portals-list" id="portals-list"></div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div id="footer-brand-sign" class="footer-sign"><strong>飞雪小筑 · 常华森花生追星站</strong> · 北京时间 (UTC+8) 实时校准</div>
+      <div id="footer-brand-sign" class="footer-sign"><strong>飞雪小筑</strong> · 常华森花生追星站</div>
       <div class="footer-right-eggs">
-        <span>仅收录可核实公开信息 · 不追踪非公开行程</span>
         <button id="egg-footer-seal" class="footer-secret-seal">🏮 26000</button>
       </div>
     </div>
@@ -757,6 +732,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=8"></script>
+  <script type="module" src="./app.js?v=9"></script>
 </body>
 </html>
