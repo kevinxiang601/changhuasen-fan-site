@@ -174,6 +174,9 @@ function mergeStaticOverlay(state) {
     }
     if (Array.isArray(ov.customDigestItems)) {
       for (const { date, item } of ov.customDigestItems) {
+        if (String(item.id || '').startsWith('manual-live-') && isSummaryDuplicateClient(item.title, item.summary)) {
+          continue;
+        }
         const d = (state.digests || []).find((x) => x.date === date);
         if (d && !d.items.some((x) => x.id === item.id)) d.items.unshift(item);
       }
@@ -255,9 +258,13 @@ function stripHtmlClient(s = '') {
 }
 
 function isSummaryDuplicateClient(title = '', summary = '') {
+  const sRaw = stripHtmlClient(summary);
+  if (!sRaw || sRaw.length < 24) return true;
+  if (/正文受站点防爬限制|点击「原帖 ↗」查看完整正文|点击「原帖 ↗」阅读完整正文|请点击原帖核对/.test(sRaw)) {
+    return true;
+  }
   const t = stripHtmlClient(title).replace(/[^\u4e00-\u9fa5a-z0-9]/gi, '').toLowerCase();
-  const s = stripHtmlClient(summary).replace(/[^\u4e00-\u9fa5a-z0-9]/gi, '').toLowerCase();
-  if (!s || s.length < 22) return true;
+  const s = sRaw.replace(/[^\u4e00-\u9fa5a-z0-9]/gi, '').toLowerCase();
   if (s === t) return true;
   const prefix = t.slice(0, Math.min(18, t.length));
   if (prefix.length >= 8 && s.includes(prefix) && s.length - t.length < 24) return true;
@@ -440,20 +447,22 @@ async function handleStaticApiPost(url, payload) {
       if (ageH > 72 || ageH < -6) continue;
       const isDelayed = ageH > 26;
 
-      const cleanTitle = stripHtmlClient(raw.title).replace(/\s*[-–—|]\s*[^-–—|]{2,22}$/, '').trim();
+      const cleanTitle = stripHtmlClient(raw.title).replace(/\s*[-–—|_]\s*[^-–—|_]{2,22}$/, '').trim();
       let cleanSummary = stripHtmlClient(raw.description);
       if (isSummaryDuplicateClient(cleanTitle, cleanSummary)) {
         const fetchedExcerpt = await fetchRealArticleExcerptClient(raw.link, cleanTitle);
-        cleanSummary = fetchedExcerpt || `由 ${stripHtmlClient(raw.source || raw.provider)} 发布的相关公开报道，点击「原帖 ↗」直达阅读完整正文。`;
+        cleanSummary = fetchedExcerpt || '';
       }
+      // 严守高质量：仅收录抓到真实中文正文的动态，不灌水空壳跳转条
+      if (!cleanSummary || isSummaryDuplicateClient(cleanTitle, cleanSummary)) continue;
       seen.add(k);
       newlyAdded.push({
         id: `manual-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
         category: classifyClientItem(fullText),
         credibility: judgeClientCredibility(fullText),
         title: cleanTitle,
-        summary: cleanSummary.slice(0, 180),
-        platform: '公开媒体/资讯',
+        summary: cleanSummary.slice(0, 185),
+        platform: raw.provider || '公开媒体',
         account: stripHtmlClient(raw.source || raw.provider),
         publishTimeBJT: pub.short,
         actualDate: pub.date,

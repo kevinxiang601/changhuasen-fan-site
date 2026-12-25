@@ -44,7 +44,6 @@ const NAMED_ENTITIES = {
 
 function decodeEntities(str = '') {
   let prev = String(str);
-  // Loop twice to handle double-encoded entities like &amp;nbsp;
   for (let pass = 0; pass < 2; pass++) {
     prev = prev
       .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
@@ -103,12 +102,15 @@ function normTitle(s = '') {
     .slice(0, 26);
 }
 
-function isSummaryDuplicateOfTitle(title = '', summary = '') {
+function isSummaryStubOrDuplicate(title = '', summary = '') {
+  const sRaw = cleanText(summary);
+  if (!sRaw || sRaw.length < 24) return true;
+  if (/正文受站点防爬限制|点击「原帖 ↗」查看完整正文|点击「原帖 ↗」阅读完整正文|请点击原帖核对/.test(sRaw)) {
+    return true;
+  }
   const t = cleanText(title).replace(/[^\u4e00-\u9fa5a-z0-9]/gi, '').toLowerCase();
-  const s = cleanText(summary).replace(/[^\u4e00-\u9fa5a-z0-9]/gi, '').toLowerCase();
-  if (!s || s.length < 22) return true;
+  const s = sRaw.replace(/[^\u4e00-\u9fa5a-z0-9]/gi, '').toLowerCase();
   if (s === t) return true;
-  // If summary starts with the title and adds fewer than 18 extra chars (e.g. just "Title  SourceName")
   const prefix = t.slice(0, Math.min(18, t.length));
   if (prefix.length >= 8 && s.includes(prefix) && s.length - t.length < 24) return true;
   return false;
@@ -117,7 +119,6 @@ function isSummaryDuplicateOfTitle(title = '', summary = '') {
 function unwrapRedirectUrl(rawUrl = '') {
   try {
     const u = new URL(rawUrl);
-    // Bing News RSS wraps real article URL in ?url=...
     if (u.hostname.includes('bing.com') && u.searchParams.get('url')) {
       return u.searchParams.get('url');
     }
@@ -129,7 +130,6 @@ function extractArticleExcerptFromHtml(html = '', title = '') {
   if (!html || html.length < 200) return '';
   const candidates = [];
 
-  // 1. og:description / twitter:description / meta description
   const metaPatterns = [
     /<meta[^>]+(?:property|name)=["'](?:og:description|twitter:description|description)["'][^>]+content=["']([\s\S]*?)["'][^>]*>/gi,
     /<meta[^>]+content=["']([\s\S]*?)["'][^>]+(?:property|name)=["'](?:og:description|twitter:description|description)["'][^>]*>/gi,
@@ -138,13 +138,12 @@ function extractArticleExcerptFromHtml(html = '', title = '') {
     let m;
     while ((m = re.exec(html)) !== null) {
       const txt = cleanText(m[1]);
-      if (txt.length >= 26 && !isSummaryDuplicateOfTitle(title, txt) && !/请开启JavaScript|浏览器不支持|登录|扫码/.test(txt)) {
+      if (txt.length >= 26 && !isSummaryStubOrDuplicate(title, txt) && !/请开启JavaScript|浏览器不支持|登录|扫码/.test(txt)) {
         candidates.push(txt);
       }
     }
   }
 
-  // 2. Clean <p> body paragraphs from main article content
   const bodyHtml = html
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
@@ -156,13 +155,13 @@ function extractArticleExcerptFromHtml(html = '', title = '') {
   while ((pm = pRe.exec(bodyHtml)) !== null) {
     const txt = cleanText(pm[1]);
     if (
-      txt.length >= 24 &&
-      /[\u4e00-\u9fa5]{8,}/.test(txt) &&
-      !/版权所有|免责声明|责任编辑|扫一扫|下载客户端|点击查看|原文链接|京ICP备|粤ICP备|违法和不良信息/.test(txt) &&
-      !isSummaryDuplicateOfTitle(title, txt)
+      txt.length >= 26 &&
+      /[\u4e00-\u9fa5]{10,}/.test(txt) &&
+      !/版权所有|免责声明|责任编辑|扫一扫|下载客户端|点击查看|原文链接|京ICP备|粤ICP备|违法和不良信息|客户端专享/.test(txt) &&
+      !isSummaryStubOrDuplicate(title, txt)
     ) {
       paras.push(txt);
-      if (paras.join(' ').length >= 200) break;
+      if (paras.join(' ').length >= 210) break;
     }
   }
 
@@ -187,7 +186,7 @@ async function fetchSafe(url, headers = {}, timeoutMs = 8500) {
       signal: ac.signal,
       headers: {
         'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,application/json;q=0.8,*/*;q=0.7',
         'Accept-Language': 'zh-CN,zh;q=0.9',
         ...headers,
       },
@@ -199,21 +198,19 @@ async function fetchSafe(url, headers = {}, timeoutMs = 8500) {
 
 async function fetchArticleSummary(url, title) {
   const targetUrl = unwrapRedirectUrl(url);
-  // Skip opaque Google News encrypted redirect URLs that return JS-only stubs
-  if (/news\.google\.com\/rss\/articles\//i.test(targetUrl)) {
+  if (!targetUrl || /news\.google\.com\/rss\/articles\//i.test(targetUrl)) {
     return { excerpt: '', finalUrl: targetUrl };
   }
   try {
-    const res = await fetchSafe(targetUrl, {}, 6500);
+    const res = await fetchSafe(targetUrl, {}, 7000);
     if (!res.ok) return { excerpt: '', finalUrl: targetUrl };
     const ct = res.headers.get('content-type') || '';
     if (!/html|xml|text/i.test(ct)) return { excerpt: '', finalUrl: res.url || targetUrl };
     const buf = await res.arrayBuffer();
-    // Handle GBK / UTF-8 smoothly
-    let html = new TextDecoder('utf-8', { fatal: false }).decode(buf.slice(0, 220000));
-    if (/charset=["']?gb(?:k|2312|18030)/i.test(html.slice(0, 2000))) {
+    let html = new TextDecoder('utf-8', { fatal: false }).decode(buf.slice(0, 240000));
+    if (/charset=["']?gb(?:k|2312|18030)/i.test(html.slice(0, 2200))) {
       try {
-        html = new TextDecoder('gb18030').decode(buf.slice(0, 220000));
+        html = new TextDecoder('gb18030').decode(buf.slice(0, 240000));
       } catch {}
     }
     const excerpt = extractArticleExcerptFromHtml(html, title);
@@ -221,6 +218,112 @@ async function fetchArticleSummary(url, title) {
   } catch {
     return { excerpt: '', finalUrl: targetUrl };
   }
+}
+
+// 1. 新浪新闻公开搜索接口（直接返回中文标题 + 真实正文 intro 摘要 + 原文直链！）
+async function fetchSinaNews(q) {
+  const url = `https://search.api.sina.com.cn/?c=news&q=${encodeURIComponent(q)}&page=1&size=12&sort=time`;
+  const res = await fetchSafe(url, { Referer: 'https://search.sina.com.cn/' });
+  if (!res.ok) throw new Error(`Sina HTTP ${res.status}`);
+  const data = await res.json();
+  const list = data?.result?.list || [];
+  return list
+    .filter((n) => n.title && n.url)
+    .map((n) => ({
+      title: cleanText(n.title),
+      link: n.url,
+      pubDate: n.datetime || (n.ctime ? new Date(Number(n.ctime) * 1000).toISOString() : new Date().toISOString()),
+      source: cleanText(n.media || '新浪娱乐'),
+      description: cleanText(n.intro || n.summary || ''),
+      provider: '新浪新闻',
+    }));
+}
+
+// 2. Bing News 中文 RSS（自带真实摘要 + 可解包直链）
+async function fetchBingNews(q) {
+  const res = await fetchSafe(`https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&mkt=zh-CN`);
+  if (!res.ok) throw new Error(`Bing HTTP ${res.status}`);
+  return parseRss(await res.text()).map((x) => ({
+    ...x,
+    link: unwrapRedirectUrl(x.link),
+    provider: 'Bing News 中文',
+  }));
+}
+
+// 3. 腾讯新闻公开搜索接口
+async function fetchQQNews(q) {
+  const res = await fetchSafe(`https://i.news.qq.com/gw/pc_search/result?query=${encodeURIComponent(q)}&page=0&is_pc=1`);
+  if (!res.ok) throw new Error(`QQ HTTP ${res.status}`);
+  const data = await res.json();
+  const out = [];
+  for (const sec of data?.secList || []) {
+    for (const n of sec.newsList || []) {
+      if (n.title && n.url) {
+        out.push({
+          title: cleanText(n.title),
+          link: n.url,
+          pubDate: n.time || new Date().toISOString(),
+          source: cleanText(n.source || '腾讯新闻'),
+          description: cleanText(n.abstract || ''),
+          provider: '腾讯新闻',
+        });
+      }
+    }
+  }
+  return out.slice(0, 10);
+}
+
+// 4. 百度资讯实时搜索（解析真实标题 + 中文摘要 + 原文直链）
+async function fetchBaiduNews(q) {
+  const url = `https://www.baidu.com/s?tn=news&rtt=4&bsst=1&cl=2&wd=${encodeURIComponent(q)}`;
+  const res = await fetchSafe(url, { Referer: 'https://news.baidu.com/' });
+  if (!res.ok) throw new Error(`Baidu HTTP ${res.status}`);
+  const html = await res.text();
+  const out = [];
+  const blockRe = /<div[^>]+class="[^"]*result-op[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/gi;
+  let m;
+  while ((m = blockRe.exec(html)) !== null && out.length < 10) {
+    const b = m[1];
+    const linkHit = /<h3[^>]*>[\s\S]*?<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i.exec(b);
+    if (!linkHit) continue;
+    const link = decodeEntities(linkHit[1]);
+    const title = cleanText(linkHit[2]);
+    const descHit = /class="[^"]*c-font-normal[^"]*c-color-text[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(b)
+      || /class="[^"]*news-source[^"]*"[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/i.exec(b);
+    const srcHit = /class="[^"]*c-color-gray[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(b);
+    const description = descHit ? cleanText(descHit[1]) : '';
+    const source = srcHit ? cleanText(srcHit[1]) : '百度资讯';
+    if (title && link && !link.startsWith('javascript')) {
+      out.push({
+        title,
+        link,
+        pubDate: new Date().toISOString(),
+        source,
+        description,
+        provider: '百度资讯',
+      });
+    }
+  }
+  return out;
+}
+
+// 5. 搜狐新闻公开搜索接口（直接返回中文简介 + 搜狐直链）
+async function fetchSohuNews(q) {
+  const url = `https://search.sohu.com/search/meta?keyword=${encodeURIComponent(q)}&terminalType=pc&source=direct&queryType=edit&from=0&size=10&sortType=1`;
+  const res = await fetchSafe(url, { Referer: 'https://search.sohu.com/' });
+  if (!res.ok) throw new Error(`Sohu HTTP ${res.status}`);
+  const data = await res.json();
+  const list = data?.data?.news || [];
+  return list
+    .filter((n) => n.title && n.url)
+    .map((n) => ({
+      title: cleanText(n.title),
+      link: n.url.startsWith('http') ? n.url : `https:${n.url}`,
+      pubDate: n.postTime ? new Date(Number(n.postTime)).toISOString() : new Date().toISOString(),
+      source: cleanText(n.authorName || '搜狐娱乐'),
+      description: cleanText(n.brief || n.content || ''),
+      provider: '搜狐新闻',
+    }));
 }
 
 function isPrivateInfo(text) {
@@ -250,60 +353,19 @@ function extractTags(text) {
   return hit.length ? hit : ['常华森'];
 }
 
-async function fetchBingNews(q) {
-  const res = await fetchSafe(`https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&mkt=zh-CN`);
-  if (!res.ok) throw new Error(`Bing HTTP ${res.status}`);
-  return parseRss(await res.text()).map((x) => ({
-    ...x,
-    link: unwrapRedirectUrl(x.link),
-    provider: 'Bing News 中文',
-  }));
-}
-
-async function fetchGoogleNews(q) {
-  const res = await fetchSafe(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans`);
-  if (!res.ok) throw new Error(`Google HTTP ${res.status}`);
-  return parseRss(await res.text()).map((x) => ({ ...x, provider: 'Google News 中文' }));
-}
-
-async function fetchQQNews(q) {
-  const res = await fetchSafe(`https://i.news.qq.com/gw/pc_search/result?query=${encodeURIComponent(q)}&page=0&is_pc=1`);
-  if (!res.ok) throw new Error(`QQ HTTP ${res.status}`);
-  const data = await res.json();
-  const out = [];
-  for (const sec of data?.secList || []) {
-    for (const n of sec.newsList || []) {
-      if (n.title && n.url) {
-        out.push({
-          title: cleanText(n.title),
-          link: n.url,
-          pubDate: n.time || new Date().toISOString(),
-          source: cleanText(n.source || '腾讯新闻'),
-          description: cleanText(n.abstract || ''),
-          provider: '腾讯新闻',
-        });
-      }
-    }
-  }
-  return out.slice(0, 8);
-}
-
-async function cleanExistingDigests(state) {
+function pruneOldStubItems(state) {
+  // 清理早期仅含加密 Google 跳转链接且无真实正文的云端占位条目，让位给带完整中文正文的直链报道
   for (const d of state.digests || []) {
-    for (const it of d.items || []) {
+    d.items = (d.items || []).filter((it) => {
       it.title = cleanText(it.title || '');
       it.summary = cleanText(it.summary || '');
       it.account = cleanText(it.account || '');
-      if (isSummaryDuplicateOfTitle(it.title, it.summary) && it.url) {
-        const { excerpt, finalUrl } = await fetchArticleSummary(it.url, it.title);
-        if (excerpt) {
-          it.summary = excerpt;
-          if (finalUrl) it.url = finalUrl;
-        } else {
-          it.summary = `${it.account || '媒体'}发布的《${it.title.slice(0, 32)}》相关报道，点击「原帖 ↗」阅读完整正文与配图。`;
-        }
-      }
-    }
+      const isCloudStub =
+        String(it.id || '').startsWith('cloud-') &&
+        isSummaryStubOrDuplicate(it.title, it.summary) &&
+        /news\.google\.com/i.test(it.url || '');
+      return !isCloudStub;
+    });
   }
 }
 
@@ -313,22 +375,24 @@ async function main() {
   const prevCutoffMs = state.meta?.lastCutoffMs || (now.ms - 24 * 3600 * 1000);
   const winStartBJT = getBeijingTime(new Date(Math.min(prevCutoffMs, now.ms - 24 * 3600 * 1000))).short;
 
-  // 先清洗历史条目里的 &nbsp; 与标题重复正文
-  await cleanExistingDigests(state);
+  // 先清理旧版无正文的加密 Google 新闻占位条
+  pruneOldStubItems(state);
 
-  const extraKws = (state.watchlist?.keywords || []).slice(0, 3);
+  const extraKws = (state.watchlist?.keywords || []).slice(0, 2);
   const queries = [
     '常华森 新聊斋 夏飞雪',
-    '常华森 工作室 微博 活动',
-    '常华森 直播 杂志 商务',
+    '常华森',
+    '常华森 古乐风华录',
     ...extraKws.map((k) => `常华森 ${k}`),
   ];
 
-  // Bing 与腾讯新闻自带真实摘要与原文直链，优先排在前面
+  // 全面并发直链新闻源：新浪 + 搜狐 + Bing + 腾讯 + 百度（全都有真实中文正文摘要或直链网页！）
   const settled = await Promise.allSettled([
-    ...queries.slice(0, 4).map((q) => fetchBingNews(q)),
+    ...queries.slice(0, 3).map((q) => fetchSinaNews(q)),
+    ...queries.slice(0, 2).map((q) => fetchSohuNews(q)),
+    ...queries.slice(0, 3).map((q) => fetchBingNews(q)),
     ...queries.slice(0, 2).map((q) => fetchQQNews(q)),
-    ...queries.map((q) => fetchGoogleNews(q)),
+    ...queries.slice(0, 2).map((q) => fetchBaiduNews(q)),
   ]);
 
   const candidates = [];
@@ -367,31 +431,32 @@ async function main() {
 
     const pubBJT = getBeijingTime(raw.pubDate ? new Date(raw.pubDate) : new Date());
     const ageHours = (now.ms - pubBJT.ms) / 3600000;
-    if (ageHours > 72 || ageHours < -6) continue;
+    if (ageHours > 96 || ageHours < -6) continue;
     const isDelayed = ageHours > 26;
 
-    const cleanTitle = cleanText(raw.title).replace(/\s*[-–—|]\s*[^-–—|]{2,22}$/, '').trim();
+    const cleanTitle = cleanText(raw.title).replace(/\s*[-–—|_]\s*[^-–—|_]{2,22}$/, '').trim();
     let finalSummary = cleanText(raw.description);
     let finalUrl = raw.link;
 
-    // 如果 RSS 摘要缺失或和标题几乎一模一样，实时抓取原网页正文提取真正摘要！
-    if (isSummaryDuplicateOfTitle(cleanTitle, finalSummary)) {
+    // 如果列表接口的摘要太短或重复标题，直接抓原网页 HTML 抽取真实正文 <p> 段落！
+    if (isSummaryStubOrDuplicate(cleanTitle, finalSummary)) {
       const fetched = await fetchArticleSummary(raw.link, cleanTitle);
       if (fetched.excerpt) {
         finalSummary = fetched.excerpt;
         finalUrl = fetched.finalUrl || finalUrl;
-      } else {
-        finalSummary = `由 ${raw.source || raw.provider} 于 ${pubBJT.short} 发布的相关报道，正文受站点防爬限制，请点击「原帖 ↗」直达阅读全文。`;
       }
     }
+
+    // 严守高质量：没有抓到真实中文正文的空壳链接不灌水入榜
+    if (isSummaryStubOrDuplicate(cleanTitle, finalSummary)) continue;
 
     const item = {
       id: `cloud-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
       category: classify(cleanTitle, finalSummary, raw.source),
       credibility: credibility(cleanTitle, finalSummary, raw.source),
       title: cleanTitle,
-      summary: finalSummary.slice(0, 180),
-      platform: '公开媒体/资讯',
+      summary: finalSummary.slice(0, 185),
+      platform: raw.provider || '公开媒体',
       account: cleanText(raw.source || raw.provider),
       publishTimeBJT: pubBJT.short,
       actualDate: pubBJT.date,
@@ -416,7 +481,7 @@ async function main() {
       windowDescription: `覆盖 ${winStartBJT} 至 ${now.short}`,
       hasReliableNewItems: added.length > 0,
       topSummary: added.length > 0
-        ? [`本次新增 ${added.length} 条公开动态，已完成正文摘录与去重。`, ...added.slice(0, 2).map((a) => `【${a.category}】${a.title}`)]
+        ? [`本次新增 ${added.length} 条带完整正文的公开动态，已完成跨源去重。`, ...added.slice(0, 2).map((a) => `【${a.category}】${a.title}`)]
         : ['截至本次巡检暂未发现新增公开动态。'],
       urgentDeadlines: [
         '2026微博之夜线上投票截至 2027-01-06 12:00（每日任务票次日清零，记得今晚前投完！）',
@@ -515,7 +580,7 @@ async function main() {
   };
 
   fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), 'utf-8');
-  console.log(`[cloud-sync] 完成！新增 ${added.length} 条，当前最新截止：${state.meta.lastCutoffBJT}`);
+  console.log(`[cloud-sync] 完成！新增 ${added.length} 条带真实正文动态，当前最新截止：${state.meta.lastCutoffBJT}`);
 }
 
 main().catch((err) => {
