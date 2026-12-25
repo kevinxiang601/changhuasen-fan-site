@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798204975735,
-    "lastCutoffBJT": "2026-12-25 21:22 (北京时间)",
-    "lastRefreshAddedCount": 12,
+    "lastCutoffMs": 1798227503187,
+    "lastCutoffBJT": "2026-12-26 03:38 (北京时间)",
+    "lastRefreshAddedCount": 9,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -81,6 +81,324 @@
     }
   ],
   "digests": [
+    {
+      "date": "2026-12-26",
+      "cutoffTimeBJT": "2026-12-26 03:38 (北京时间)",
+      "windowDescription": "覆盖 2026-12-25 03:38 至 2026-12-26 03:38",
+      "hasReliableNewItems": true,
+      "topSummary": [
+        "🔥 热门看点（1005赞）：姥姥你根本没有好好和他打架！姥姥开始对夏飞雪感兴趣"
+      ],
+      "urgentDeadlines": [
+        "📺 今晚 18:00《新聊斋》双更",
+        "⏰ 微博之夜今日票 23:59 清零"
+      ],
+      "items": [
+        {
+          "id": "wb-5380002839529628",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "@花生不卷毛 分享",
+          "summary": "哥哥👇🏻 #常华森#",
+          "platform": "微博",
+          "account": "@花生不卷毛",
+          "publishTimeBJT": "2026-12-25 13:21",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380002839529628",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/006nt2Vggy1ikd250l2ykj31401z4qv5.jpg",
+            "https://wx4.sinaimg.cn/orj360/006nt2Vggy1ikd25i3oxlj31401z4qv5.jpg",
+            "https://wx2.sinaimg.cn/orj360/006nt2Vggy1ikd25flb9qj31401z4qv5.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 309,
+            "comments": 118,
+            "likes": 505
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380163881927480",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "@瑶妹爱追星 分享",
+          "summary": "姥姥你根本没有好好和他打架！姥姥开始对夏飞雪感兴趣",
+          "platform": "微博",
+          "account": "@瑶妹爱追星",
+          "publishTimeBJT": "2026-12-26 00:01",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380163881927480",
+          "images": [
+            "https://wx2.sinaimg.cn/orj480/cd6a0b3cly1ikdee6tc4rj20qo0k0q3m.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 1,
+            "comments": 1,
+            "likes": 1005
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380078072236062",
+          "schemaVersion": 2,
+          "category": "线下公开活动与直播",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋直播#",
+          "summary": "张淼怡常华森孙凡清 #新聊斋直播# 全程cut（57分钟） 孙凡清打招呼，玩节奏大挑战+捧场王，这个游戏好好玩，完成的好好+常华森穿着戏服就来直播了+第一次见到姥姥的反应，孙凡清：姥姥怎么见到自己？花容失色 常华森：目不转睛，花团锦簇+常华森要先下了，去拍戏了+那会儿拍的时候宋祖儿还叫宋祖儿，现在叫孙凡清了",
+          "platform": "微博",
+          "account": "@星姐微博",
+          "publishTimeBJT": "2026-12-25 18:20",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380078072236062",
+          "images": [
+            "https://wx4.sinaimg.cn/orj480/005zonqQgy1ikdaa05tvwj30u0140x1f.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 35,
+            "comments": 9,
+            "likes": 363
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋直播",
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380109551013612",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪#",
+          "summary": "最后拉过来的那一下🤤呜呼～美味 仅用0秒就嗑上这对 姥姥像是在逗小猫 表情好爽啊 我可以接受这对强制爱啊啊啊",
+          "platform": "微博",
+          "account": "@新加坡小笔尖",
+          "publishTimeBJT": "2026-12-25 20:25",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380109551013612",
+          "images": [
+            "https://wx1.sinaimg.cn/orj480/006xMIGRly1ikde1anehlj31hc0qoabx.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 28,
+            "comments": 23,
+            "likes": 344
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪",
+            "孙凡清新聊斋姥姥",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380052394184313",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "@猪离开了它的外套OO 分享",
+          "summary": "孙凡清常华森《新聊斋》对手戏名场面来了！！",
+          "platform": "微博",
+          "account": "@猪离开了它的外套OO",
+          "publishTimeBJT": "2026-12-25 16:38",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380052394184313",
+          "images": [
+            "https://wx1.sinaimg.cn/orj480/c4f3d4efgy1ikd7lf89v9j20qo0f1wia.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 11,
+            "comments": 21,
+            "likes": 366
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1xvS3zQEef",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "“倘若我问心有愧呢？”| 这对师徒CP真的“纯”得很有古早味儿啊！ 夏飞雪 x喜悦",
+          "summary": "其实也没有特别暧昧的桥段，但就是看的人很姨母笑。 常华森完全演出了“温柔年上感”谁懂！两段舞剑太有感觉了！",
+          "platform": "B站",
+          "account": "UP主 Addict_SY",
+          "publishTimeBJT": "2026-12-26 00:38",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1xvS3zQEef",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/5bfadd789d88f79fbcdfad9bae823272a9c3bfdc.jpg"
+          ],
+          "mediaLabel": "时长 1:14",
+          "metrics": {
+            "play": 77,
+            "danmaku": 0,
+            "favorites": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1cmS3zyEbg",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "【《杀伐》｜ 夏飞雪 】舍一身血肉也绝不退让",
+          "summary": "歌词排版：似颜-",
+          "platform": "B站",
+          "account": "UP主 栀子愿景",
+          "publishTimeBJT": "2026-12-25 22:52",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1cmS3zyEbg",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/11c571a0db310b1efb96380075cb1f1b04967141.jpg"
+          ],
+          "mediaLabel": "时长 1:34",
+          "metrics": {
+            "play": 159,
+            "danmaku": 0,
+            "favorites": 6
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1HyS3z1Ep9",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "全职在家研究这个雪河｜ 常华森 ｜ 夏飞雪 ｜苏昌河｜",
+          "summary": "论雪河的相似性。",
+          "platform": "B站",
+          "account": "UP主 起床攀月亮",
+          "publishTimeBJT": "2026-12-25 22:45",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1HyS3z1Ep9",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/9030005cb8dc3f37ef7e6a4672a5f7800cefb804.jpg"
+          ],
+          "mediaLabel": "时长 0:49",
+          "metrics": {
+            "play": 76,
+            "danmaku": 0,
+            "favorites": 3
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1sRSMzGEpc",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "是比剑还是调情我自有分辨",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 括号杀我",
+          "publishTimeBJT": "2026-12-25 21:33",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1sRSMzGEpc",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/25677d2dff6fc65e55dcef156e1a9bb288da27a8.jpg"
+          ],
+          "mediaLabel": "时长 0:22",
+          "metrics": {
+            "play": 108,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        }
+      ]
+    },
     {
       "date": "2026-12-25",
       "cutoffTimeBJT": "2026-12-25 21:22 (北京时间)",
@@ -1297,6 +1615,21 @@
   ],
   "events": [
     {
+      "id": "evt-cloud-1798227514496-w45",
+      "title": "#新聊斋直播#",
+      "status": "最新动态",
+      "credibility": "媒体报道",
+      "type": "直播互动",
+      "date": "2026-12-25",
+      "dateDisplay": "2026-12-25",
+      "deadlineBJT": "",
+      "city": "以官宣为准",
+      "venue": "@星姐微博",
+      "requirement": "张淼怡常华森孙凡清 #新聊斋直播# 全程cut（57分钟） 孙凡清打招呼，玩节奏大挑战+捧场王，这个游戏好好玩，完成的好好+常华森穿着戏服就来直播了+第一次见到姥姥的反应，孙凡清：姥姥怎么见到自己？花容失色 常华森：目不转睛，花团锦簇+常华森要先下了，去拍戏了+那会儿拍的时候宋祖儿还叫宋祖儿，现在叫孙凡清了",
+      "entryUrl": "https://m.weibo.cn/detail/5380078072236062",
+      "changes": "自动同步（2026-12-26 03:38）"
+    },
+    {
       "id": "evt-cloud-1798204988986-gma",
       "title": "@yl哒哒哒 分享",
       "status": "最新动态",
@@ -1588,7 +1921,7 @@
         "highlight": "终章高潮，破除宿命与归属感收束"
       }
     ],
-    "airedEpisodes": 23
+    "airedEpisodes": 21
   },
   "checkins": {
     "tasks": [
