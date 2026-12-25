@@ -178,16 +178,213 @@ function mergeStaticOverlay(state) {
   return state;
 }
 
+function normTitleClient(s = '') {
+  return String(s).toLowerCase().replace(/[-–—|｜].*$/, '').replace(/[^\u4e00-\u9fa5a-z0-9]/g, '').slice(0, 26);
+}
+
+function classifyClientItem(text) {
+  if (/工作室|本人微博|常华森发文|常华森回应|常华森晒|常华森回复/.test(text)) return '本人及工作室更新';
+  if (/直播|见面会|扫楼|盛典|红毯|晚会|星光大赏|微博之夜|跨年|线下|活动/.test(text)) return '线下公开活动与直播';
+  if (/采访|专访|杂志|封面|大片|代言|范思哲|Versace|品牌|商务/.test(text)) return '采访/杂志/商务';
+  if (/二创|混剪|安利|直拍|超话|豆瓣|热议|粉丝|花生|剪辑/.test(text)) return '粉丝原创与社交平台讨论';
+  return '剧综与幕后花絮';
+}
+
+function judgeClientCredibility(text) {
+  if (/网传|爆料|瓜主|传闻|疑|或将|据传/.test(text)) return '未证实说法';
+  if (/工作室|官宣|官微|腾讯视频|新聊斋官微|范思哲/.test(text)) return '官宣';
+  if (/超话|粉丝|豆瓣|UP主|二创|网友/.test(text)) return '粉丝记录';
+  return '媒体报道';
+}
+
+function extractClientTags(text) {
+  const dict = ['新聊斋', '夏飞雪', '星光大赏', '微博之夜', '范思哲', '古乐风华录', '美人余', '从红月开始', '白月梵星', '一念关山'];
+  const hit = dict.filter((d) => text.includes(d));
+  return hit.length ? hit : ['常华森'];
+}
+
+function stripHtmlClient(s = '') {
+  return String(s).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function formatBjtFromDate(d) {
+  const dt = d instanceof Date && !Number.isNaN(d.getTime()) ? d : new Date();
+  const str = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false,
+  }).format(dt);
+  const [date, time] = str.split(' ');
+  return { date, short: `${date} ${time}`, ms: dt.getTime() };
+}
+
+async function fetchLiveNewsFromBrowser(extraKeywords = []) {
+  const queries = [
+    '常华森 新聊斋 夏飞雪',
+    '常华森 工作室 活动',
+    ...(extraKeywords || []).slice(0, 1).map((k) => `常华森 ${k}`),
+  ];
+
+  const feedUrls = [
+    ...queries.map((q) => `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans`),
+    `https://www.bing.com/news/search?q=${encodeURIComponent('常华森 新聊斋')}&format=rss&mkt=zh-CN`,
+  ];
+
+  const fetchViaRss2Json = async (rssUrl) => {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 7000);
+    try {
+      const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`, { signal: ac.signal });
+      if (!res.ok) return [];
+      const data = await res.json();
+      if (data.status !== 'ok' || !Array.isArray(data.items)) return [];
+      return data.items.map((it) => ({
+        title: stripHtmlClient(it.title || ''),
+        link: it.link || '',
+        pubDate: it.pubDate || '',
+        source: stripHtmlClient(it.author || data.feed?.title || '公开资讯'),
+        description: stripHtmlClient(it.description || ''),
+        provider: rssUrl.includes('bing.com') ? 'Bing 中文实时新闻' : 'Google News 中文',
+      }));
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const fetchViaAllOrigins = async (rssUrl) => {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 7000);
+    try {
+      const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(rssUrl)}`, { signal: ac.signal });
+      if (!res.ok) return [];
+      const xml = await res.text();
+      const doc = new DOMParser().parseFromString(xml, 'text/xml');
+      return Array.from(doc.querySelectorAll('item')).slice(0, 10).map((node) => ({
+        title: stripHtmlClient(node.querySelector('title')?.textContent || ''),
+        link: (node.querySelector('link')?.textContent || '').trim(),
+        pubDate: node.querySelector('pubDate')?.textContent || '',
+        source: stripHtmlClient(node.querySelector('source')?.textContent || '公开媒体源'),
+        description: stripHtmlClient(node.querySelector('description')?.textContent || ''),
+        provider: '全网公开新闻源',
+      }));
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
+  const settled = await Promise.allSettled([
+    ...feedUrls.map((u) => fetchViaRss2Json(u)),
+    fetchViaAllOrigins(feedUrls[0]),
+  ]);
+
+  const raw = [];
+  for (const r of settled) {
+    if (r.status === 'fulfilled' && Array.isArray(r.value)) raw.push(...r.value);
+  }
+  return raw;
+}
+
 async function handleStaticApiPost(url, payload) {
   const bjt = getBeijingNow();
   if (url === '/api/refresh') {
+    // 1) 先同步云端最新 state.json（包含 GitHub Actions 早九/晚九抓取成果）
     const res = await fetch(`./state.json?t=${Date.now()}`, { cache: 'no-store' });
     const fresh = hydrateClientDynamicState(mergeStaticOverlay(await res.json()));
+
+    // 2) 同时在浏览器端实时联网检索全网最新公开新闻并去重合并！
+    const existingKeys = new Set();
+    for (const d of fresh.digests || []) {
+      for (const it of d.items || []) {
+        existingKeys.add(normTitleClient(it.title));
+        if (it.url) existingKeys.add(it.url);
+      }
+    }
+
+    const rawList = await fetchLiveNewsFromBrowser(payload?.keywords || fresh.watchlist?.keywords || []);
+    const nowMs = Date.now();
+    const seen = new Set();
+    const newlyAdded = [];
+
+    for (const raw of rawList) {
+      const fullText = `${raw.title} ${raw.description}`;
+      if (!raw.title || !raw.link || !/常华森|夏飞雪|新聊斋/.test(fullText)) continue;
+      if (['私生', '航班号', '酒店房号', '私下行程', '跟机', '住址'].some((k) => fullText.includes(k))) continue;
+      const k = normTitleClient(raw.title);
+      if (!k || existingKeys.has(k) || existingKeys.has(raw.link) || seen.has(k)) continue;
+
+      const pub = formatBjtFromDate(raw.pubDate ? new Date(raw.pubDate) : new Date());
+      const ageH = (nowMs - pub.ms) / 3600000;
+      if (ageH > 72 || ageH < -6) continue;
+      const isDelayed = ageH > 26;
+
+      const cleanTitle = raw.title.replace(/\s*[-–—|]\s*[^-–—|]{2,22}$/, '').trim();
+      seen.add(k);
+      newlyAdded.push({
+        id: `manual-live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        category: classifyClientItem(fullText),
+        credibility: judgeClientCredibility(fullText),
+        title: cleanTitle,
+        summary: (raw.description && raw.description.length > 18 ? raw.description : `来源 ${raw.source} 发布的公开动态，请点击原帖核对完整内容。`).slice(0, 180),
+        platform: '公开媒体/资讯',
+        account: raw.source || raw.provider,
+        publishTimeBJT: pub.short,
+        actualDate: pub.date,
+        isDelayed,
+        originalDate: isDelayed ? pub.date : '',
+        url: raw.link,
+        sourceNote: `实时在线检索自 ${raw.provider}，请以原帖为准`,
+        mergedPlatforms: [],
+        tags: extractClientTags(fullText),
+        clipHighlight: '',
+      });
+      if (newlyAdded.length >= 10) break;
+    }
+
+    let todayDigest = (fresh.digests || []).find((d) => d.date === bjt.date);
+    if (!todayDigest) {
+      todayDigest = {
+        date: bjt.date,
+        cutoffTimeBJT: `${bjt.full.slice(0, 16)} (北京时间)`,
+        windowDescription: `实时在线检索截至 ${bjt.full.slice(0, 16)}（北京时间），历史快报已独立留档。`,
+        hasReliableNewItems: newlyAdded.length > 0,
+        topSummary: newlyAdded.length > 0
+          ? [`本次实时联网检索新增 ${newlyAdded.length} 条可核实公开动态。`, ...newlyAdded.slice(0, 2).map((x) => `【${x.category}】${x.title}`)]
+          : ['截至本次实时检索，暂未发现超出已收录列表的新增动态（不填充旧闻）。'],
+        urgentDeadlines: [
+          '2026微博之夜线上投票截至 2027-01-06 12:00（每日任务票次日清零！）',
+          '腾讯视频《新聊斋》VIP/SVIP 每晚 18:00 更新 2 集',
+        ],
+        items: [],
+      };
+      fresh.digests.unshift(todayDigest);
+    } else {
+      todayDigest.cutoffTimeBJT = `${bjt.full.slice(0, 16)} (北京时间)`;
+    }
+
+    if (newlyAdded.length > 0) {
+      todayDigest.items = [...newlyAdded, ...todayDigest.items];
+      todayDigest.hasReliableNewItems = true;
+    }
+
+    fresh.meta = {
+      ...(fresh.meta || {}),
+      lastCutoffBJT: `${bjt.full.slice(0, 16)} (北京时间)`,
+    };
+
     APP_STATE = fresh;
+    saveStaticOverlay();
     return {
       ok: true,
       state: fresh,
-      summary: { message: `已同步云端最新早九/晚九快报数据（截止 ${fresh.meta?.lastCutoffBJT || bjt.full.slice(0, 16)}）` },
+      summary: {
+        message: newlyAdded.length > 0
+          ? `实时联网检索成功！新增 ${newlyAdded.length} 条最新公开新闻并已同步入今日快报！`
+          : `已完成实时联网检索（已同步云端最新数据，暂未发现更新条目，不填充旧闻）`,
+      },
     };
   }
   if (url === '/api/checkin/toggle') {
