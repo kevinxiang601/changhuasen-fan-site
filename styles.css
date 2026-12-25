@@ -3154,3 +3154,241 @@ body {
     transform: scale(0.86);
   }
 }
+
+/* ==================== 🔥 今日头条分层 + 本人一手直击 + 图文热度卡片 ==================== */
+.urgent-pills-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.urgent-pill {
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+}
+
+.urgent-pill-live {
+  background: linear-gradient(135deg, rgba(224, 65, 76, 0.14), rgba(245, 166, 35, 0.16));
+  border-color: rgba(224, 65, 76, 0.55);
+  color: var(--crimson);
+  box-shadow: 0 4px 12px rgba(224, 65, 76, 0.12);
+}
+
+.headline-chips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.headline-chip {
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: var(--bg-card-2);
+  border: 1.5px solid var(--border);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.headline-chip-hot {
+  background: linear-gradient(135deg, rgba(255, 248, 232, 0.9), var(--bg-card-2));
+  border-color: rgba(224, 80, 91, 0.36);
+}
+
+body.theme-night .headline-chip-hot {
+  background: linear-gradient(135deg, rgba(224, 80, 91, 0.16), var(--bg-card-2));
+}
+
+/* 本人 & 工作室一手动态置顶区 */
+.official-spotlight {
+  margin: 16px 0 18px;
+  padding: 16px 18px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(224, 80, 91, 0.06), rgba(245, 201, 107, 0.1));
+  border: 2px solid rgba(224, 80, 91, 0.25);
+}
+
+.official-spotlight.hidden {
+  display: none;
+}
+
+.spotlight-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.spotlight-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  color: var(--crimson);
+}
+
+.spotlight-count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(224, 80, 91, 0.12);
+  color: var(--crimson);
+}
+
+.spotlight-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.news-card-spotlight {
+  border-color: rgba(224, 80, 91, 0.28);
+}
+
+.card-is-self {
+  border-left: 4px solid var(--crimson);
+}
+
+.news-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.news-time-chip {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badge-self {
+  background: linear-gradient(135deg, #e0464f, #f59e0b);
+  color: #ffffff;
+  border: none;
+}
+
+.badge-studio {
+  background: rgba(44, 95, 184, 0.14);
+  color: var(--indigo);
+  border: 1px solid rgba(44, 95, 184, 0.35);
+}
+
+.plat-weibo {
+  background: rgba(230, 22, 45, 0.12);
+  color: #c81e32;
+}
+
+.plat-bili {
+  background: rgba(251, 114, 153, 0.16);
+  color: #d63d6c;
+}
+
+.plat-douban {
+  background: rgba(0, 181, 29, 0.13);
+  color: #0f8a22;
+}
+
+.plat-media {
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--accent);
+}
+
+/* 本人短原话：暖心引用气泡，彻底拒绝重复写两遍！ */
+.quote-bubble-text {
+  margin: 4px 0 12px;
+  padding: 13px 16px;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  border-left: 3.5px solid var(--crimson);
+  font-family: var(--font-display);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text);
+}
+
+/* 微博配图 & B站封面预览 */
+.card-media-single {
+  margin: 10px 0;
+  border-radius: 13px;
+  overflow: hidden;
+  max-height: 210px;
+  background: var(--surface-subtle);
+}
+
+.card-media-single img {
+  width: 100%;
+  max-height: 210px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0;
+}
+
+.card-media-grid img {
+  width: 100%;
+  height: 106px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  background: var(--surface-subtle);
+}
+
+/* 真实热度数据胶囊 */
+.metrics-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+
+.metric-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.metric-media {
+  color: var(--accent);
+  border-color: var(--border-accent);
+}
+
+.news-account-chip {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 55%;
+}
+
+@media (max-width: 780px) {
+  .headline-chips-grid,
+  .spotlight-grid {
+    grid-template-columns: 1fr;
+  }
+  .official-spotlight {
+    padding: 13px 12px;
+  }
+}

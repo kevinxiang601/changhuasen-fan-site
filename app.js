@@ -1063,6 +1063,116 @@ function renderPortals() {
     .join('');
 }
 
+function fmtCompactNum(n) {
+  const num = Number(n) || 0;
+  if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
+  return String(num);
+}
+
+function getPlatformClass(platform = '') {
+  if (platform.includes('微博')) return 'plat-weibo';
+  if (platform.includes('B站') || platform.includes('Bili')) return 'plat-bili';
+  if (platform.includes('豆瓣')) return 'plat-douban';
+  return 'plat-media';
+}
+
+function buildMetricsHtml(item) {
+  const m = item.metrics || {};
+  const pills = [];
+  if (m.likes > 0) pills.push(`<span class="metric-pill">❤️ ${fmtCompactNum(m.likes)}</span>`);
+  if (m.comments > 0) pills.push(`<span class="metric-pill">💬 ${fmtCompactNum(m.comments)}</span>`);
+  if (m.reposts > 0) pills.push(`<span class="metric-pill">🔁 ${fmtCompactNum(m.reposts)}</span>`);
+  if (m.play > 0) pills.push(`<span class="metric-pill">▶ ${fmtCompactNum(m.play)}</span>`);
+  if (m.danmaku > 0) pills.push(`<span class="metric-pill">弹幕 ${fmtCompactNum(m.danmaku)}</span>`);
+  if (m.replies > 0) pills.push(`<span class="metric-pill">💬 ${m.replies} 条热议</span>`);
+  if (item.mediaLabel) pills.push(`<span class="metric-pill metric-media">🎬 ${escapeHtml(item.mediaLabel)}</span>`);
+  return pills.length ? `<div class="metrics-row">${pills.join('')}</div>` : '';
+}
+
+function buildImagesHtml(item) {
+  const imgs = (item.images || []).filter(Boolean).slice(0, 3);
+  if (!imgs.length) return '';
+  const cls = imgs.length === 1 ? 'card-media-single' : 'card-media-grid';
+  return `
+    <div class="${cls}">
+      ${imgs
+        .map(
+          (src) =>
+            `<img src="${escapeHtml(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" />`
+        )
+        .join('')}
+    </div>`;
+}
+
+function resolveItemUrl(item) {
+  if (IS_MOBILE && item.url?.includes('weibo.com/n/')) {
+    return item.url.replace('https://weibo.com/n/', 'https://m.weibo.cn/n/');
+  }
+  if (IS_MOBILE && item.url?.includes('v.qq.com/x/search/')) {
+    return 'https://m.v.qq.com/search.html?act=0&keyWord=%E6%96%B0%E8%81%8A%E6%96%8B';
+  }
+  return item.url || '#';
+}
+
+function renderCardHtml(item, { spotlight = false } = {}) {
+  const cleanTitle = stripHtmlClient(item.title || '');
+  const rawSummary = stripHtmlClient(item.summary || '');
+  const cleanAccount = stripHtmlClient(item.account || '');
+  const postUrl = resolveItemUrl(item);
+  const platCls = getPlatformClass(item.platform || '');
+  const metricsHtml = buildMetricsHtml(item);
+  const mediaHtml = buildImagesHtml(item);
+  const delayedBadge = item.isDelayed
+    ? `<span class="badge badge-delayed">原日期 ${escapeHtml(item.originalDate || item.actualDate)}</span>`
+    : '';
+  const isSelf = item.isSelf || cleanAccount === '@常华森';
+  const isStudio = cleanAccount === '@常华森Waston工作室';
+  const isQuoteCard = Boolean(item.isShortQuote || (isSelf && rawSummary && rawSummary.length <= 42));
+
+  // 不再强塞“点击原帖查看完整正文”这种机器套话！
+  const showSummary =
+    rawSummary &&
+    !isQuoteCard &&
+    !isSummaryDuplicateClient(cleanTitle, rawSummary);
+
+  const authorBadge = isSelf
+    ? '<span class="badge badge-self">🌟 常华森本人</span>'
+    : isStudio
+    ? '<span class="badge badge-studio">🎬 官方工作室</span>'
+    : `<span class="badge ${platCls}">${escapeHtml(item.platform || '资讯')}</span>`;
+
+  const bodyHtml = isQuoteCard
+    ? `<blockquote class="quote-bubble-text">“${escapeHtml(rawSummary || cleanTitle)}”</blockquote>`
+    : `
+      <h3 class="news-title">${escapeHtml(cleanTitle)}</h3>
+      ${showSummary ? `<p class="news-summary">${escapeHtml(rawSummary)}</p>` : ''}
+    `;
+
+  return `
+    <article class="news-card ${spotlight ? 'news-card-spotlight' : ''} ${isSelf ? 'card-is-self' : ''}">
+      <div>
+        <div class="news-card-top">
+          <div class="news-badges">
+            ${authorBadge}
+            <span class="badge badge-cat">${escapeHtml(item.category)}</span>
+            ${delayedBadge}
+          </div>
+          <span class="news-time-chip">${escapeHtml((item.publishTimeBJT || '').slice(5))}</span>
+        </div>
+        ${bodyHtml}
+        ${mediaHtml}
+        ${metricsHtml}
+      </div>
+      <div class="news-footer">
+        <div class="news-account-chip">${escapeHtml(cleanAccount)}</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="btn btn-ghost btn-sm jelly-btn" data-save-to-archive="${escapeHtml(item.id)}">📥 收藏</button>
+          <a class="btn btn-outline btn-sm" href="${escapeHtml(postUrl)}" ${IS_WECHAT ? '' : 'target="_blank" rel="noopener noreferrer"'}>原帖 ↗</a>
+        </div>
+      </div>
+    </article>`;
+}
+
 function renderDigest() {
   const digests = [...(APP_STATE.digests || [])].sort((a, b) => b.date.localeCompare(a.date));
   if (!digests.length) return;
@@ -1092,17 +1202,31 @@ function renderDigest() {
     .map((d) => `<option value="${d.date}" ${d.date === digest.date ? 'selected' : ''}>${d.date}${d.date === todayStr ? ' (今日)' : ' (历史归档)'}</option>`)
     .join('');
 
-  document.getElementById('digest-day-tag').textContent = digest.date === todayStr ? '今日快报' : '历史快报';
+  document.getElementById('digest-day-tag').textContent = digest.date === todayStr ? '今日头条' : '历史归档';
   document.getElementById('digest-date-heading').textContent = digest.date;
   document.getElementById('digest-cutoff-label').textContent = (digest.cutoffTimeBJT || '').replace(' (北京时间)', '');
 
-  document.getElementById('digest-top-summary').innerHTML = (digest.topSummary || [])
-    .map((s) => `<li>${escapeHtml(s)}</li>`)
-    .join('');
+  // 第一眼紧急/直播提醒胶囊条
+  const urgentStrip = document.getElementById('digest-urgent-strip');
+  if (urgentStrip) {
+    urgentStrip.innerHTML = (digest.urgentDeadlines || [])
+      .map((s) => {
+        const isLive = /直播|养花局|陪看/.test(s);
+        return `<div class="urgent-pill ${isLive ? 'urgent-pill-live' : ''}">${escapeHtml(s)}</div>`;
+      })
+      .join('');
+  }
 
-  document.getElementById('digest-urgent-list').innerHTML = (digest.urgentDeadlines || [])
-    .map((s) => `<li>${escapeHtml(s)}</li>`)
-    .join('');
+  // 真·今日看点亮点卡（替换原来公式化的小圆点文字）
+  const topSumEl = document.getElementById('digest-top-summary');
+  if (topSumEl) {
+    topSumEl.innerHTML = (digest.topSummary || [])
+      .map((s) => {
+        const isHot = /直播|本人/.test(s);
+        return `<div class="headline-chip ${isHot ? 'headline-chip-hot' : ''}">${escapeHtml(s)}</div>`;
+      })
+      .join('');
+  }
 
   const kw = digestSearchText.trim().toLowerCase();
   const filtered = (digest.items || []).filter((item) => {
@@ -1115,8 +1239,39 @@ function renderDigest() {
     return true;
   });
 
+  // 🌟 把「本人 & 工作室一手动态」单独置顶高亮，一眼先看本人说了什么、发了什么图！
+  const spotlightEl = document.getElementById('official-spotlight');
+  const shouldSplitSpotlight =
+    (selectedCategory === 'ALL' || selectedCategory === '本人及工作室更新') && !kw;
+
+  const officialItems = shouldSplitSpotlight
+    ? filtered.filter(
+        (it) => it.isOfficialAuthor || it.account === '@常华森' || it.account === '@常华森Waston工作室'
+      )
+    : [];
+  const restItems = shouldSplitSpotlight
+    ? filtered.filter((it) => !officialItems.includes(it))
+    : filtered;
+
+  if (spotlightEl) {
+    if (officialItems.length > 0) {
+      spotlightEl.classList.remove('hidden');
+      spotlightEl.innerHTML = `
+        <div class="spotlight-head">
+          <h3>🌟 本人 & 工作室一手直击</h3>
+          <span class="spotlight-count">${officialItems.length} 条最新</span>
+        </div>
+        <div class="spotlight-grid">
+          ${officialItems.map((it) => renderCardHtml(it, { spotlight: true })).join('')}
+        </div>`;
+    } else {
+      spotlightEl.classList.add('hidden');
+      spotlightEl.innerHTML = '';
+    }
+  }
+
   const container = document.getElementById('digest-list');
-  if (!filtered.length) {
+  if (!restItems.length && !officialItems.length) {
     container.innerHTML = `
       <div class="empty-bulletin">
         <h3>🏮 暂无匹配条目</h3>
@@ -1124,50 +1279,9 @@ function renderDigest() {
     return;
   }
 
-  container.innerHTML = filtered
-    .map((item) => {
-      const clipHtml = item.clipHighlight
-        ? `<div class="news-clip-tip">🎬 ${escapeHtml(item.clipHighlight)}</div>`
-        : '';
-      const delayedBadge = item.isDelayed
-        ? `<span class="badge badge-delayed">原日期 ${escapeHtml(item.originalDate || item.actualDate)}</span>`
-        : '';
-      const postUrl = IS_MOBILE && item.url?.includes('weibo.com/n/')
-        ? item.url.replace('https://weibo.com/n/', 'https://m.weibo.cn/n/')
-        : IS_MOBILE && item.url?.includes('v.qq.com/x/search/')
-        ? 'https://m.v.qq.com/search.html?act=0&keyWord=%E6%96%B0%E8%81%8A%E6%96%8B'
-        : item.url;
-      const cleanTitle = stripHtmlClient(item.title || '');
-      let cleanSummary = stripHtmlClient(item.summary || '');
-      const cleanAccount = stripHtmlClient(item.account || '');
-      if (isSummaryDuplicateClient(cleanTitle, cleanSummary)) {
-        cleanSummary = `${cleanAccount || '公开媒体'}发布的最新报道，点击「原帖 ↗」查看完整正文与配图。`;
-      }
-      return `
-      <article class="news-card">
-        <div>
-          <div class="news-badges">
-            <span class="badge ${credibilityBadgeClass(item.credibility)}">${escapeHtml(item.credibility)}</span>
-            <span class="badge badge-cat">${escapeHtml(item.category)}</span>
-            ${delayedBadge}
-          </div>
-          <h3 class="news-title">${escapeHtml(cleanTitle)}</h3>
-          <p class="news-summary">${escapeHtml(cleanSummary)}</p>
-          <div class="news-meta-line">${escapeHtml(item.publishTimeBJT)} · ${escapeHtml(item.platform)} ${escapeHtml(cleanAccount)}</div>
-          ${clipHtml}
-        </div>
-        <div class="news-footer">
-          <div class="tags-row">
-            ${(item.tags || []).map((t) => `<span class="tag-mini">#${escapeHtml(t)}</span>`).join('')}
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <button class="btn btn-ghost btn-sm jelly-btn" data-save-to-archive="${escapeHtml(item.id)}">📥 收藏</button>
-            <a class="btn btn-outline btn-sm" href="${escapeHtml(postUrl)}" ${IS_WECHAT ? '' : 'target="_blank" rel="noopener noreferrer"'}>原帖 ↗</a>
-          </div>
-        </div>
-      </article>`;
-    })
-    .join('');
+  container.innerHTML = restItems.length
+    ? restItems.map((item) => renderCardHtml(item)).join('')
+    : '';
 }
 
 function renderCalendarAndDrama() {
@@ -1738,7 +1852,7 @@ function bindEvents() {
     showToast('已复制完整北京时间纯文本日报，可直接粘贴到追星群！');
   });
 
-  document.getElementById('digest-list').addEventListener('click', async (e) => {
+  document.getElementById('tab-digest').addEventListener('click', async (e) => {
     const btn = e.target.closest('[data-save-to-archive]');
     if (!btn) return;
     const digest = APP_STATE.digests.find((d) => d.date === selectedDigestDate) || APP_STATE.digests[0];

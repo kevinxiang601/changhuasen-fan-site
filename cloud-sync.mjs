@@ -397,20 +397,109 @@ function extractTags(text) {
   return hit.length ? hit : ['常华森'];
 }
 
+function isStalePollutionItem(it) {
+  const txt = `${it.title || ''} ${it.summary || ''}`;
+  // 清理 Run 3 误抓的 2023-2025 百度旧闻（当年无时间过滤导致被标成 2026-12-25）
+  if (
+    String(it.id || '').startsWith('cloud-17981763214') ||
+    /直播讲高数|近期热播剧《一念关山》|想为苏昌河正|暗河传中的真实与矛盾|吃拉面被递名片|偶遇白鹿名场面|资源这么好,到底什么来头/.test(txt)
+  ) {
+    return true;
+  }
+  // 清理早期无正文 Google 加密占位条
+  if (
+    String(it.id || '').startsWith('cloud-') &&
+    isSummaryStubOrDuplicate(it.title, it.summary) &&
+    /news\.google\.com/i.test(it.url || '')
+  ) {
+    return true;
+  }
+  // 清理旧版未带配图与互动数的 Run 4 微博/B站/豆瓣条，让新版 channels.mjs 带着配图与互动数重抓一次
+  if (
+    /^(wb|bili|douban)-/.test(String(it.id || '')) &&
+    !it.metrics
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function pruneOldStubItems(state) {
-  // 清理早期仅含加密 Google 跳转链接且无真实正文的云端占位条目，让位给带完整中文正文的直链报道
   for (const d of state.digests || []) {
     d.items = (d.items || []).filter((it) => {
       it.title = cleanText(it.title || '');
       it.summary = cleanText(it.summary || '');
       it.account = cleanText(it.account || '');
-      const isCloudStub =
-        String(it.id || '').startsWith('cloud-') &&
-        isSummaryStubOrDuplicate(it.title, it.summary) &&
-        /news\.google\.com/i.test(it.url || '');
-      return !isCloudStub;
+      return !isStalePollutionItem(it);
     });
   }
+}
+
+function fmtCount(n) {
+  const num = Number(n) || 0;
+  if (num >= 10000) return `${(num / 10000).toFixed(1)}万`;
+  return String(num);
+}
+
+function buildDynamicHeadlines(items = [], todayDate = '') {
+  const topSummary = [];
+  const urgent = [];
+
+  // 1. 优先识别真实官宣/本人预告的直播或活动
+  const liveItem = items.find(
+    (it) =>
+      /直播|养花局|陪看局|红毯|见面会/.test(`${it.title} ${it.summary}`) &&
+      !/回看|全程回看|已结束/.test(`${it.title} ${it.summary}`) &&
+      (it.actualDate === todayDate || /今日|今晚|明天直播/.test(`${it.title} ${it.summary}`))
+  );
+  if (liveItem) {
+    const cleanSnippet = cleanText(liveItem.summary || liveItem.title).slice(0, 62);
+    topSummary.push(`🔴 直播预警：${liveItem.account}「${cleanSnippet}${cleanSnippet.length >= 62 ? '…' : ''}」`);
+    urgent.push(`🔴 直播提醒：${liveItem.account} · ${cleanSnippet.slice(0, 44)}`);
+  }
+
+  // 2. 常华森本人最新原话（跳过单句“晚安”优先取有信息量的，没有再取最近一条）
+  const selfPosts = items.filter((it) => it.isSelf || it.account === '@常华森');
+  const bestSelf = selfPosts.find((it) => (it.summary || '').length > 4) || selfPosts[0];
+  if (bestSelf) {
+    const quote = cleanText(bestSelf.summary || bestSelf.title).slice(0, 54);
+    topSummary.push(`🌟 本人发声（${(bestSelf.publishTimeBJT || '').slice(5)}）：「${quote}」`);
+  }
+
+  // 3. 工作室最新物料
+  const studioPost = items.find((it) => it.account === '@常华森Waston工作室' || /^工作室/.test(it.title || ''));
+  if (studioPost) {
+    const mTag = studioPost.mediaLabel ? `（${studioPost.mediaLabel}）` : '';
+    const snippet = cleanText(studioPost.summary || studioPost.title).replace(/#[^#]+#/g, '').trim().slice(0, 48);
+    topSummary.push(`🎬 工作室更新${mTag}：${snippet || studioPost.title}`);
+  }
+
+  // 4. 最热讨论/出圈热梗或最高播B站切片
+  const hotCommunity = items
+    .filter((it) => !it.isOfficialAuthor && it.account !== '@常华森' && it.account !== '@常华森Waston工作室' && it !== liveItem)
+    .sort((a, b) => {
+      const sa = (a.metrics?.likes || 0) + (a.metrics?.play || 0) * 0.2 + (a.metrics?.replies || 0) * 20;
+      const sb = (b.metrics?.likes || 0) + (b.metrics?.play || 0) * 0.2 + (b.metrics?.replies || 0) * 20;
+      return sb - sa;
+    })[0];
+  if (hotCommunity) {
+    const statTag = hotCommunity.metrics?.likes
+      ? `${fmtCount(hotCommunity.metrics.likes)}赞`
+      : hotCommunity.metrics?.play
+      ? `${fmtCount(hotCommunity.metrics.play)}播放`
+      : hotCommunity.metrics?.replies
+      ? `${hotCommunity.metrics.replies}回复`
+      : hotCommunity.platform;
+    topSummary.push(`🔥 热门看点（${statTag}）：${cleanText(hotCommunity.title).slice(0, 48)}`);
+  }
+
+  urgent.push('📺 今晚 18:00 腾讯视频《新聊斋》VIP/SVIP 更新 2 集');
+  urgent.push('⏰ 2026微博之夜每日免费票 23:59 清零（总截止 1月6日 12:00）');
+
+  return {
+    topSummary: topSummary.length ? topSummary : ['当前已同步最新公开动态，点击下方卡片查看原文与配图。'],
+    urgentDeadlines: urgent,
+  };
 }
 
 async function main() {
@@ -560,6 +649,12 @@ async function main() {
     todayDigest.items = [...added, ...todayDigest.items];
     todayDigest.hasReliableNewItems = true;
 
+    // 如果当天已有真实的微博/豆瓣/B站一手抓取内容，自动移除早期泛泛而谈的手工占位汇总条
+    const realLiveCount = todayDigest.items.filter((it) => /^(wb|bili|douban|cloud)-/.test(String(it.id || ''))).length;
+    if (realLiveCount >= 4) {
+      todayDigest.items = todayDigest.items.filter((it) => !/^d20261225-0[123]$/.test(String(it.id || '')));
+    }
+
     const evKeys = new Set((state.events || []).map((e) => normTitle(e.title)));
     const arKeys = new Set((state.archive || []).map((a) => normTitle(a.title)));
     for (const item of added) {
@@ -601,6 +696,13 @@ async function main() {
         arKeys.add(k);
       }
     }
+  }
+
+  // 每次巡检都基于真实最新内容动态刷新「今日重点」与「紧急提醒」，绝不保留公式化官话
+  if (todayDigest && todayDigest.items.length > 0) {
+    const { topSummary, urgentDeadlines } = buildDynamicHeadlines(todayDigest.items, now.date);
+    todayDigest.topSummary = topSummary;
+    todayDigest.urgentDeadlines = urgentDeadlines;
   }
 
   if (state.dramaTracker) {

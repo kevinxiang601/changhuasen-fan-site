@@ -282,6 +282,11 @@ function normalizeWeiboMblog(m) {
   const pageInfo = m.page_info || {};
   const pageType = `${pageInfo.type || ''} ${pageInfo.object_type || ''}`;
   const hasVideo = /video/i.test(pageType) || Boolean(pageInfo.media_info);
+  const picList = Array.isArray(m.pics)
+    ? m.pics.map((p) => p?.url || p?.large?.url || '').filter(Boolean).slice(0, 3)
+    : [];
+  const videoThumb = pageInfo?.page_pic?.url || '';
+  if (!picList.length && videoThumb) picList.push(videoThumb);
   const picCount = (m.pics && m.pics.length) || (m.pic_ids && m.pic_ids.length) || 0;
 
   return {
@@ -294,6 +299,7 @@ function normalizeWeiboMblog(m) {
     createdAtMs: parseWeiboTime(m.created_at),
     text,
     picCount,
+    images: picList,
     hasVideo,
     reposts: Number(m.reposts_count) || 0,
     comments: Number(m.comments_count) || 0,
@@ -353,42 +359,45 @@ function buildWeiboItem(post, { nowMs }) {
   const official = OFFICIAL_WEIBO_UIDS.has(post.uid);
 
   // 微博从超话/话题发博会自动带「常华森 」前缀，展示时去掉，避免标题重复
-  const body = post.text.replace(/^常华森\s+/, '').trim();
+  const body = post.text.replace(/^常华森\s+/, '').replace(/\s*网页链接\s*/g, ' ').replace(/\s+/g, ' ').trim();
   const mediaBits = [];
   if (post.hasVideo) mediaBits.push('视频');
-  if (post.picCount > 0) mediaBits.push(`${post.picCount}张图`);
-  const mediaNote = mediaBits.length ? `含${mediaBits.join('、')}` : '';
+  if (post.picCount > 0) mediaBits.push(`${post.picCount}图`);
+  const mediaLabel = mediaBits.join(' · ');
 
+  const isShortQuote = Boolean(body && body.length <= 42);
   let title;
-  if (body) {
-    const snippet = body.length > 36 ? `${body.slice(0, 36)}…` : body;
-    if (official) {
-      title = post.uid === WEIBO_UIDS.studio ? `工作室更博：${snippet}` : `常华森更博：${snippet}`;
+  if (official) {
+    const rolePrefix = post.uid === WEIBO_UIDS.studio ? '工作室' : '常华森本人';
+    if (!body) {
+      title = `${rolePrefix}发布新动态${mediaLabel ? `（${mediaLabel}）` : ''}`;
+    } else if (isShortQuote) {
+      title = `${rolePrefix}发声`;
     } else {
-      title = `@${post.screenName}：${snippet}`;
+      title = `${rolePrefix}：${body.slice(0, 34)}…`;
     }
+  } else if (body) {
+    // 优先提取 #话题# 做醒目标题，否则取自然前段
+    const topicMatch = /#([^#]{2,22})#/.exec(body);
+    title = topicMatch
+      ? `#${topicMatch[1]}#`
+      : body.length > 36
+      ? `${body.slice(0, 36)}…`
+      : body;
   } else {
-    title = official
-      ? `常华森/工作室更新${mediaNote ? `（${mediaNote}）` : ''}`
-      : `@${post.screenName} 发布微博${mediaNote ? `（${mediaNote}）` : ''}`;
+    title = `@${post.screenName} 分享新动态`;
   }
 
-  const engagement = official ? '' : `（转${post.reposts} / 评${post.comments} / 赞${post.likes}）`;
-  // 短文案/纯图微博如果直接拿正文当摘要，页面会判定「摘要与标题重复」并替换成占位话术，
-  // 所以这里给短微博补全「发布者 + 时间 + 点击原帖」的完整描述。
-  let summary;
-  if (!body) {
-    summary = `@${post.screenName} 于 ${pub.short} 发布微博${mediaNote ? `（${mediaNote}）` : ''}，暂无配文，点击原帖可查看完整内容。`;
-  } else if (body.length <= 36) {
-    summary = `@${post.screenName} 于 ${pub.short} 发布微博：“${body}”${mediaNote ? `（${mediaNote}）` : ''}${engagement}，点击原帖可查看完整内容。`;
-  } else {
-    summary = `${body.slice(0, 140)}${mediaNote ? `（${mediaNote}）` : ''}${engagement}`;
-  }
+  // 彻底去除「于xxx发布微博，点击原帖可查看完整内容」等机器腔，直接保留鲜活原文！
+  const summary = body ? body.slice(0, 180) : (mediaLabel ? `发布 ${mediaLabel} 新动态` : '发布了一条新微博');
 
   return {
     id: `wb-${post.id}`,
     category: classifyWeiboPost(post),
     credibility: judgeWeiboCredibility(post),
+    isOfficialAuthor: official,
+    isSelf: post.uid === WEIBO_UIDS.changhuasen,
+    isShortQuote,
     title,
     summary,
     platform: '微博',
@@ -398,10 +407,17 @@ function buildWeiboItem(post, { nowMs }) {
     isDelayed,
     originalDate: isDelayed ? pub.date : '',
     url: post.url,
-    sourceNote: `实时同步自微博移动端公开检索（${official ? '本人/工作室时间线' : '关键词搜索'}），请以原帖为准`,
+    images: post.images || [],
+    mediaLabel,
+    metrics: {
+      reposts: post.reposts || 0,
+      comments: post.comments || 0,
+      likes: post.likes || 0,
+    },
+    sourceNote: '',
     mergedPlatforms: [],
     tags: extractTags(`${post.text} ${post.screenName}`),
-    clipHighlight: post.hasVideo ? '含视频动态，可前往微博原帖播放' : post.picCount >= 4 ? `含 ${post.picCount} 张配图` : '',
+    clipHighlight: '',
   };
 }
 
@@ -575,7 +591,7 @@ export async function collectDoubanItems({
       category: '粉丝原创与社交平台讨论',
       credibility: '粉丝记录',
       title: r.title,
-      summary: `来自豆瓣「${r.groupName}」的讨论帖，已有 ${r.replies} 条回复（${pub.short} 发布）。点击「原帖 ↗」可查看完整讨论。`,
+      summary: '',
       platform: '豆瓣',
       account: r.groupName,
       publishTimeBJT: pub.short,
@@ -583,7 +599,8 @@ export async function collectDoubanItems({
       isDelayed,
       originalDate: isDelayed ? pub.date : '',
       url,
-      sourceNote: '豆瓣小组公开讨论搜索（按最新发布时间排序）自动同步，请以原帖为准',
+      metrics: { replies: r.replies },
+      sourceNote: '',
       mergedPlatforms: [],
       tags: extractTags(r.title),
       clipHighlight: '',
@@ -655,18 +672,16 @@ export async function collectBilibiliItems({
     const pub = getBjt(pubMs);
     const isDelayed = ageH > 26;
     const author = cleanText(v.author || 'UP主');
-    const descUseful = descText.length >= 4 && !/^[-—\s]+$/.test(descText) && !descText.includes(title.slice(0, 10));
-    const parts = [`B站UP主「${author}」发布的视频`];
-    if (descUseful) parts.push(`简介：${descText.slice(0, 80)}`);
-    parts.push(`播放 ${v.play || 0} · 弹幕 ${v.video_review || 0} · 收藏 ${v.favorites || 0}`);
-    const summary = parts.join('；').slice(0, 170);
+    const descUseful = descText.length >= 6 && !/^[-—\s]+$/.test(descText) && !descText.includes(title.slice(0, 10));
+    const summary = descUseful ? descText.slice(0, 120) : '';
+    const coverPic = v.pic ? (String(v.pic).startsWith('//') ? `https:${v.pic}` : String(v.pic)) : '';
     const isFanEdit = /二创|混剪|安利|直拍|剪辑|切片|饭拍|产出|卡点|个人向/.test(full);
 
     items.push({
       id: `bili-${v.bvid}`,
       category: isFanEdit ? '粉丝原创与社交平台讨论' : '剧综与幕后花絮',
       credibility: '粉丝记录',
-      title: title.length > 60 ? `${title.slice(0, 60)}…` : title,
+      title: title.length > 56 ? `${title.slice(0, 56)}…` : title,
       summary,
       platform: 'B站',
       account: `UP主 ${author}`,
@@ -675,10 +690,17 @@ export async function collectBilibiliItems({
       isDelayed,
       originalDate: isDelayed ? pub.date : '',
       url: videoUrl,
-      sourceNote: 'Bilibili 视频公开搜索（按发布时间排序）自动同步，请以原视频为准',
+      images: coverPic ? [coverPic] : [],
+      mediaLabel: v.duration ? `时长 ${v.duration}` : '视频',
+      metrics: {
+        play: Number(v.play) || 0,
+        danmaku: Number(v.video_review) || 0,
+        favorites: Number(v.favorites) || 0,
+      },
+      sourceNote: '',
       mergedPlatforms: [],
       tags: [...new Set([...extractTags(full), 'B站'])].slice(0, 4),
-      clipHighlight: '可前往 B 站查看原片弹幕与高能节点',
+      clipHighlight: '',
     });
     keys.add(key);
     keys.add(videoUrl);

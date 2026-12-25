@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
-  <link rel="stylesheet" href="./styles.css?v=10" />
+  <link rel="stylesheet" href="./styles.css?v=12" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
 <body class="theme-sky theme-light-mode">
@@ -230,7 +230,7 @@
         <div id="brief-corner-sticker" class="brief-corner-sticker" aria-hidden="true"></div>
         <div class="brief-top-row">
           <div class="brief-date-line">
-            <span class="seal-tag" id="digest-day-tag">今日快报</span>
+            <span class="seal-tag" id="digest-day-tag">今日头条</span>
             <strong class="brief-date-big" id="digest-date-heading">2026-12-25</strong>
             <span class="cutoff-badge" id="digest-cutoff-label">--</span>
           </div>
@@ -240,17 +240,15 @@
           </div>
         </div>
 
-        <div class="brief-columns">
-          <div class="brief-box">
-            <h3>✨ 今日重点</h3>
-            <ul id="digest-top-summary" class="bullet-list"></ul>
-          </div>
-          <div class="brief-box brief-box-urgent">
-            <h3>⏰ 快截止提醒</h3>
-            <ul id="digest-urgent-list" class="bullet-list"></ul>
-          </div>
-        </div>
+        <!-- 第一眼紧急/直播提醒胶囊条 -->
+        <div id="digest-urgent-strip" class="urgent-pills-strip"></div>
+
+        <!-- 真·今日看点卡片行（源自一手实时动态，告别公文套话） -->
+        <div id="digest-top-summary" class="headline-chips-grid"></div>
       </div>
+
+      <!-- 🌟 本人 & 工作室一手动态置顶专区 -->
+      <div id="official-spotlight" class="official-spotlight hidden"></div>
 
       <div class="filter-bar">
         <div class="filter-group" id="category-filters">
@@ -738,6 +736,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=11"></script>
+  <script type="module" src="./app.js?v=12"></script>
 </body>
 </html>
