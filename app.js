@@ -2172,40 +2172,85 @@ async function init() {
   updateClockAndCountdowns();
   setInterval(updateClockAndCountdowns, 1000);
 
-  try {
-    const res = await fetch('/api/bootstrap');
-    if (!res.ok) throw new Error('fallback to static');
-    APP_STATE = await res.json();
-    THEME_PACKS = APP_STATE.themePacks || [];
-  } catch {
-    IS_STATIC_MODE = true;
-    const [stateRes, packsRes] = await Promise.all([
-      fetch(`./state.json?t=${Date.now()}`),
-      fetch(`./theme-packs.json?t=${Date.now()}`),
-    ]);
-    APP_STATE = hydrateClientDynamicState(mergeStaticOverlay(await stateRes.json()));
-    const basePacks = await packsRes.json();
-    const customPacks = JSON.parse(localStorage.getItem(STATIC_PACKS_KEY) || '[]');
-    THEME_PACKS = [...basePacks, ...customPacks];
-  }
-  selectedDigestDate = APP_STATE.digests?.[0]?.date || getBeijingNow().date;
+  const IS_PUBLIC_STATIC_HOST =
+    location.protocol === 'https:' ||
+    (!['localhost', '127.0.0.1'].includes(location.hostname));
+  const CACHE_STATE_KEY = 'fx_swr_state_v2';
+  const CACHE_PACKS_KEY = 'fx_swr_packs_v2';
+
+  const applyLoadedData = (stateData, packsData, { isInitial = false } = {}) => {
+    APP_STATE = stateData;
+    THEME_PACKS = packsData;
+    if (!selectedDigestDate || !APP_STATE.digests?.some((d) => d.date === selectedDigestDate)) {
+      selectedDigestDate = APP_STATE.digests?.[0]?.date || getBeijingNow().date;
+    }
+    const savedPackId = localStorage.getItem('fx_pack_id') || THEME_PACKS[0]?.id;
+    if (savedPackId) {
+      applyThemePack(savedPackId, { switchColor: false, initial: isInitial });
+    } else if (isInitial) {
+      renderThemeStickers('liaozhai');
+    }
+    renderAll();
+  };
 
   initLivingCanvas('liaozhai');
-  const savedPackId = localStorage.getItem('fx_pack_id') || THEME_PACKS[0]?.id;
-  if (savedPackId) {
-    applyThemePack(savedPackId, { switchColor: false, initial: true });
-  } else {
-    renderThemeStickers('liaozhai');
+
+  // 1) 秒开策略（Stale-While-Revalidate）：先用本地快照 30ms 内瞬间出首屏，再后台拉最新云端数据无缝刷新！
+  let renderedFromCache = false;
+  if (IS_PUBLIC_STATIC_HOST) {
+    IS_STATIC_MODE = true;
+    try {
+      const cachedState = JSON.parse(localStorage.getItem(CACHE_STATE_KEY) || 'null');
+      const cachedPacks = JSON.parse(localStorage.getItem(CACHE_PACKS_KEY) || 'null');
+      if (cachedState && Array.isArray(cachedPacks) && cachedPacks.length) {
+        const customPacks = JSON.parse(localStorage.getItem(STATIC_PACKS_KEY) || '[]');
+        applyLoadedData(
+          hydrateClientDynamicState(mergeStaticOverlay(cachedState)),
+          [...cachedPacks, ...customPacks],
+          { isInitial: true }
+        );
+        renderedFromCache = true;
+      }
+    } catch {}
   }
+
+  // 2) 直接并发拉取最新数据（公网不再白白请求必然 404 的 /api/bootstrap，立省一次网络往返！）
+  if (!IS_PUBLIC_STATIC_HOST) {
+    try {
+      const res = await fetch('/api/bootstrap');
+      if (!res.ok) throw new Error('fallback');
+      const boot = await res.json();
+      applyLoadedData(boot, boot.themePacks || [], { isInitial: !renderedFromCache });
+    } catch {
+      IS_STATIC_MODE = true;
+    }
+  }
+
+  if (IS_STATIC_MODE) {
+    const [stateRes, packsRes] = await Promise.all([
+      fetch(`./state.json?t=${Date.now()}`, { cache: 'no-store' }),
+      fetch(`./theme-packs.json?v=16`),
+    ]);
+    const [rawState, basePacks] = await Promise.all([stateRes.json(), packsRes.json()]);
+    try {
+      localStorage.setItem(CACHE_STATE_KEY, JSON.stringify(rawState));
+      localStorage.setItem(CACHE_PACKS_KEY, JSON.stringify(basePacks));
+    } catch {}
+    const customPacks = JSON.parse(localStorage.getItem(STATIC_PACKS_KEY) || '[]');
+    applyLoadedData(
+      hydrateClientDynamicState(mergeStaticOverlay(rawState)),
+      [...basePacks, ...customPacks],
+      { isInitial: !renderedFromCache }
+    );
+  }
+
   preloadAllThemeAssets();
-  renderAll();
 
   const alignNav = () => {
     const activeTab = document.querySelector('.nav-tab.active');
     if (activeTab) updateLiquidNav(activeTab, true);
   };
   requestAnimationFrame(alignNav);
-  if (document.fonts?.ready) document.fonts.ready.then(alignNav);
 }
 
 init().catch((err) => {

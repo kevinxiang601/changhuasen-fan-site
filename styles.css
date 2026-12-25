@@ -3406,7 +3406,22 @@ body.theme-night .headline-chip-hot {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 11px 22px;
+  padding: 11px 22px 11px 56px;
+}
+
+.hero-slim .theme-sticker svg {
+  width: 34px;
+  height: 34px;
+}
+
+.hero-slim .theme-sticker.st-tl {
+  top: 8px;
+  left: 10px;
+}
+
+.hero-slim .theme-sticker.st-br {
+  right: 4px;
+  bottom: 2px;
 }
 
 .hero-slim-left {
@@ -3500,8 +3515,16 @@ body.theme-night .headline-chip-hot {
 
 @media (max-width: 680px) {
   .hero-slim-inner {
-    padding: 10px 13px;
+    padding: 10px 13px 10px 44px;
     gap: 10px;
+  }
+  .hero-slim .theme-sticker svg {
+    width: 26px;
+    height: 26px;
+  }
+  .hero-slim .theme-sticker.st-tl {
+    top: 8px;
+    left: 6px;
   }
   .hero-slim-heading {
     font-size: 1.18rem;
