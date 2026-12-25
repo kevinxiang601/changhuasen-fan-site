@@ -3,10 +3,10 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798165846865,
-    "lastCutoffBJT": "2026-12-25 10:30 (北京时间)",
-    "lastRefreshAddedCount": 0,
-    "autoScheduleNote": "服务运行时每 8 小时及跨日自动巡检，历史每日快报按日期永久留档"
+    "lastCutoffMs": 1798171199875,
+    "lastCutoffBJT": "2026-12-25 11:59 (北京时间)",
+    "lastRefreshAddedCount": 12,
+    "autoScheduleNote": "GitHub Actions 云端每天北京时间 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
     {
@@ -83,8 +83,8 @@
   "digests": [
     {
       "date": "2026-12-25",
-      "cutoffTimeBJT": "2026-12-25 10:30 (北京时间)",
-      "windowDescription": "覆盖 2026-12-24 10:30 至 2026-12-25 10:30（北京时间，已实时去重，历史日报按日期永久留档）。",
+      "cutoffTimeBJT": "2026-12-25 11:59 (北京时间)",
+      "windowDescription": "云端自动同步：覆盖 2026-12-24 11:59 至 2026-12-25 11:59（北京时间，已实时去重）。",
       "hasReliableNewItems": true,
       "topSummary": [
         "【今日重点】12月25日《新聊斋》热播期持续推进，超话圣诞追剧打卡、夏飞雪×喜悦剧情安利与 B站/小红书二创讨论保持高位。",
@@ -113,6 +113,252 @@
         }
       ],
       "items": [
+        {
+          "id": "cloud-1798171201546-rdoo",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "新聊斋宋祖儿合诗雨高鹤元演绎喜悦夏飞雪抉择",
+          "summary": "新聊斋宋祖儿合诗雨高鹤元演绎喜悦夏飞雪抉择 &nbsp;&nbsp; 新浪网",
+          "platform": "公开媒体/资讯",
+          "account": "新浪网",
+          "publishTimeBJT": "2026-12-24 22:45",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1LUFJJN3VSS1oxdUpvaDhJbkhLNWEzakE1NEhhbThnUlhjc0h6YXZPS25HZVhKRUFVYkpNUDgycVJsaHBGeW54c2gzMEpFWjh0QXZxQmZnZGxFcnhTT0RqRXRDNWR4TWpIaF9wVHZISnVIVkk?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201546-ib57",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "雨打青伞，烛火微明，夏飞雪在真相与故人之魂间寻路|常华森|夏飞雪|新聊斋_新浪新闻",
+          "summary": "雨打青伞，烛火微明，夏飞雪在真相与故人之魂间寻路|常华森|夏飞雪|新聊斋_新浪新闻 &nbsp;&nbsp; 新浪网",
+          "platform": "公开媒体/资讯",
+          "account": "新浪网",
+          "publishTimeBJT": "2026-12-24 13:13",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9BQUJoSi1NZExrUGlHYk5lamc3cG1IZWk4WWZmNlNOVXprai1rbnlNdld0YWdQZnRyeFpOdDNYZFJWYjh5M2VLaWtPMVdCcUQ1Y1pDMWpwMmc1a2xXcEpEUm1fZw?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201546-ofk9",
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "常华森粉丝调侃其频繁发布自拍",
+          "summary": "常华森粉丝调侃其频繁发布自拍 &nbsp;&nbsp; 微博",
+          "platform": "公开媒体/资讯",
+          "account": "微博",
+          "publishTimeBJT": "2026-12-25 00:17",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE15YVhwbVlKMUxSNkRodFhLMHBUMGZ3TUZnZ2t2cDJxaUdjUXJMcUlOaHZvY2RTWS1FbGJsUnhMR2RncTROM2d6enZsM3lHLVpsVHZ1YUpQSjN5T1E2NFRLckJ1cjkwTjVYNHg4?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201546-b5nq",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "背负因果的夏飞雪，在光影里寻找善恶归正的路|常华森|夏飞雪|新聊斋_新浪新闻",
+          "summary": "背负因果的夏飞雪，在光影里寻找善恶归正的路|常华森|夏飞雪|新聊斋_新浪新闻 &nbsp;&nbsp; 手机新浪网",
+          "platform": "公开媒体/资讯",
+          "account": "手机新浪网",
+          "publishTimeBJT": "2026-12-23 15:31",
+          "actualDate": "2026-12-23",
+          "isDelayed": true,
+          "originalDate": "2026-12-23",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBjYlpHVkR5M2dRXzhZOXlfR1ZTcVh6UzltLW1PLU9jcHo2dG55WDB2XzRHdFYtam1fTTlNbU5KQm9maXNiWlpudzA5cEQ1Tklsck9tOTFWdlI5V2lHVzE5LVdsRQ?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201547-ihkf",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "不止奇幻，更见人心！《新聊斋》以东方志怪打开观众好评",
+          "summary": "不止奇幻，更见人心！《新聊斋》以东方志怪打开观众好评 &nbsp;&nbsp; QQ News",
+          "platform": "公开媒体/资讯",
+          "account": "QQ News",
+          "publishTimeBJT": "2026-12-22 14:49",
+          "actualDate": "2026-12-22",
+          "isDelayed": true,
+          "originalDate": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5qMFpfemhrb3U4TV9pb2pldHZoOW1uRkpxa0Z3TUdBVlpWUFVhR0RxREV6STVTVFFrM09QRkRtWk5LdVhuTU10dDV4OTBIMEpMY19OMGR3?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201547-4mjg",
+          "category": "线下公开活动与直播",
+          "credibility": "粉丝记录",
+          "title": "新聊斋相关：常华森、张淼怡饰演角色及二创活动",
+          "summary": "新聊斋相关：常华森、张淼怡饰演角色及二创活动 &nbsp;&nbsp; 微博",
+          "platform": "公开媒体/资讯",
+          "account": "微博",
+          "publishTimeBJT": "2026-12-23 17:57",
+          "actualDate": "2026-12-23",
+          "isDelayed": true,
+          "originalDate": "2026-12-23",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9rYkdoNDBmYmtoZEN6OXA0VmZiWDh6akhjY0RDVFRYXzV3eFhSTnJFemFIQ2VlalFJVVdYNFotUllMUVR2UzFwRzJDQWJLaUo5MDl3NW1uaGM5RFBsTUJpZWFYV2thUkVH?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201547-6z8g",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "新聊斋相关弹幕点赞量提升 关联常华森等角色",
+          "summary": "新聊斋相关弹幕点赞量提升 关联常华森等角色 &nbsp;&nbsp; 微博",
+          "platform": "公开媒体/资讯",
+          "account": "微博",
+          "publishTimeBJT": "2026-12-24 20:31",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1Nb3RfRDJUT1BFM1Zxb2hwRTZjMFNlYzRpT216MmpZODNTdFhHbDNpZkVtWDJlSFNuSXBCZWhfTXlVbWt5ZXE5RFdXck9nWnI5TDJMZmhxOGxVYUtvV0dhejcxOVBZX1Vv?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201547-az8z",
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "title": "常华森Waston工作室：",
+          "summary": "常华森Waston工作室： &nbsp;&nbsp; 新浪网",
+          "platform": "公开媒体/资讯",
+          "account": "新浪网",
+          "publishTimeBJT": "2026-12-23 20:38",
+          "actualDate": "2026-12-23",
+          "isDelayed": true,
+          "originalDate": "2026-12-23",
+          "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBrOWpGTUJtbmxqV2pnb01wQWdKVkE2RVNMaExvVGlDby04TFI3ZW9lLVEyVEVUSnlQekpKbTdxTWU3endvMTVTbnhLYXRCYS1mZHg5OXNpV2RmZXg3dkc3WGNWRQ?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201547-7nwt",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "月儿弯月儿弯#常华森夏飞雪# [給你小心心] #常华森新聊斋#",
+          "summary": "月儿弯月儿弯#常华森夏飞雪# [給你小心心] #常华森新聊斋# &nbsp;&nbsp; 微博",
+          "platform": "公开媒体/资讯",
+          "account": "微博",
+          "publishTimeBJT": "2026-12-22 21:08",
+          "actualDate": "2026-12-22",
+          "isDelayed": true,
+          "originalDate": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9TR21HcEk4dzlDM05RZUJWMVNCRHh1T0FwZWlXNnhYTV9IdG1WOHc4UmxQcDZtbkVfRi1HY01CV1A5NVFWRlhWbG5sU2lQUkF4eDhXVjM0TnZHRllROGdCbTVaMVJwTXNLM0xJ?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201547-u6mw",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "常华森聊《新聊斋》捉妖师角色 分享拍戏憋笑结印经历",
+          "summary": "常华森聊《新聊斋》捉妖师角色 分享拍戏憋笑结印经历 &nbsp;&nbsp; 微博",
+          "platform": "公开媒体/资讯",
+          "account": "微博",
+          "publishTimeBJT": "2026-12-23 04:56",
+          "actualDate": "2026-12-23",
+          "isDelayed": true,
+          "originalDate": "2026-12-23",
+          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9uRXZyRVk4em5Eb1lTYnNrZmdab2tFMlRQTEdKUzhHR21Wc0Y3S0Q0MWhQSk1KZ1BFWjF6SmVzMWZTUzRfVjc1QWEwVDM2QnhBRHpnSGc3RFFEWFV3UlkwZXFhMURzTnN2?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201547-dy3m",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "常华森新聊斋夏飞雪今晚18:00继续更新",
+          "summary": "常华森新聊斋夏飞雪今晚18:00继续更新 &nbsp;&nbsp; 微博",
+          "platform": "公开媒体/资讯",
+          "account": "微博",
+          "publishTimeBJT": "2026-12-22 12:32",
+          "actualDate": "2026-12-22",
+          "isDelayed": true,
+          "originalDate": "2026-12-22",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9NYy1iR3Fra1g3X1RoQTFxM0FTTkp1dWRpczhWcnU2T050b05KMm1jeUVWZ1pFNXZZMTB4UnE3cVRCSzJnMmg2dmRZa09nSVc4QkRqRlRiSXhhZUlSQ2xMVkdtY1RNR3VMVFh3?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "cloud-1798171201547-7clq",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "常华森《新聊斋》夏飞雪相关内容分享",
+          "summary": "常华森《新聊斋》夏飞雪相关内容分享 &nbsp;&nbsp; 微博",
+          "platform": "公开媒体/资讯",
+          "account": "微博",
+          "publishTimeBJT": "2026-12-23 14:01",
+          "actualDate": "2026-12-23",
+          "isDelayed": true,
+          "originalDate": "2026-12-23",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5ZUm9ENWk2TkFjWFpBWEZFaHB5M1loOHlYcUJTQzVLa3plbzJOTXhXWXdLNFUwVXFQVHAxSUdrcGRkaWNyaUlJZU9XNjZwNUV0RzVDOElibXRFaTYwUS1uQi1VckxaWENUMVFZ?oc=5",
+          "sourceNote": "云端自动抓取自 Google News 中文，请以原帖为准",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "d20261225-01",
           "category": "粉丝原创与社交平台讨论",
@@ -387,6 +633,21 @@
   ],
   "events": [
     {
+      "id": "evt-cloud-1798171201547-yxe",
+      "title": "新聊斋相关：常华森、张淼怡饰演角色及二创活动",
+      "status": "最新动态",
+      "credibility": "粉丝记录",
+      "type": "公开活动",
+      "date": "2026-12-23",
+      "dateDisplay": "2026-12-23（云端自动同步）",
+      "deadlineBJT": "",
+      "city": "以官宣为准",
+      "venue": "微博",
+      "requirement": "新聊斋相关：常华森、张淼怡饰演角色及二创活动 &nbsp;&nbsp; 微博",
+      "entryUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9rYkdoNDBmYmtoZEN6OXA0VmZiWDh6akhjY0RDVFRYXzV3eFhSTnJFemFIQ2VlalFJVVdYNFotUllMUVR2UzFwRzJDQWJLaUo5MDl3NW1uaGM5RFBsTUJpZWFYV2thUkVH?oc=5",
+      "changes": "云端自动抓取自 微博（2026-12-25 11:59 BJT）"
+    },
+    {
       "id": "evt-xlz-daily",
       "title": "《新聊斋》腾讯视频独播每日更新",
       "status": "进行中",
@@ -542,7 +803,8 @@
         "status": "待播",
         "highlight": "终章高潮，破除宿命与归属感收束"
       }
-    ]
+    ],
+    "airedEpisodes": 19
   },
   "checkins": {
     "tasks": [
