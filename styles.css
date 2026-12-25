@@ -3392,3 +3392,131 @@ body.theme-night .headline-chip-hot {
     padding: 13px 12px;
   }
 }
+
+/* ==================== 🎯 超精简横幅 Hero（首屏零拖沓，直接看今日头条） ==================== */
+.hero-card.hero-slim {
+  margin-bottom: 12px;
+  border-radius: 20px;
+}
+
+.hero-slim-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 22px;
+}
+
+.hero-slim-left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hero-slim-heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.48rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.hero-slim-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mini-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--hero-stat-bg, rgba(255, 255, 255, 0.85));
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.hero-slim-mascot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mascot-bubble-slim {
+  max-width: 230px;
+  margin-bottom: 0;
+  padding: 6px 11px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.mascot-bubble-slim::after {
+  display: none;
+}
+
+.mascot-frame-slim {
+  width: 76px !important;
+  padding: 3px !important;
+  border-radius: 16px !important;
+}
+
+.mascot-frame-slim .mascot-img {
+  height: 68px !important;
+  border-radius: 12px !important;
+}
+
+.mascot-frame-slim .mascot-tag {
+  display: none;
+}
+
+.btn-expand-text {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 4px;
+  margin-left: 4px;
+}
+
+.btn-expand-text:hover {
+  text-decoration: underline;
+}
+
+.expandable-summary .hidden {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  .hero-slim-inner {
+    padding: 10px 13px;
+    gap: 10px;
+  }
+  .hero-slim-heading {
+    font-size: 1.18rem;
+  }
+  .mascot-bubble-slim {
+    display: none;
+  }
+  .mascot-frame-slim {
+    width: 62px !important;
+  }
+  .mascot-frame-slim .mascot-img {
+    height: 56px !important;
+  }
+  .mini-stat-pill {
+    font-size: 0.78rem;
+    padding: 3px 9px;
+  }
+}

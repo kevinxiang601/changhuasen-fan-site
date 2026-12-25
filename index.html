@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
-  <link rel="stylesheet" href="./styles.css?v=12" />
+  <link rel="stylesheet" href="./styles.css?v=13" />
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 </head>
 <body class="theme-sky theme-light-mode">
@@ -171,41 +171,27 @@
   </header>
 
   <main class="container main-content">
-    <!-- 紧凑精炼版 Hero（让今日快报首屏直达 + 剧集专属贴纸与双层无闪淡入背景） -->
-    <section class="hero-card glow-border">
+    <!-- 超精简横幅 Hero（去超话连签、高度减半，一进页面直接看今日头条） -->
+    <section class="hero-card hero-slim glow-border">
       <div id="hero-bg-art" class="hero-bg-art" style="background-image: url('./liaozhai-scene.jpg');"></div>
       <div id="hero-bg-art-alt" class="hero-bg-art hero-bg-alt" aria-hidden="true"></div>
       <div class="hero-overlay"></div>
       <div id="hero-stickers-layer" class="hero-stickers-layer"></div>
 
-      <div class="hero-grid hero-compact-grid">
-        <div class="hero-left">
-          <h2 class="hero-heading"><span id="hero-heading-prefix">提灯踏雪入聊斋，</span><span id="hero-heading-accent" class="accent-text">常来皆为森</span></h2>
-          <div class="hero-stats">
-            <div class="stat-chip">
-              <span class="stat-label">今晚18:00追剧</span>
-              <strong id="stat-drama-countdown" class="accent-text">--</strong>
-            </div>
-            <div class="stat-chip">
-              <span class="stat-label">微博之夜截止</span>
-              <strong id="stat-vote-countdown" class="red-text">--</strong>
-            </div>
-            <div class="stat-chip">
-              <span class="stat-label">超话连签</span>
-              <strong id="stat-streak">0 天</strong>
-            </div>
-            <div class="stat-chip">
-              <span class="stat-label">最新更新</span>
-              <strong id="stat-cutoff">--</strong>
-            </div>
+      <div class="hero-slim-inner">
+        <div class="hero-slim-left">
+          <h2 class="hero-slim-heading"><span id="hero-heading-prefix">提灯踏雪入聊斋，</span><span id="hero-heading-accent" class="accent-text">常来皆为森</span></h2>
+          <div class="hero-slim-pills">
+            <span class="mini-stat-pill">📺 18:00追剧 <strong id="stat-drama-countdown" class="accent-text">--</strong></span>
+            <span class="mini-stat-pill">🗳️ 微博之夜 <strong id="stat-vote-countdown" class="red-text">--</strong></span>
           </div>
         </div>
 
-        <div class="hero-mascot-wrap">
-          <div class="mascot-bubble" id="mascot-bubble">
+        <div class="hero-slim-mascot">
+          <div class="mascot-bubble mascot-bubble-slim" id="mascot-bubble">
             “夏飞雪前来报到！今天追剧了吗？”
           </div>
-          <button class="mascot-frame glow-border tilt-3d" id="mascot-btn">
+          <button class="mascot-frame mascot-frame-slim glow-border tilt-3d" id="mascot-btn" title="戳戳互动">
             <img id="mascot-avatar-img" src="./feixue-avatar.jpg?v=2" alt="Q版新聊斋黑衣捉妖师夏飞雪" class="mascot-img" />
             <span id="mascot-tag" class="mascot-tag">⚔️ 戳戳小夏</span>
           </button>
@@ -736,6 +722,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.js?v=12"></script>
+  <script type="module" src="./app.js?v=13"></script>
 </body>
 </html>

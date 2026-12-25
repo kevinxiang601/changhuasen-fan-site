@@ -1114,6 +1114,20 @@ function resolveItemUrl(item) {
   return item.url || '#';
 }
 
+function renderSummaryBlock(text = '', id = '') {
+  if (!text) return '';
+  if (text.length <= 185) {
+    return `<p class="news-summary">${escapeHtml(text)}</p>`;
+  }
+  const shortText = `${text.slice(0, 170)}…`;
+  return `
+    <p class="news-summary expandable-summary" data-expanded="0">
+      <span class="summary-short">${escapeHtml(shortText)}</span>
+      <span class="summary-full hidden">${escapeHtml(text)}</span>
+      <button type="button" class="btn-expand-text" data-toggle-expand="${escapeHtml(id)}">展开全文 ▾</button>
+    </p>`;
+}
+
 function renderCardHtml(item, { spotlight = false } = {}) {
   const cleanTitle = stripHtmlClient(item.title || '');
   const rawSummary = stripHtmlClient(item.summary || '');
@@ -1127,13 +1141,7 @@ function renderCardHtml(item, { spotlight = false } = {}) {
     : '';
   const isSelf = item.isSelf || cleanAccount === '@常华森';
   const isStudio = cleanAccount === '@常华森Waston工作室';
-  const isQuoteCard = Boolean(item.isShortQuote || (isSelf && rawSummary && rawSummary.length <= 42));
-
-  // 不再强塞“点击原帖查看完整正文”这种机器套话！
-  const showSummary =
-    rawSummary &&
-    !isQuoteCard &&
-    !isSummaryDuplicateClient(cleanTitle, rawSummary);
+  const isQuoteCard = Boolean(item.isShortQuote || (isSelf && rawSummary && rawSummary.length <= 42 && !/^#/.test(cleanTitle)));
 
   const authorBadge = isSelf
     ? '<span class="badge badge-self">🌟 常华森本人</span>'
@@ -1141,12 +1149,19 @@ function renderCardHtml(item, { spotlight = false } = {}) {
     ? '<span class="badge badge-studio">🎬 官方工作室</span>'
     : `<span class="badge ${platCls}">${escapeHtml(item.platform || '资讯')}</span>`;
 
-  const bodyHtml = isQuoteCard
-    ? `<blockquote class="quote-bubble-text">“${escapeHtml(rawSummary || cleanTitle)}”</blockquote>`
-    : `
+  // 彻底消除“标题把正文截一半、下面又把正文复读一遍”的问题！
+  let bodyHtml = '';
+  if (isQuoteCard) {
+    bodyHtml = `<blockquote class="quote-bubble-text">“${escapeHtml(rawSummary || cleanTitle)}”</blockquote>`;
+  } else if (item.hideRedundantTitle && rawSummary) {
+    bodyHtml = renderSummaryBlock(rawSummary, item.id);
+  } else {
+    const isDuplicateBody = !rawSummary || isSummaryDuplicateClient(cleanTitle, rawSummary);
+    bodyHtml = `
       <h3 class="news-title">${escapeHtml(cleanTitle)}</h3>
-      ${showSummary ? `<p class="news-summary">${escapeHtml(rawSummary)}</p>` : ''}
+      ${isDuplicateBody ? '' : renderSummaryBlock(rawSummary, item.id)}
     `;
+  }
 
   return `
     <article class="news-card ${spotlight ? 'news-card-spotlight' : ''} ${isSelf ? 'card-is-self' : ''}">
@@ -1183,7 +1198,8 @@ function renderDigest() {
   const digest = digests[curIdx] || digests[0];
   const todayStr = getBeijingNow().date;
 
-  document.getElementById('stat-cutoff').textContent = (digests[0].cutoffTimeBJT || '').replace(' (北京时间)', '');
+  const cutoffEl = document.getElementById('stat-cutoff');
+  if (cutoffEl) cutoffEl.textContent = (digests[0].cutoffTimeBJT || '').replace(' (北京时间)', '');
 
   const pillsEl = document.getElementById('digest-date-pills');
   pillsEl.innerHTML = digests
@@ -1401,7 +1417,8 @@ function renderCheckins() {
   const totalDays = (ck.signedDates || []).length;
   const sealLabel = activePack?.sealText || '飞雪印';
 
-  document.getElementById('stat-streak').textContent = `${streak} 天`;
+  const streakEl = document.getElementById('stat-streak');
+  if (streakEl) streakEl.textContent = `${streak} 天`;
   document.getElementById('streak-days-big').textContent = `${streak} 天`;
   document.getElementById('total-signed-days').textContent = `${totalDays} 天`;
 
@@ -1853,6 +1870,18 @@ function bindEvents() {
   });
 
   document.getElementById('tab-digest').addEventListener('click', async (e) => {
+    const expBtn = e.target.closest('[data-toggle-expand]');
+    if (expBtn) {
+      const box = expBtn.closest('.expandable-summary');
+      if (box) {
+        const expanded = box.dataset.expanded === '1';
+        box.dataset.expanded = expanded ? '0' : '1';
+        box.querySelector('.summary-short')?.classList.toggle('hidden', !expanded);
+        box.querySelector('.summary-full')?.classList.toggle('hidden', expanded);
+        expBtn.textContent = expanded ? '展开全文 ▾' : '收起 ▴';
+      }
+      return;
+    }
     const btn = e.target.closest('[data-save-to-archive]');
     if (!btn) return;
     const digest = APP_STATE.digests.find((d) => d.date === selectedDigestDate) || APP_STATE.digests[0];
