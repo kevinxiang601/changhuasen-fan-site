@@ -414,10 +414,10 @@ function isStalePollutionItem(it) {
   ) {
     return true;
   }
-  // 清理旧版未带配图与互动数的 Run 4 微博/B站/豆瓣条，让新版 channels.mjs 带着配图与互动数重抓一次
+  // 清理旧版未升级到 schemaVersion:2 的微博/B站/豆瓣条目，让新版带着完整长文与无重复标题重抓一次
   if (
     /^(wb|bili|douban)-/.test(String(it.id || '')) &&
-    !it.metrics
+    it.schemaVersion !== 2
   ) {
     return true;
   }
@@ -426,11 +426,16 @@ function isStalePollutionItem(it) {
 
 function pruneOldStubItems(state) {
   for (const d of state.digests || []) {
+    const seenBody = new Set();
     d.items = (d.items || []).filter((it) => {
       it.title = cleanText(it.title || '');
       it.summary = cleanText(it.summary || '');
       it.account = cleanText(it.account || '');
-      return !isStalePollutionItem(it);
+      if (isStalePollutionItem(it)) return false;
+      const bKey = normTitle(it.summary || it.title);
+      if (bKey && seenBody.has(bKey)) return false;
+      if (bKey) seenBody.add(bKey);
+      return true;
     });
   }
 }
@@ -441,48 +446,75 @@ function fmtCount(n) {
   return String(num);
 }
 
+function trimSentence(str = '', maxLen = 78) {
+  const s = cleanText(str);
+  if (s.length <= maxLen) return s;
+  const sub = s.slice(0, maxLen);
+  const cut = Math.max(sub.lastIndexOf('。'), sub.lastIndexOf('！'), sub.lastIndexOf('？'), sub.lastIndexOf('，'));
+  return cut >= maxLen * 0.55 ? sub.slice(0, cut + 1) : `${sub}…`;
+}
+
 function buildDynamicHeadlines(items = [], todayDate = '') {
   const topSummary = [];
   const urgent = [];
+  const usedIds = new Set();
 
-  // 1. 优先识别真实官宣/本人预告的直播或活动
-  const liveItem = items.find(
+  // 1. 紧急直播提醒：优先抓「带具体几点官宣的直播」放进顶部胶囊，绝不把同一条塞三遍！
+  const liveCandidates = items.filter(
     (it) =>
-      /直播|养花局|陪看局|红毯|见面会/.test(`${it.title} ${it.summary}`) &&
+      /直播|养花局|陪看局|见面会/.test(`${it.title} ${it.summary}`) &&
       !/回看|全程回看|已结束/.test(`${it.title} ${it.summary}`) &&
       (it.actualDate === todayDate || /今日|今晚|明天直播/.test(`${it.title} ${it.summary}`))
   );
-  if (liveItem) {
-    const cleanSnippet = cleanText(liveItem.summary || liveItem.title).slice(0, 62);
-    topSummary.push(`🔴 直播预警：${liveItem.account}「${cleanSnippet}${cleanSnippet.length >= 62 ? '…' : ''}」`);
-    urgent.push(`🔴 直播提醒：${liveItem.account} · ${cleanSnippet.slice(0, 44)}`);
+  const officialLive =
+    liveCandidates.find((it) => /\d+\s*点|\d{1,2}:\d{2}|养花局/.test(`${it.title} ${it.summary}`)) ||
+    liveCandidates[0];
+
+  if (officialLive) {
+    usedIds.add(officialLive.id);
+    const timeHit = /(?:今日|今晚)?\s*\d{1,2}(?::\d{2}|点)/.exec(`${officialLive.title} ${officialLive.summary}`);
+    const topicHit = /#([^#]{2,14})#/.exec(`${officialLive.title} ${officialLive.summary}`);
+    const shortLivePill = topicHit && timeHit
+      ? `🔴 ${timeHit[0].trim()} ${topicHit[1]}直播`
+      : `🔴 直播提醒：${officialLive.account} 预告直播`;
+    urgent.push(shortLivePill);
+    topSummary.push(`🔴 直播看点（${officialLive.account}）：${trimSentence(officialLive.summary || officialLive.title, 76)}`);
   }
 
-  // 2. 常华森本人最新原话（跳过单句“晚安”优先取有信息量的，没有再取最近一条）
-  const selfPosts = items.filter((it) => it.isSelf || it.account === '@常华森');
+  // 2. 常华森本人最新原话（跳过已被直播卡用过的同一条，绝不重复！）
+  const selfPosts = items.filter((it) => (it.isSelf || it.account === '@常华森') && !usedIds.has(it.id));
   const bestSelf = selfPosts.find((it) => (it.summary || '').length > 4) || selfPosts[0];
   if (bestSelf) {
-    const quote = cleanText(bestSelf.summary || bestSelf.title).slice(0, 54);
-    topSummary.push(`🌟 本人发声（${(bestSelf.publishTimeBJT || '').slice(5)}）：「${quote}」`);
+    usedIds.add(bestSelf.id);
+    topSummary.push(`🌟 常华森本人（${(bestSelf.publishTimeBJT || '').slice(5)}）：「${trimSentence(bestSelf.summary || bestSelf.title, 66)}」`);
   }
 
-  // 3. 工作室最新物料
-  const studioPost = items.find((it) => it.account === '@常华森Waston工作室' || /^工作室/.test(it.title || ''));
+  // 3. 工作室最新完整物料（按完整句截取，不再出现半截词！）
+  const studioPost = items.find(
+    (it) => (it.account === '@常华森Waston工作室' || /^工作室/.test(it.title || '')) && !usedIds.has(it.id)
+  );
   if (studioPost) {
+    usedIds.add(studioPost.id);
     const mTag = studioPost.mediaLabel ? `（${studioPost.mediaLabel}）` : '';
-    const snippet = cleanText(studioPost.summary || studioPost.title).replace(/#[^#]+#/g, '').trim().slice(0, 48);
-    topSummary.push(`🎬 工作室更新${mTag}：${snippet || studioPost.title}`);
+    topSummary.push(`🎬 工作室更新${mTag}：${trimSentence(studioPost.summary || studioPost.title, 72)}`);
   }
 
-  // 4. 最热讨论/出圈热梗或最高播B站切片
+  // 4. 最热讨论/出圈热梗或最高播B站切片（与上面完全不重复）
   const hotCommunity = items
-    .filter((it) => !it.isOfficialAuthor && it.account !== '@常华森' && it.account !== '@常华森Waston工作室' && it !== liveItem)
+    .filter(
+      (it) =>
+        !usedIds.has(it.id) &&
+        !it.isOfficialAuthor &&
+        it.account !== '@常华森' &&
+        it.account !== '@常华森Waston工作室'
+    )
     .sort((a, b) => {
       const sa = (a.metrics?.likes || 0) + (a.metrics?.play || 0) * 0.2 + (a.metrics?.replies || 0) * 20;
       const sb = (b.metrics?.likes || 0) + (b.metrics?.play || 0) * 0.2 + (b.metrics?.replies || 0) * 20;
       return sb - sa;
     })[0];
   if (hotCommunity) {
+    usedIds.add(hotCommunity.id);
     const statTag = hotCommunity.metrics?.likes
       ? `${fmtCount(hotCommunity.metrics.likes)}赞`
       : hotCommunity.metrics?.play
@@ -490,14 +522,17 @@ function buildDynamicHeadlines(items = [], todayDate = '') {
       : hotCommunity.metrics?.replies
       ? `${hotCommunity.metrics.replies}回复`
       : hotCommunity.platform;
-    topSummary.push(`🔥 热门看点（${statTag}）：${cleanText(hotCommunity.title).slice(0, 48)}`);
+    const textPreview = hotCommunity.title && !hotCommunity.hideRedundantTitle
+      ? `${hotCommunity.title} · ${trimSentence(hotCommunity.summary || '', 54)}`
+      : trimSentence(hotCommunity.summary || hotCommunity.title, 68);
+    topSummary.push(`🔥 热门看点（${statTag}）：${textPreview}`);
   }
 
-  urgent.push('📺 今晚 18:00 腾讯视频《新聊斋》VIP/SVIP 更新 2 集');
-  urgent.push('⏰ 2026微博之夜每日免费票 23:59 清零（总截止 1月6日 12:00）');
+  urgent.push('📺 今晚 18:00《新聊斋》双更');
+  urgent.push('⏰ 微博之夜今日票 23:59 清零');
 
   return {
-    topSummary: topSummary.length ? topSummary : ['当前已同步最新公开动态，点击下方卡片查看原文与配图。'],
+    topSummary: topSummary.length ? topSummary : ['已同步最新公开动态，点击下方卡片查看完整内容。'],
     urgentDeadlines: urgent,
   };
 }

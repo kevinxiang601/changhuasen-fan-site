@@ -270,6 +270,30 @@ function parseWeiboTime(createdAt) {
   return Number.isNaN(t) ? null : t;
 }
 
+async function fetchWeiboLongText(session, id) {
+  try {
+    const data = await weiboGetJson(session, `https://m.weibo.cn/statuses/extend?id=${id}`, 6500);
+    const html = data?.data?.longTextContent || '';
+    return html ? cleanText(html) : '';
+  } catch {
+    return '';
+  }
+}
+
+async function enrichWeiboLongTexts(session, posts) {
+  const targets = posts.filter((p) => p.isLongText || /全文\s*$/.test(p.text || '') || /\.\.\.\s*$/.test(p.text || ''));
+  if (!targets.length) return;
+  await Promise.allSettled(
+    targets.slice(0, 12).map(async (p) => {
+      const full = await fetchWeiboLongText(session, p.id);
+      if (full && full.length > (p.text || '').length) {
+        p.text = full;
+        p.isLongText = false;
+      }
+    })
+  );
+}
+
 function normalizeWeiboMblog(m) {
   if (!m || typeof m !== 'object') return null;
   if (m.promotion?.adid || m.ad_state === 1) return null; // 广告博文直接跳过
@@ -298,6 +322,7 @@ function normalizeWeiboMblog(m) {
     verifiedReason: cleanText(user.verified_reason || ''),
     createdAtMs: parseWeiboTime(m.created_at),
     text,
+    isLongText: Boolean(m.isLongText),
     picCount,
     images: picList,
     hasVideo,
@@ -358,48 +383,59 @@ function buildWeiboItem(post, { nowMs }) {
   const isDelayed = ageHours > 26;
   const official = OFFICIAL_WEIBO_UIDS.has(post.uid);
 
-  // 微博从超话/话题发博会自动带「常华森 」前缀，展示时去掉，避免标题重复
-  const body = post.text.replace(/^常华森\s+/, '').replace(/\s*网页链接\s*/g, ' ').replace(/\s+/g, ' ').trim();
+  // 清洗微博附带的尾巴（“网页链接”、“xxx的微博视频”、“...全文”）但保留完整原话！
+  const body = post.text
+    .replace(/^常华森\s+/, '')
+    .replace(/\s*网页链接\s*/g, ' ')
+    .replace(/\s*[^\s]+的微博视频\s*/g, ' ')
+    .replace(/\s*\.\.\.\s*全文\s*$/g, '')
+    .replace(/\s*全文\s*$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
   const mediaBits = [];
   if (post.hasVideo) mediaBits.push('视频');
   if (post.picCount > 0) mediaBits.push(`${post.picCount}图`);
   const mediaLabel = mediaBits.join(' · ');
 
-  const isShortQuote = Boolean(body && body.length <= 42);
-  let title;
-  if (official) {
-    const rolePrefix = post.uid === WEIBO_UIDS.studio ? '工作室' : '常华森本人';
-    if (!body) {
-      title = `${rolePrefix}发布新动态${mediaLabel ? `（${mediaLabel}）` : ''}`;
-    } else if (isShortQuote) {
-      title = `${rolePrefix}发声`;
-    } else {
-      title = `${rolePrefix}：${body.slice(0, 34)}…`;
-    }
-  } else if (body) {
-    // 优先提取 #话题# 做醒目标题，否则取自然前段
-    const topicMatch = /#([^#]{2,22})#/.exec(body);
-    title = topicMatch
-      ? `#${topicMatch[1]}#`
-      : body.length > 36
-      ? `${body.slice(0, 36)}…`
-      : body;
-  } else {
-    title = `@${post.screenName} 分享新动态`;
-  }
+  // 提取所有 #话题# 作为清晰小标签，正文保留完整原话，不再硬截 34 字拼重复标题！
+  const topicMatches = [...body.matchAll(/#([^#]{2,24})#/g)].map((m) => m[1]);
+  const primaryTopic = topicMatches[0] || '';
+  const bodyWithoutLeadingTopics = body
+    .replace(/^(?:[\p{Emoji_Presentation}\p{Extended_Pictographic}\s]*#[^#]{2,24}#\s*)+/u, '')
+    .replace(/(?:\s*#[^#]{2,24}#)+$/g, '')
+    .trim();
 
-  // 彻底去除「于xxx发布微博，点击原帖可查看完整内容」等机器腔，直接保留鲜活原文！
-  const summary = body ? body.slice(0, 180) : (mediaLabel ? `发布 ${mediaLabel} 新动态` : '发布了一条新微博');
+  const isShortQuote = Boolean(body && body.length <= 42 && !primaryTopic);
+  // 标题仅用于简洁提纲（话题名或账号动作），绝不再把正文截半遍放进标题里造成重复！
+  let title;
+  let displayBody;
+  if (primaryTopic && bodyWithoutLeadingTopics.length >= 8) {
+    title = `#${primaryTopic}#`;
+    displayBody = bodyWithoutLeadingTopics.slice(0, 600);
+  } else if (body) {
+    title = official
+      ? post.uid === WEIBO_UIDS.studio
+        ? '工作室最新动态'
+        : '常华森本人发声'
+      : `@${post.screenName} 分享`;
+    displayBody = body.slice(0, 600);
+  } else {
+    title = official ? '官方发布新动态' : `@${post.screenName} 发布动态`;
+    displayBody = mediaLabel ? `发布了 ${mediaLabel}` : '发布了一条新微博';
+  }
 
   return {
     id: `wb-${post.id}`,
+    schemaVersion: 2,
     category: classifyWeiboPost(post),
     credibility: judgeWeiboCredibility(post),
     isOfficialAuthor: official,
     isSelf: post.uid === WEIBO_UIDS.changhuasen,
     isShortQuote,
+    hideRedundantTitle: !primaryTopic,
     title,
-    summary,
+    summary: displayBody,
     platform: '微博',
     account: `@${post.screenName}`,
     publishTimeBJT: pub.short,
@@ -416,7 +452,7 @@ function buildWeiboItem(post, { nowMs }) {
     },
     sourceNote: '',
     mergedPlatforms: [],
-    tags: extractTags(`${post.text} ${post.screenName}`),
+    tags: [...new Set([...topicMatches.slice(0, 2), ...extractTags(`${post.text} ${post.screenName}`)])].slice(0, 4),
     clipHighlight: '',
   };
 }
@@ -470,17 +506,28 @@ export async function collectWeiboItems({
 
   const officialPosts = fresh
     .filter((p) => OFFICIAL_WEIBO_UIDS.has(p.uid) && !isPrivateInfo(p.text || ''))
-    .sort((a, b) => b.createdAtMs - a.createdAtMs);
+    .sort((a, b) => b.createdAtMs - a.createdAtMs)
+    .slice(0, maxOfficial + 2);
   const fanPosts = fresh
     .filter((p) => !OFFICIAL_WEIBO_UIDS.has(p.uid) && isShareableFanPost(p))
-    .sort((a, b) => weiboFanScore(b) - weiboFanScore(a));
+    .sort((a, b) => weiboFanScore(b) - weiboFanScore(a))
+    .slice(0, maxFanPosts + 3);
+
+  // 对截断的长微博并发拉取 /statuses/extend 补全完整正文，绝不让人看一半云里雾里！
+  await enrichWeiboLongTexts(session, [...officialPosts, ...fanPosts]);
 
   const items = [];
+  const bodyKeys = new Set();
   const addPost = (post) => {
     const item = buildWeiboItem(post, { nowMs });
-    const tKey = normKey(item.title);
-    if (!tKey || keys.has(tKey) || keys.has(item.url)) return false;
-    keys.add(tKey);
+    const bKey = normKey(item.summary || item.title);
+    if (keys.has(item.url) || keys.has(item.id) || (bKey && (keys.has(bKey) || bodyKeys.has(bKey)))) {
+      return false;
+    }
+    if (bKey) {
+      keys.add(bKey);
+      bodyKeys.add(bKey);
+    }
     keys.add(item.url);
     keys.add(item.id);
     items.push(item);
@@ -588,6 +635,7 @@ export async function collectDoubanItems({
     const isDelayed = ageH > 26;
     const item = {
       id: `douban-${r.topicId}`,
+      schemaVersion: 2,
       category: '粉丝原创与社交平台讨论',
       credibility: '粉丝记录',
       title: r.title,
@@ -673,15 +721,16 @@ export async function collectBilibiliItems({
     const isDelayed = ageH > 26;
     const author = cleanText(v.author || 'UP主');
     const descUseful = descText.length >= 6 && !/^[-—\s]+$/.test(descText) && !descText.includes(title.slice(0, 10));
-    const summary = descUseful ? descText.slice(0, 120) : '';
+    const summary = descUseful ? descText.slice(0, 240) : '';
     const coverPic = v.pic ? (String(v.pic).startsWith('//') ? `https:${v.pic}` : String(v.pic)) : '';
     const isFanEdit = /二创|混剪|安利|直拍|剪辑|切片|饭拍|产出|卡点|个人向/.test(full);
 
     items.push({
       id: `bili-${v.bvid}`,
+      schemaVersion: 2,
       category: isFanEdit ? '粉丝原创与社交平台讨论' : '剧综与幕后花絮',
       credibility: '粉丝记录',
-      title: title.length > 56 ? `${title.slice(0, 56)}…` : title,
+      title,
       summary,
       platform: 'B站',
       account: `UP主 ${author}`,
