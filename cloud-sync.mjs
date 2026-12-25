@@ -1,7 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { collectExtraChannelItems } from './channels.mjs';
 
-const STATE_PATH = path.resolve('state.json');
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+// 自动兼容「GitHub 根目录扁平结构 (./state.json)」与「本地源码目录 (../data/state.json)」
+const FLAT_STATE_PATH = path.join(__dirname, 'state.json');
+const IS_FLAT_REPO = fs.existsSync(FLAT_STATE_PATH);
+const STATE_PATH = IS_FLAT_REPO ? FLAT_STATE_PATH : path.join(ROOT, 'data', 'state.json');
+const PUBLIC_STATE_PATH = IS_FLAT_REPO ? null : path.join(ROOT, 'public', 'data', 'state.json');
 
 function getBeijingTime(dateInput = new Date()) {
   const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
@@ -274,35 +282,71 @@ async function fetchQQNews(q) {
 }
 
 // 4. 百度资讯实时搜索（解析真实标题 + 中文摘要 + 原文直链）
+/** 把百度资讯的「5天前 / 12月10日 / 2025年11月3日」等展示时间换算成绝对时间（拿不准就返回 null，宁缺毋滥） */
+function parseBaiduDispTime(dispTime, nowMs = Date.now()) {
+  const s = String(dispTime || '').trim();
+  if (!s) return null;
+  if (/^刚刚/.test(s)) return nowMs;
+  let m = /^(\d+)\s*分钟前/.exec(s);
+  if (m) return nowMs - Number(m[1]) * 60000;
+  m = /^(\d+)\s*小时前/.exec(s);
+  if (m) return nowMs - Number(m[1]) * 3600000;
+  if (/^昨天/.test(s)) return nowMs - 24 * 3600000;
+  if (/^前天/.test(s)) return nowMs - 48 * 3600000;
+  m = /^(\d+)\s*天前/.exec(s);
+  if (m) return nowMs - Number(m[1]) * 86400000;
+  m = /^(\d{1,2})月(\d{1,2})日/.exec(s);
+  if (m) {
+    const year = Number(getBeijingTime(new Date(nowMs)).date.slice(0, 4));
+    let ms = Date.parse(`${year}-${String(m[1]).padStart(2, '0')}-${String(m[2]).padStart(2, '0')}T12:00:00+08:00`);
+    if (Number.isNaN(ms)) return null;
+    if (ms > nowMs + 86400000) ms -= 365 * 86400000; // 跨年处理
+    return ms;
+  }
+  m = /^(\d{4})年(\d{1,2})月(\d{1,2})日/.exec(s);
+  if (m) {
+    const ms = Date.parse(`${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}T12:00:00+08:00`);
+    return Number.isNaN(ms) ? null : ms;
+  }
+  return null;
+}
+
+// 4. 百度资讯（结果块里的 s-data JSON 含 标题/链接/摘要/展示时间/来源，比 HTML 选择器稳）
 async function fetchBaiduNews(q) {
   const url = `https://www.baidu.com/s?tn=news&rtt=4&bsst=1&cl=2&wd=${encodeURIComponent(q)}`;
   const res = await fetchSafe(url, { Referer: 'https://news.baidu.com/' });
   if (!res.ok) throw new Error(`Baidu HTTP ${res.status}`);
   const html = await res.text();
   const out = [];
-  const blockRe = /<div[^>]+class="[^"]*result-op[^"]*"[^>]*>([\s\S]*?)<\/div>\s*<\/div>\s*<\/div>/gi;
+  const seen = new Set();
+  const nowMs = Date.now();
+  const dataRe = /<!--s-data:([\s\S]*?)-->/g;
   let m;
-  while ((m = blockRe.exec(html)) !== null && out.length < 10) {
-    const b = m[1];
-    const linkHit = /<h3[^>]*>[\s\S]*?<a[^>]+href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/i.exec(b);
-    if (!linkHit) continue;
-    const link = decodeEntities(linkHit[1]);
-    const title = cleanText(linkHit[2]);
-    const descHit = /class="[^"]*c-font-normal[^"]*c-color-text[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(b)
-      || /class="[^"]*news-source[^"]*"[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/i.exec(b);
-    const srcHit = /class="[^"]*c-color-gray[^"]*"[^>]*>([\s\S]*?)<\/span>/i.exec(b);
-    const description = descHit ? cleanText(descHit[1]) : '';
-    const source = srcHit ? cleanText(srcHit[1]) : '百度资讯';
-    if (title && link && !link.startsWith('javascript')) {
-      out.push({
-        title,
-        link,
-        pubDate: new Date().toISOString(),
-        source,
-        description,
-        provider: '百度资讯',
-      });
+  while ((m = dataRe.exec(html)) !== null && out.length < 10) {
+    let d;
+    try {
+      d = JSON.parse(m[1]);
+    } catch {
+      continue;
     }
+    if (!d || !d.title || !d.titleUrl || !/^https?:\/\//.test(d.titleUrl)) continue;
+    if (seen.has(d.titleUrl)) continue;
+    const title = cleanText(String(d.title).replace(/<\/?em[^>]*>/gi, ''));
+    if (!title) continue;
+    // 关键：百度结果必须带展示时间并换算成真实时间，否则旧闻会被当成新动态灌进来
+    const pubMs = parseBaiduDispTime(d.dispTime, nowMs);
+    if (!pubMs) continue;
+    const ageHours = (nowMs - pubMs) / 3600000;
+    if (ageHours > 96 || ageHours < -6) continue;
+    seen.add(d.titleUrl);
+    out.push({
+      title,
+      link: d.titleUrl,
+      pubDate: new Date(pubMs).toISOString(),
+      source: cleanText(d.sourceName || d.rtses || '百度资讯'),
+      description: cleanText(String(d.summary || '').replace(/<\/?em[^>]*>/gi, '')),
+      provider: '百度资讯',
+    });
   }
   return out;
 }
@@ -456,7 +500,7 @@ async function main() {
       credibility: credibility(cleanTitle, finalSummary, raw.source),
       title: cleanTitle,
       summary: finalSummary.slice(0, 185),
-      platform: raw.provider || '公开媒体',
+      platform: raw.platform || raw.provider || '公开媒体',
       account: cleanText(raw.source || raw.provider),
       publishTimeBJT: pubBJT.short,
       actualDate: pubBJT.date,
@@ -466,12 +510,30 @@ async function main() {
       sourceNote: '',
       mergedPlatforms: [],
       tags: extractTags(`${cleanTitle} ${finalSummary}`),
-      clipHighlight: '',
+      clipHighlight: raw.provider?.includes('Bilibili') ? '可前往 B 站查看原片弹幕与高能节点' : '',
     };
     batchMap.set(key, item);
+    existingKeys.add(key);
+    if (finalUrl) existingKeys.add(finalUrl);
+    const cleanKey = normTitle(cleanTitle);
+    if (cleanKey) existingKeys.add(cleanKey);
     added.push(item);
     if (added.length >= 12) break;
   }
+
+  // 扩展渠道：微博（本人/工作室时间线 + 关键词实时搜索）、豆瓣小组讨论、B站
+  const extra = await collectExtraChannelItems({ state, nowMs: now.ms, existingKeys });
+  if (extra.items.length > 0) added.push(...extra.items);
+  const wbStat = !extra.stats.weibo
+    ? '无'
+    : extra.stats.weibo.ok
+    ? `官博${extra.stats.weibo.officialAdded}+讨论${extra.stats.weibo.fanAdded} 条`
+    : `失败(${extra.stats.weibo.error})`;
+  const fmtChannelStat = (s, totalKey) =>
+    !s ? '无' : s.ok ? `${s[totalKey]} 条` : `失败(${s.error})`;
+  console.log(
+    `[cloud-sync] 扩展渠道 | 微博 ${wbStat} | 豆瓣 ${fmtChannelStat(extra.stats.douban, 'added')} | B站 ${fmtChannelStat(extra.stats.bilibili, 'added')}`
+  );
 
   let todayDigest = (state.digests || []).find((d) => d.date === now.date);
   if (!todayDigest) {
@@ -580,6 +642,11 @@ async function main() {
   };
 
   fs.writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), 'utf-8');
+  if (PUBLIC_STATE_PATH) {
+    // 本地模式同时同步给 public/data/state.json
+    fs.mkdirSync(path.dirname(PUBLIC_STATE_PATH), { recursive: true });
+    fs.writeFileSync(PUBLIC_STATE_PATH, JSON.stringify(state, null, 2), 'utf-8');
+  }
   console.log(`[cloud-sync] 完成！新增 ${added.length} 条带真实正文动态，当前最新截止：${state.meta.lastCutoffBJT}`);
 }
 
