@@ -1,0 +1,37 @@
+name: 云端早九晚九自动抓取常华森动态
+
+on:
+  schedule:
+    # 北京时间每天 09:00 (UTC 01:00) 和 21:00 (UTC 13:00)
+    - cron: '0 1,13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  crawl-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取站点仓库
+        uses: actions/checkout@v4
+
+      - name: 准备 Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 云端联网抓取并更新 state.json
+        run: node cloud-sync.mjs
+
+      - name: 自动提交并触发 GitHub Pages 更新
+        run: |
+          git config user.name "Feixue Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add state.json
+          if git diff --cached --quiet; then
+            echo "暂无变更，跳过提交"
+          else
+            git commit -m "chore: 云端自动更新常华森动态 ($(TZ=Asia/Shanghai date +'%Y-%m-%d %H:%M') BJT)"
+            git push
+          fi
