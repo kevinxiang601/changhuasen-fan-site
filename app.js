@@ -1,0 +1,1651 @@
+// 飞雪小筑 · 常华森多主题包实时追星站 前端交互逻辑
+import {
+  jellyBounce,
+  burstParticles,
+  updateLiquidNav,
+  animateSpatialFoldIn,
+  attach3DTilt,
+  radialThemeTransition,
+  initDynamicIsland,
+  islandNotify,
+  updateIslandCountdown,
+  renderStackedDeck,
+  cycleDeckNext,
+  initEasterEggs,
+  trackRoleHeartEgg,
+  triggerMeteorEgg,
+} from './animations.js';
+
+let APP_STATE = null;
+let THEME_PACKS = [];
+let activePack = null;
+let IS_STATIC_MODE = false;
+const STATIC_STORE_KEY = 'fx_static_user_overlay_v1';
+const STATIC_PACKS_KEY = 'fx_static_custom_packs_v1';
+let selectedDigestDate = null;
+let selectedCategory = 'ALL';
+let selectedCredibility = 'ALL';
+let digestSearchText = '';
+let selectedArchiveType = 'ALL';
+let archiveSearchText = '';
+let selectedCalMonth = '2026-12';
+let livingBgEnabled = true;
+
+const THEME_PRESETS = [
+  { id: 'sky', name: '🩵 晴空浅蓝', dot: '#d6e9ff', isLight: true },
+  { id: 'white', name: '🤍 纯白清雪', dot: '#ffffff', isLight: true },
+  { id: 'pink', name: '🌸 樱粉桃花', dot: '#ffd9e8', isLight: true },
+  { id: 'mint', name: '🍃 青竹浅绿', dot: '#d5f2e3', isLight: true },
+  { id: 'paper', name: '🏮 暖纸手账', dot: '#f3e7d1', isLight: true },
+  { id: 'lavender', name: '💜 幽兰浅紫', dot: '#e5dcff', isLight: true },
+  { id: 'peach', name: '🍑 暖杏奶油', dot: '#ffe7cf', isLight: true },
+  { id: 'night', name: '🌙 暗夜星光', dot: '#1d2846', isLight: false },
+];
+
+let mascotIdx = 0;
+
+const COPY_TEMPLATES = [
+  {
+    title: '超话日常暖心签到帖',
+    text: '#常华森[超话]# 提灯踏雪来签到！今天也在腾讯视频追《新聊斋》，黑衣捉妖师夏飞雪清冷又深情，打戏和眼神戏太戳人了！常来皆为森，继续陪你走花路～ @常华森',
+  },
+  {
+    title: '《新聊斋》夏飞雪追剧安利帖',
+    text: '#常华森新聊斋# #常华森夏飞雪# 强推《新聊斋》！常华森饰演的黑衣捉妖师夏飞雪抱剑氛围感拉满，从执拗除妖到勘破人心灰度的成长线超细腻，每晚18:00腾讯视频一起入斋热聊！',
+  },
+  {
+    title: '2026微博之夜拉票打卡帖',
+    text: '#常华森[超话]# 花生们冲冲冲！2026微博之夜「年度星光人物」&「微博KING」双赛道每日免费票记得领完投完（当日票次日清零，1月6日12:00总截止），一起送森森闪耀登场！',
+  },
+];
+
+// ==================== Utilities ====================
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getBeijingNow() {
+  const now = new Date();
+  const fmt = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+  const str = fmt.format(now);
+  const [date, time] = str.split(' ');
+  return { date, time, full: `${date} ${time}`, now };
+}
+
+function showToast(msg, duration = 3400) {
+  islandNotify(msg, duration, '✨');
+}
+
+function hydrateClientDynamicState(state) {
+  const bjt = getBeijingNow();
+  const nowMs = Date.now();
+  if (state.dramaTracker) {
+    const startDate = state.dramaTracker.airingStartDate || '2026-12-16';
+    const startMs = new Date(`${startDate}T18:00:00+08:00`).getTime();
+    const daysElapsed = Math.max(0, Math.floor((nowMs - startMs) / 86400000));
+    const airedBonus = bjt.time >= '18:00:00' ? 2 : 0;
+    const aired = Math.min(state.dramaTracker.totalEpisodes || 40, Math.max(3, 3 + daysElapsed * 2 + airedBonus));
+    state.dramaTracker.airedEpisodes = aired;
+    state.dramaTracker.airingStartDate = startDate;
+    state.dramaTracker.airingEndDate = state.dramaTracker.airingEndDate || '2027-01-05';
+    for (const u of state.dramaTracker.units || []) {
+      if (aired >= u.range[1]) u.status = '已播完';
+      else if (aired >= u.range[0]) u.status = '热播中';
+      else if (u.range[0] - aired <= 4) u.status = '即将上线';
+      else u.status = '待播';
+    }
+  }
+  for (const ev of state.events || []) {
+    if (ev.id === 'evt-xlz-daily') {
+      const endMs = new Date(`${state.dramaTracker?.airingEndDate || '2027-01-05'}T23:59:59+08:00`).getTime();
+      ev.status = nowMs > endMs ? '已收官·可回看' : '进行中';
+    } else if (ev.deadlineBJT) {
+      const dlMs = new Date(ev.deadlineBJT.replace(' ', 'T') + '+08:00').getTime();
+      if (!Number.isNaN(dlMs)) {
+        const diffH = (dlMs - nowMs) / 3600000;
+        if (diffH < 0) ev.status = '已结束·有回放';
+        else if (diffH <= 72) ev.status = '即将截止';
+      }
+    }
+  }
+  return state;
+}
+
+function saveStaticOverlay() {
+  if (!IS_STATIC_MODE || !APP_STATE) return;
+  const overlay = {
+    checkins: APP_STATE.checkins,
+    watchedEpisodes: APP_STATE.dramaTracker?.watchedEpisodes,
+    lanterns: APP_STATE.lanterns,
+    watchlist: APP_STATE.watchlist,
+    fortune: APP_STATE.fortune,
+    roleHearts: Object.fromEntries((APP_STATE.roles || []).map((r) => [r.id, r.hearts])),
+    archiveFavs: Object.fromEntries((APP_STATE.archive || []).map((a) => [a.id, a.favorited])),
+    customArchive: (APP_STATE.archive || []).filter((a) => String(a.id).startsWith('arch-')),
+    customDigestItems: (APP_STATE.digests || []).flatMap((d) =>
+      (d.items || []).filter((i) => String(i.id).startsWith('manual-')).map((i) => ({ date: d.date, item: i }))
+    ),
+  };
+  localStorage.setItem(STATIC_STORE_KEY, JSON.stringify(overlay));
+}
+
+function mergeStaticOverlay(state) {
+  try {
+    const raw = localStorage.getItem(STATIC_STORE_KEY);
+    if (!raw) return state;
+    const ov = JSON.parse(raw);
+    if (ov.checkins) state.checkins = ov.checkins;
+    if (Array.isArray(ov.watchedEpisodes) && state.dramaTracker) state.dramaTracker.watchedEpisodes = ov.watchedEpisodes;
+    if (Array.isArray(ov.lanterns)) state.lanterns = ov.lanterns;
+    if (ov.watchlist) state.watchlist = ov.watchlist;
+    if (ov.fortune) state.fortune = ov.fortune;
+    if (ov.roleHearts) {
+      for (const r of state.roles || []) {
+        if (typeof ov.roleHearts[r.id] === 'number') r.hearts = ov.roleHearts[r.id];
+      }
+    }
+    if (ov.archiveFavs) {
+      for (const a of state.archive || []) {
+        if (typeof ov.archiveFavs[a.id] === 'boolean') a.favorited = ov.archiveFavs[a.id];
+      }
+    }
+    if (Array.isArray(ov.customArchive)) {
+      const existing = new Set((state.archive || []).map((a) => a.id));
+      for (const ca of ov.customArchive) {
+        if (!existing.has(ca.id)) state.archive.unshift(ca);
+      }
+    }
+    if (Array.isArray(ov.customDigestItems)) {
+      for (const { date, item } of ov.customDigestItems) {
+        const d = (state.digests || []).find((x) => x.date === date);
+        if (d && !d.items.some((x) => x.id === item.id)) d.items.unshift(item);
+      }
+    }
+  } catch {}
+  return state;
+}
+
+async function handleStaticApiPost(url, payload) {
+  const bjt = getBeijingNow();
+  if (url === '/api/refresh') {
+    const res = await fetch(`./state.json?t=${Date.now()}`, { cache: 'no-store' });
+    const fresh = hydrateClientDynamicState(mergeStaticOverlay(await res.json()));
+    APP_STATE = fresh;
+    return {
+      ok: true,
+      state: fresh,
+      summary: { message: `已同步云端最新早九/晚九快报数据（截止 ${fresh.meta?.lastCutoffBJT || bjt.full.slice(0, 16)}）` },
+    };
+  }
+  if (url === '/api/checkin/toggle') {
+    const today = bjt.date;
+    if (!APP_STATE.checkins.dailyLogs[today]) {
+      APP_STATE.checkins.dailyLogs[today] = { completedTasks: [], sealed: false, note: '' };
+    }
+    const log = APP_STATE.checkins.dailyLogs[today];
+    if (payload.action === 'toggleTask' && payload.taskId) {
+      const i = log.completedTasks.indexOf(payload.taskId);
+      if (i >= 0) log.completedTasks.splice(i, 1);
+      else log.completedTasks.push(payload.taskId);
+    } else if (payload.action === 'stampSeal') {
+      log.sealed = true;
+      log.sealedAtBJT = bjt.full.slice(0, 16);
+      if (!APP_STATE.checkins.signedDates.includes(today)) {
+        APP_STATE.checkins.signedDates.push(today);
+        APP_STATE.checkins.signedDates.sort();
+      }
+    } else if (payload.action === 'saveNote') {
+      log.note = String(payload.note || '').slice(0, 200);
+    }
+    saveStaticOverlay();
+    return { ok: true, checkins: APP_STATE.checkins };
+  }
+  if (url === '/api/drama/episode') {
+    const ep = Number(payload.episode);
+    const list = APP_STATE.dramaTracker.watchedEpisodes;
+    const i = list.indexOf(ep);
+    if (i >= 0) list.splice(i, 1);
+    else list.push(ep);
+    list.sort((a, b) => a - b);
+    saveStaticOverlay();
+    return { ok: true, dramaTracker: APP_STATE.dramaTracker };
+  }
+  if (url === '/api/archive/favorite') {
+    const found = APP_STATE.archive.find((a) => a.id === payload.id);
+    if (found) found.favorited = !found.favorited;
+    saveStaticOverlay();
+    return { ok: true, archive: APP_STATE.archive };
+  }
+  if (url === '/api/archive/item') {
+    const item = {
+      id: `arch-${Date.now()}`,
+      type: payload.type || '高清图',
+      roleTag: payload.roleTag || '夏飞雪·新聊斋',
+      title: String(payload.title || '').trim(),
+      platform: String(payload.platform || '微博').trim(),
+      account: String(payload.account || '@常华森Waston工作室').trim(),
+      date: String(payload.date || bjt.date).trim(),
+      url: String(payload.url || '').trim(),
+      highlight: String(payload.highlight || '').trim(),
+      clipTips: String(payload.clipTips || '').trim(),
+      tags: Array.isArray(payload.tags) ? payload.tags : String(payload.tags || '精选物料').split(/[,，\s]+/).filter(Boolean),
+      favorited: true,
+      credibility: payload.credibility || '官宣',
+    };
+    APP_STATE.archive.unshift(item);
+    saveStaticOverlay();
+    return { ok: true, item, state: APP_STATE };
+  }
+  if (url === '/api/digests/item') {
+    const d = APP_STATE.digests.find((x) => x.date === (payload.digestDate || bjt.date)) || APP_STATE.digests[0];
+    const item = {
+      id: `manual-${Date.now()}`,
+      category: payload.category || '本人及工作室更新',
+      credibility: payload.credibility || '官宣',
+      title: String(payload.title || '').trim(),
+      summary: String(payload.summary || '').trim(),
+      platform: String(payload.platform || '微博').trim(),
+      account: String(payload.account || '@常华森').trim(),
+      publishTimeBJT: String(payload.publishTimeBJT || bjt.full.slice(0, 16)),
+      actualDate: String(payload.actualDate || bjt.date),
+      isDelayed: Boolean(payload.isDelayed),
+      originalDate: payload.isDelayed ? String(payload.originalDate || bjt.date) : '',
+      url: String(payload.url || 'https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AE'),
+      sourceNote: '本机手动收录',
+      mergedPlatforms: [],
+      tags: ['手动收录'],
+      clipHighlight: '',
+    };
+    if (d) d.items.unshift(item);
+    saveStaticOverlay();
+    return { ok: true, item, state: APP_STATE };
+  }
+  if (url === '/api/lanterns') {
+    APP_STATE.lanterns.unshift({
+      id: `lan-${Date.now()}`,
+      text: String(payload.text || '').trim().slice(0, 120),
+      author: String(payload.author || '一颗小花生').trim().slice(0, 24),
+      style: payload.style || 'crimson',
+      createdAtBJT: bjt.full.slice(0, 16),
+    });
+    saveStaticOverlay();
+    return { ok: true, lanterns: APP_STATE.lanterns };
+  }
+  if (url === '/api/roles/heart') {
+    const r = APP_STATE.roles.find((x) => x.id === payload.id);
+    if (r) r.hearts = (r.hearts || 0) + 1;
+    saveStaticOverlay();
+    return { ok: true, roles: APP_STATE.roles };
+  }
+  if (url === '/api/watchlist') {
+    if (Array.isArray(payload.keywords)) APP_STATE.watchlist.keywords = payload.keywords;
+    if (typeof payload.reminderNote === 'string') APP_STATE.watchlist.reminderNote = payload.reminderNote;
+    saveStaticOverlay();
+    return { ok: true, watchlist: APP_STATE.watchlist };
+  }
+  if (url === '/api/fortune') {
+    const pool = APP_STATE.fortune.pool || [];
+    APP_STATE.fortune.lastDate = bjt.date;
+    APP_STATE.fortune.current = pool[Math.floor(Math.random() * pool.length)];
+    saveStaticOverlay();
+    return { ok: true, fortune: APP_STATE.fortune };
+  }
+  if (url === '/api/theme-packs') {
+    const newPack = {
+      id: `custom-${Date.now()}`,
+      name: String(payload.name || '').trim(),
+      badge: '自定义新剧',
+      dramaTitle: String(payload.dramaTitle || '').trim(),
+      roleName: String(payload.roleName || '新角色').trim(),
+      siteTitle: String(payload.siteTitle || '森筑小站').trim(),
+      brandSeal: `常华森 · ${payload.roleName || '新剧专属'}`,
+      subtitle: `${payload.dramaTitle}主题包 · 每日公开动态同步`,
+      heroKicker: `${payload.dramaTitle} · ${payload.roleName || '常华森'}`,
+      heroHeadingPrefix: String(payload.heroHeadingPrefix || `共赴${payload.dramaTitle}之约，`).trim(),
+      heroHeadingAccent: '常来皆为森',
+      heroDesc: `已切换至 ${payload.dramaTitle} 专属主题包！`,
+      avatarUrl: './feixue-avatar.jpg?v=2',
+      heroBgUrl: './liaozhai-scene.jpg',
+      defaultColorTheme: payload.defaultColorTheme || 'sky',
+      ambientMotif: payload.ambientMotif || 'starlight',
+      islandTitle: `✨ ${String(payload.siteTitle || '森筑').slice(0, 4)}灵动岛`,
+      mascotTag: `✨ 戳戳${payload.roleName || '森森'}`,
+      sealText: `${(payload.roleName || '森森').slice(0, 2)}印`,
+      mascotQuotes: [`“${payload.dramaTitle} ${payload.roleName || ''}前来报到！”`, '常来皆为森 ✨'],
+    };
+    const savedCustom = JSON.parse(localStorage.getItem(STATIC_PACKS_KEY) || '[]');
+    savedCustom.push(newPack);
+    localStorage.setItem(STATIC_PACKS_KEY, JSON.stringify(savedCustom));
+    THEME_PACKS.push(newPack);
+    return { ok: true, pack: newPack, themePacks: THEME_PACKS };
+  }
+  return { ok: true };
+}
+
+async function apiPost(url, payload = {}) {
+  if (IS_STATIC_MODE) {
+    return handleStaticApiPost(url, payload);
+  }
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok || data.ok === false) {
+    throw new Error(data.error || '请求失败');
+  }
+  return data;
+}
+
+function credibilityBadgeClass(c) {
+  if (c === '官宣') return 'badge-official';
+  if (c === '媒体报道') return 'badge-media';
+  if (c === '粉丝记录') return 'badge-fan';
+  return 'badge-unverified';
+}
+
+function calcStreak(signedDates = []) {
+  if (!signedDates.length) return 0;
+  const set = new Set(signedDates);
+  const today = getBeijingNow().date;
+  let cur = new Date(`${today}T00:00:00+08:00`);
+  if (!set.has(today)) {
+    cur.setDate(cur.getDate() - 1);
+  }
+  let streak = 0;
+  while (true) {
+    const key = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(cur);
+    if (set.has(key)) {
+      streak++;
+      cur.setDate(cur.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+// ==================== Living Animated Background Motifs ====================
+const MOTIF_SETS = {
+  liaozhai: { glyphs: ['❄', '✦', '✻', '🏮', '✧'], colors: ['#60a5fa', '#f5c96b', '#e0505b', '#93c5fd'] },
+  maple: { glyphs: ['🍁', '✦', '🍂', '✧'], colors: ['#d94646', '#f97316', '#f59e0b', '#fb7185'] },
+  starlight: { glyphs: ['☾', '✦', '✧', '⋆'], colors: ['#8b5cf6', '#a78bfa', '#f5c96b', '#60a5fa'] },
+  music: { glyphs: ['♪', '♫', '🍃', '✦'], colors: ['#10b981', '#34d399', '#f5c96b', '#38bdf8'] },
+};
+
+function renderLivingBackground(motifKey = 'liaozhai') {
+  const container = document.getElementById('living-motifs');
+  if (!container) return;
+  const set = MOTIF_SETS[motifKey] || MOTIF_SETS.liaozhai;
+  container.innerHTML = '';
+  for (let i = 0; i < 14; i++) {
+    const span = document.createElement('span');
+    span.className = 'living-item';
+    span.textContent = set.glyphs[i % set.glyphs.length];
+    span.style.left = `${4 + Math.random() * 92}%`;
+    span.style.fontSize = `${12 + Math.random() * 11}px`;
+    span.style.color = set.colors[i % set.colors.length];
+    span.style.animationDuration = `${13 + Math.random() * 14}s`;
+    span.style.animationDelay = `${-Math.random() * 20}s`;
+    container.appendChild(span);
+  }
+}
+
+// ==================== Drama Theme Packs (一键换剧主题包) ====================
+function applyThemePack(packId, { switchColor = true } = {}) {
+  const pack = THEME_PACKS.find((p) => p.id === packId) || THEME_PACKS[0];
+  if (!pack) return;
+  activePack = pack;
+  localStorage.setItem('fx_pack_id', pack.id);
+
+  document.title = `${pack.siteTitle} · 常华森实时追星站`;
+  document.getElementById('brand-title-text').textContent = pack.siteTitle;
+  document.getElementById('brand-seal-text').textContent = pack.brandSeal;
+  document.getElementById('brand-sub-text').textContent = pack.subtitle;
+  document.getElementById('brand-avatar-img').src = pack.avatarUrl;
+
+  document.getElementById('island-title').textContent = pack.islandTitle;
+  document.getElementById('hero-bg-art').style.backgroundImage = `url('${pack.heroBgUrl}')`;
+  document.getElementById('hero-kicker').textContent = pack.heroKicker;
+  document.getElementById('hero-heading-prefix').textContent = pack.heroHeadingPrefix;
+  document.getElementById('hero-heading-accent').textContent = pack.heroHeadingAccent;
+  document.getElementById('hero-desc').textContent = pack.heroDesc;
+  document.getElementById('mascot-avatar-img').src = pack.avatarUrl;
+  document.getElementById('mascot-tag').textContent = pack.mascotTag;
+
+  mascotIdx = 0;
+  if (pack.mascotQuotes?.length) {
+    document.getElementById('mascot-bubble').textContent = pack.mascotQuotes[0];
+  }
+
+  renderLivingBackground(pack.ambientMotif || 'liaozhai');
+  if (switchColor && pack.defaultColorTheme) {
+    applyTheme(pack.defaultColorTheme);
+  }
+  renderThemePacksUI();
+  if (APP_STATE) renderCheckins(); // update seal text
+}
+
+function renderThemePacksUI() {
+  const curId = activePack?.id || THEME_PACKS[0]?.id;
+
+  const headerList = document.getElementById('header-pack-list');
+  if (headerList) {
+    headerList.innerHTML = THEME_PACKS.map(
+      (p) => `
+        <button class="pack-pill-btn ${p.id === curId ? 'active' : ''}" data-select-pack="${escapeHtml(p.id)}">
+          <span>${escapeHtml(p.name)}</span>
+          <span class="badge badge-cat">${escapeHtml(p.badge)}</span>
+        </button>`
+    ).join('');
+  }
+
+  const gardenGrid = document.getElementById('garden-pack-grid');
+  if (gardenGrid) {
+    gardenGrid.innerHTML = THEME_PACKS.map(
+      (p) => `
+        <button class="pack-card ${p.id === curId ? 'active' : ''}" data-select-pack="${escapeHtml(p.id)}">
+          <div>
+            <span class="badge ${p.id === curId ? 'badge-official' : 'badge-media'}">${p.id === curId ? '当前使用' : escapeHtml(p.badge)}</span>
+            <div class="pack-card-title">${escapeHtml(p.name)}</div>
+            <div class="pack-card-sub">${escapeHtml(p.dramaTitle)} · ${escapeHtml(p.roleName)}</div>
+          </div>
+          <div style="margin-top:10px;font-size:0.8rem;color:var(--accent);font-weight:700;">
+            ${p.id === curId ? '✓ 已启用此主题包' : '点击一键切换 →'}
+          </div>
+        </button>`
+    ).join('');
+  }
+}
+
+// ==================== DIY Theme & Font Scale ====================
+function hexToRgb(hex) {
+  const clean = hex.replace('#', '');
+  const num = parseInt(clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean, 16);
+  return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+}
+
+function mixHex(hex, targetRgb, weight) {
+  const { r, g, b } = hexToRgb(hex);
+  const nr = Math.round(r * (1 - weight) + targetRgb.r * weight);
+  const ng = Math.round(g * (1 - weight) + targetRgb.g * weight);
+  const nb = Math.round(b * (1 - weight) + targetRgb.b * weight);
+  return `rgb(${nr}, ${ng}, ${nb})`;
+}
+
+function clearCustomThemeVars() {
+  const props = [
+    '--bg', '--bg-elev', '--bg-card', '--bg-card-2',
+    '--header-bg', '--surface-subtle', '--hero-bg', '--hero-overlay',
+    '--hero-stat-bg', '--border', '--border-accent',
+    '--text', '--text-muted', '--indigo', '--indigo-bright', '--accent', '--gold',
+  ];
+  for (const p of props) {
+    document.body.style.removeProperty(p);
+  }
+}
+
+function applyTheme(themeId, customHex = null) {
+  const body = document.body;
+  body.className = '';
+  clearCustomThemeVars();
+
+  if (themeId === 'custom' && customHex) {
+    const { r, g, b } = hexToRgb(customHex);
+    const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    const isLight = luminance > 0.54;
+    body.classList.add(isLight ? 'theme-light-mode' : 'theme-night');
+    body.classList.add('theme-custom');
+
+    body.style.setProperty('--bg', customHex);
+    if (isLight) {
+      const cardSoft = mixHex(customHex, { r: 255, g: 255, b: 255 }, 0.78);
+      body.style.setProperty('--bg-elev', mixHex(customHex, { r: 220, g: 228, b: 240 }, 0.32));
+      body.style.setProperty('--bg-card', '#ffffff');
+      body.style.setProperty('--bg-card-2', cardSoft);
+      body.style.setProperty('--header-bg', `rgba(${r}, ${g}, ${b}, 0.93)`);
+      body.style.setProperty('--surface-subtle', mixHex(customHex, { r: 255, g: 255, b: 255 }, 0.52));
+      body.style.setProperty('--hero-bg', `linear-gradient(135deg, #ffffff 0%, ${cardSoft} 55%, ${customHex} 100%)`);
+      body.style.setProperty('--hero-overlay', `linear-gradient(100deg, rgba(255,255,255,0.92) 0%, rgba(${r},${g},${b},0.78) 65%, rgba(${r},${g},${b},0.68) 100%)`);
+      body.style.setProperty('--hero-stat-bg', 'rgba(255, 255, 255, 0.86)');
+      body.style.setProperty('--border', mixHex(customHex, { r: 70, g: 88, b: 120 }, 0.25));
+      body.style.setProperty('--border-accent', 'rgba(44, 95, 184, 0.42)');
+      body.style.setProperty('--text', '#1c2434');
+      body.style.setProperty('--text-muted', '#536078');
+      body.style.setProperty('--indigo', '#2c5fb8');
+      body.style.setProperty('--indigo-bright', '#1e4b99');
+      body.style.setProperty('--accent', '#2c5fb8');
+      body.style.setProperty('--gold', '#b56c08');
+    } else {
+      body.style.setProperty('--bg-elev', mixHex(customHex, { r: 255, g: 255, b: 255 }, 0.08));
+      body.style.setProperty('--bg-card', mixHex(customHex, { r: 255, g: 255, b: 255 }, 0.12));
+      body.style.setProperty('--bg-card-2', mixHex(customHex, { r: 255, g: 255, b: 255 }, 0.17));
+      body.style.setProperty('--header-bg', `rgba(${r}, ${g}, ${b}, 0.92)`);
+      body.style.setProperty('--surface-subtle', 'rgba(0, 0, 0, 0.25)');
+      body.style.setProperty('--hero-bg', `linear-gradient(135deg, ${mixHex(customHex, { r: 255, g: 255, b: 255 }, 0.14)} 0%, ${customHex} 100%)`);
+      body.style.setProperty('--hero-overlay', `linear-gradient(100deg, rgba(${r},${g},${b},0.88) 0%, rgba(${r},${g},${b},0.74) 100%)`);
+      body.style.setProperty('--hero-stat-bg', 'rgba(0, 0, 0, 0.28)');
+      body.style.setProperty('--border', mixHex(customHex, { r: 255, g: 255, b: 255 }, 0.26));
+      body.style.setProperty('--text', '#f7f1e5');
+      body.style.setProperty('--text-muted', '#c5d2ea');
+      body.style.setProperty('--accent', '#f5c96b');
+    }
+    localStorage.setItem('fx_theme', 'custom');
+    localStorage.setItem('fx_custom_hex', customHex);
+    document.getElementById('custom-bg-picker').value = customHex;
+    document.getElementById('custom-hex-label').textContent = customHex.toUpperCase();
+  } else {
+    const preset = THEME_PRESETS.find((t) => t.id === themeId) || THEME_PRESETS[0];
+    body.classList.add(`theme-${preset.id}`);
+    if (preset.isLight) body.classList.add('theme-light-mode');
+    localStorage.setItem('fx_theme', preset.id);
+  }
+
+  document.querySelectorAll('.swatch-btn').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.themeId === themeId);
+  });
+}
+
+function applyFontScale(scale) {
+  const num = Number(scale) || 1;
+  document.documentElement.style.setProperty('--font-scale', String(num));
+  localStorage.setItem('fx_font_scale', String(num));
+  document.querySelectorAll('[data-font-scale]').forEach((btn) => {
+    btn.classList.toggle('active', Number(btn.dataset.fontScale) === num);
+  });
+  requestAnimationFrame(() => {
+    const activeTab = document.querySelector('.nav-tab.active');
+    if (activeTab) updateLiquidNav(activeTab, true);
+  });
+}
+
+function renderThemeSwatches() {
+  const activeTheme = localStorage.getItem('fx_theme') || 'sky';
+  const html = THEME_PRESETS.map(
+    (t) => `
+      <button class="swatch-btn ${activeTheme === t.id ? 'active' : ''}" data-theme-id="${t.id}">
+        <span class="swatch-dot" style="background:${t.dot};"></span>
+        <span>${t.name}</span>
+      </button>`
+  ).join('');
+  document.getElementById('header-swatch-grid').innerHTML = html;
+  document.getElementById('garden-swatch-grid').innerHTML = html;
+}
+
+// ==================== Live Clock & Countdowns ====================
+function updateClockAndCountdowns() {
+  const bjt = getBeijingNow();
+  document.getElementById('clock-text').textContent = `北京时间 ${bjt.full}`;
+
+  const nowMs = Date.now();
+  let nextDrama = new Date(`${bjt.date}T18:00:00+08:00`).getTime();
+  if (nowMs > nextDrama) {
+    nextDrama += 24 * 3600 * 1000;
+  }
+  const diffD = Math.max(0, nextDrama - nowMs);
+  const dh = Math.floor(diffD / 3600000);
+  const dm = Math.floor((diffD % 3600000) / 60000);
+  const ds = Math.floor((diffD % 60000) / 1000);
+  const cdStr = `${String(dh).padStart(2, '0')}:${String(dm).padStart(2, '0')}:${String(ds).padStart(2, '0')}`;
+  document.getElementById('stat-drama-countdown').textContent = cdStr;
+  updateIslandCountdown(`18:00追剧 ${cdStr}`);
+
+  const voteDeadline = new Date('2027-01-06T12:00:00+08:00').getTime();
+  const diffV = voteDeadline - nowMs;
+  if (diffV > 0) {
+    const days = Math.floor(diffV / 86400000);
+    const hours = Math.floor((diffV % 86400000) / 3600000);
+    document.getElementById('stat-vote-countdown').textContent = `剩 ${days} 天 ${hours} 小时`;
+  } else {
+    document.getElementById('stat-vote-countdown').textContent = '投票已截止';
+  }
+}
+
+// ==================== Tab Switching Helper ====================
+function switchToTab(tabId) {
+  const btn = document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+  const panel = document.getElementById(`tab-${tabId}`);
+  if (!btn || !panel) return;
+  document.querySelectorAll('.nav-tab').forEach((b) => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+  btn.classList.add('active');
+  updateLiquidNav(btn);
+  panel.classList.add('active');
+  animateSpatialFoldIn(panel);
+}
+
+// ==================== Renderers ====================
+function renderPortals() {
+  const list = document.getElementById('portals-list');
+  list.innerHTML = (APP_STATE.officialPortals || [])
+    .map(
+      (p) => `
+      <a class="portal-chip" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(p.handle)}">
+        <span>${escapeHtml(p.name)}</span>
+        <span aria-hidden="true">↗</span>
+      </a>`
+    )
+    .join('');
+}
+
+function renderDigest() {
+  const digests = [...(APP_STATE.digests || [])].sort((a, b) => b.date.localeCompare(a.date));
+  if (!digests.length) return;
+  if (!selectedDigestDate || !digests.some((d) => d.date === selectedDigestDate)) {
+    selectedDigestDate = digests[0].date;
+  }
+  const curIdx = digests.findIndex((d) => d.date === selectedDigestDate);
+  const digest = digests[curIdx] || digests[0];
+  const todayStr = getBeijingNow().date;
+
+  document.getElementById('stat-cutoff').textContent = (digests[0].cutoffTimeBJT || '').replace(' (北京时间)', '');
+
+  const pillsEl = document.getElementById('digest-date-pills');
+  pillsEl.innerHTML = digests
+    .slice(0, 6)
+    .map((d) => {
+      const label = d.date === todayStr ? `${d.date.slice(5)} 今日` : d.date.slice(5);
+      return `<button class="date-pill ${d.date === digest.date ? 'active' : ''}" data-pick-date="${d.date}">${label}</button>`;
+    })
+    .join('');
+
+  document.getElementById('btn-prev-day').disabled = curIdx >= digests.length - 1;
+  document.getElementById('btn-next-day').disabled = curIdx <= 0;
+
+  const sel = document.getElementById('digest-date-select');
+  sel.innerHTML = digests
+    .map((d) => `<option value="${d.date}" ${d.date === digest.date ? 'selected' : ''}>${d.date}${d.date === todayStr ? ' (今日)' : ' (历史归档)'}</option>`)
+    .join('');
+
+  document.getElementById('digest-day-tag').textContent = digest.date === todayStr ? '今日快报' : '历史快报';
+  document.getElementById('digest-date-heading').textContent = digest.date;
+  document.getElementById('digest-cutoff-label').textContent = `截至 ${digest.cutoffTimeBJT}`;
+  document.getElementById('digest-window-desc').textContent = digest.windowDescription || '';
+
+  document.getElementById('digest-top-summary').innerHTML = (digest.topSummary || [])
+    .map((s) => `<li>${escapeHtml(s)}</li>`)
+    .join('');
+
+  document.getElementById('digest-urgent-list').innerHTML = (digest.urgentDeadlines || [])
+    .map((s) => `<li>${escapeHtml(s)}</li>`)
+    .join('');
+
+  const kw = digestSearchText.trim().toLowerCase();
+  const filtered = (digest.items || []).filter((item) => {
+    if (selectedCategory !== 'ALL' && item.category !== selectedCategory) return false;
+    if (selectedCredibility !== 'ALL' && item.credibility !== selectedCredibility) return false;
+    if (kw) {
+      const hay = `${item.title} ${item.summary} ${item.account} ${item.platform} ${(item.tags || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  const container = document.getElementById('digest-list');
+  if (!filtered.length) {
+    container.innerHTML = `
+      <div class="empty-bulletin">
+        <h3>🏮 当前筛选条件下暂无新增公开条目</h3>
+        <p class="muted">严格遵循「无可靠新增时不填充旧消息」原则。你可以切换历史日期、点击右上角「⚡ 实时更新新闻」，或通过上方官方直达入口核对一手更新。</p>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = filtered
+    .map((item) => {
+      const mergedHtml =
+        item.mergedPlatforms && item.mergedPlatforms.length
+          ? `<div class="news-merged">🔗 已合并跨平台搬运/同源：${escapeHtml(item.mergedPlatforms.join('、'))}</div>`
+          : '';
+      const clipHtml = item.clipHighlight
+        ? `<div class="news-clip-tip">🎬 <strong>看点 / 可剪辑亮点：</strong>${escapeHtml(item.clipHighlight)}</div>`
+        : '';
+      const delayedBadge = item.isDelayed
+        ? `<span class="badge badge-delayed">📌 补收 · 原日期 ${escapeHtml(item.originalDate || item.actualDate)}</span>`
+        : '';
+      return `
+      <article class="news-card">
+        <div>
+          <div class="news-badges">
+            <span class="badge ${credibilityBadgeClass(item.credibility)}">${escapeHtml(item.credibility)}</span>
+            <span class="badge badge-cat">${escapeHtml(item.category)}</span>
+            ${delayedBadge}
+          </div>
+          <h3 class="news-title">${escapeHtml(item.title)}</h3>
+          <p class="news-summary">${escapeHtml(item.summary)}</p>
+          <div class="news-meta-grid">
+            <span>🕒 发布时间：${escapeHtml(item.publishTimeBJT)}</span>
+            <span>📅 实际发生：${escapeHtml(item.actualDate)}</span>
+            <span>📱 平台：${escapeHtml(item.platform)}</span>
+            <span>👤 账号：${escapeHtml(item.account)}</span>
+          </div>
+          ${clipHtml}
+          ${mergedHtml}
+        </div>
+        <div>
+          <div class="muted" style="font-size:0.82rem;margin-bottom:8px;">来源说明：${escapeHtml(item.sourceNote || '公开信息核实')}</div>
+          <div class="news-footer">
+            <div class="tags-row">
+              ${(item.tags || []).map((t) => `<span class="tag-mini">#${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn btn-ghost btn-sm jelly-btn" data-save-to-archive="${escapeHtml(item.id)}">📥 收入百宝箱</button>
+              <a class="btn btn-outline btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">查看原帖 ↗</a>
+            </div>
+          </div>
+        </div>
+      </article>`;
+    })
+    .join('');
+}
+
+function renderCalendarAndDrama() {
+  const [yearStr, monthStr] = selectedCalMonth.split('-');
+  const year = Number(yearStr);
+  const month = Number(monthStr);
+  document.getElementById('calendar-month-title').textContent = `${year}年${month}月 · 动态追星与追剧月历`;
+
+  const firstDay = new Date(year, month - 1, 1);
+  const daysInMonth = new Date(year, month, 0).getDate();
+  let startOffset = firstDay.getDay() - 1;
+  if (startOffset < 0) startOffset = 6;
+
+  const todayStr = getBeijingNow().date;
+  const dt = APP_STATE.dramaTracker || {};
+  const airStart = dt.airingStartDate || '2026-12-16';
+  const airEnd = dt.airingEndDate || '2027-01-05';
+  const digestDates = new Set((APP_STATE.digests || []).map((d) => d.date));
+
+  // 动态按事件数据构建日期映射（不再硬编码！）
+  const eventMap = new Map();
+  for (const ev of APP_STATE.events || []) {
+    if (!ev.date || ev.id === 'evt-xlz-daily') continue;
+    if (!eventMap.has(ev.date)) eventMap.set(ev.date, []);
+    const cls = /投票|截止/.test(ev.type + ev.status) ? 'cal-mini-red' : /剧集/.test(ev.type) ? 'cal-mini-blue' : 'cal-mini-gold';
+    const shortTitle = ev.title.replace(/《.*?》|2026腾讯视频|2026|（.*?）/g, '').trim().slice(0, 8);
+    eventMap.get(ev.date).push({ cls, text: `${cls === 'cal-mini-red' ? '⏰' : '🌟'} ${shortTitle}` });
+  }
+
+  const grid = document.getElementById('calendar-grid');
+  let html = '';
+
+  for (let i = 0; i < startOffset; i++) {
+    html += `<div class="cal-day empty"></div>`;
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateStr = `${yearStr}-${monthStr}-${String(day).padStart(2, '0')}`;
+    const isToday = dateStr === todayStr;
+    const hasDigest = digestDates.has(dateStr);
+    const markers = [];
+
+    if (dateStr >= airStart && dateStr <= airEnd) {
+      markers.push({ cls: 'cal-mini-blue', text: `📺 ${dt.title || '新聊斋'} 18:00` });
+    }
+    if (eventMap.has(dateStr)) {
+      markers.push(...eventMap.get(dateStr));
+    }
+    if (hasDigest) {
+      markers.push({ cls: 'cal-mini-gold', text: '📜 已留档快报' });
+    }
+
+    html += `
+      <div class="cal-day ${isToday ? 'today' : ''} ${hasDigest ? 'has-digest' : ''}" ${hasDigest ? `data-jump-digest="${dateStr}" title="点击查看 ${dateStr} 每日快报"` : ''}>
+        <span class="cal-day-num">${day}${isToday ? ' · 今' : ''}</span>
+        <div class="cal-day-events">
+          ${markers.slice(0, 3).map((m) => `<span class="cal-mini-tag ${m.cls}" title="${escapeHtml(m.text)}">${escapeHtml(m.text)}</span>`).join('')}
+        </div>
+      </div>`;
+  }
+  grid.innerHTML = html;
+
+  const eventsEl = document.getElementById('events-list');
+  eventsEl.innerHTML = (APP_STATE.events || [])
+    .map(
+      (ev) => `
+      <div class="event-card ${/截止/.test(ev.status) ? 'urgent' : ''}">
+        <div class="event-head">
+          <h4 class="event-title">${escapeHtml(ev.title)}</h4>
+          <span class="badge ${/截止/.test(ev.status) ? 'badge-official' : 'badge-media'}">${escapeHtml(ev.status)}</span>
+        </div>
+        <div class="news-badges" style="margin-bottom:4px;">
+          <span class="badge ${credibilityBadgeClass(ev.credibility)}">${escapeHtml(ev.credibility)}</span>
+          <span class="badge badge-cat">${escapeHtml(ev.type)}</span>
+        </div>
+        <div class="event-details">
+          <div>📅 <strong>日期与截止：</strong>${escapeHtml(ev.dateDisplay)}</div>
+          <div>📍 <strong>城市与场地：</strong>${escapeHtml(ev.city)} · ${escapeHtml(ev.venue)}</div>
+          <div>🎟️ <strong>参与条件：</strong>${escapeHtml(ev.requirement)}</div>
+          <div>🔔 <strong>最新备注/变更：</strong>${escapeHtml(ev.changes)}</div>
+        </div>
+        <a class="btn btn-outline btn-sm" href="${escapeHtml(ev.entryUrl)}" target="_blank" rel="noopener noreferrer">前往官方入口 ↗</a>
+      </div>`
+    )
+    .join('');
+
+  const watchedSet = new Set(dt.watchedEpisodes || []);
+  document.getElementById('drama-watched-count').textContent = watchedSet.size;
+  document.getElementById('drama-progress-fill').style.width = `${Math.round((watchedSet.size / (dt.totalEpisodes || 40)) * 100)}%`;
+  const airedInfo = dt.airedEpisodes ? ` · 平台按北京时间实时已更新至第 ${dt.airedEpisodes} 集` : '';
+  document.getElementById('drama-subtitle').textContent = `常华森 饰 夏飞雪 × 张淼怡 饰 喜悦${airedInfo} · 点击集数标记已追`;
+
+  document.getElementById('drama-units-grid').innerHTML = (dt.units || [])
+    .map((u) => {
+      let eps = '';
+      for (let e = u.range[0]; e <= u.range[1]; e++) {
+        eps += `<button class="ep-btn ${watchedSet.has(e) ? 'watched' : ''}" data-ep="${e}" title="标记第${e}集">${e}</button>`;
+      }
+      return `
+        <div class="unit-box">
+          <div class="unit-head">
+            <span class="unit-title">${escapeHtml(u.name)}</span>
+            <span class="badge badge-cat">${escapeHtml(u.status)}</span>
+          </div>
+          <p class="unit-desc">${escapeHtml(u.highlight)}</p>
+          <div class="ep-chips">${eps}</div>
+        </div>`;
+    })
+    .join('');
+}
+
+function renderCheckins() {
+  const ck = APP_STATE.checkins;
+  const today = getBeijingNow().date;
+  const log = ck.dailyLogs[today] || { completedTasks: [], sealed: false, note: '' };
+  const streak = calcStreak(ck.signedDates || []);
+  const totalDays = (ck.signedDates || []).length;
+  const sealLabel = activePack?.sealText || '飞雪印';
+
+  document.getElementById('stat-streak').textContent = `${streak} 天`;
+  document.getElementById('streak-days-big').textContent = `${streak} 天`;
+  document.getElementById('total-signed-days').textContent = `${totalDays} 天`;
+
+  let level = '见习小花生';
+  if (totalDays >= 30) level = '飞雪大侠首席花生';
+  else if (totalDays >= 14) level = '聊斋画卷守护者';
+  else if (totalDays >= 5) level = '捉妖司正式书童';
+  document.getElementById('fan-level-badge').textContent = `🏅 ${level}`;
+
+  document.getElementById('checkin-tasks-list').innerHTML = (ck.tasks || [])
+    .map((t) => {
+      const done = (log.completedTasks || []).includes(t.id);
+      return `
+        <div class="task-item ${done ? 'done' : ''}">
+          <div class="task-left" data-toggle-task="${escapeHtml(t.id)}">
+            <span class="task-check">${done ? '✓' : ''}</span>
+            <div>
+              <div class="task-title">${escapeHtml(t.title)}</div>
+              <div class="task-desc">${escapeHtml(t.desc)} (+${t.points} 灵力值)</div>
+            </div>
+          </div>
+          <a class="btn btn-outline btn-sm" href="${escapeHtml(t.url)}" target="_blank" rel="noopener noreferrer">去完成 ↗</a>
+        </div>`;
+    })
+    .join('');
+
+  document.getElementById('checkin-note-input').value = log.note || '';
+
+  const sealBtn = document.getElementById('btn-stamp-seal');
+  if (log.sealed) {
+    document.getElementById('seal-status-title').textContent = `✅ 今日已盖章（${log.sealedAtBJT || today}）`;
+    document.getElementById('seal-status-sub').textContent = `已完成今日超话与追星打卡，明天继续保持～`;
+    sealBtn.textContent = `🏮 今日已盖${sealLabel}`;
+  } else {
+    document.getElementById('seal-status-title').textContent = '今日尚未加盖朱砂印章';
+    document.getElementById('seal-status-sub').textContent = `已完成 ${(log.completedTasks || []).length} / ${ck.tasks.length} 项任务，完成后盖下今日专属${sealLabel}！`;
+    sealBtn.textContent = `🧧 盖下今日${sealLabel}`;
+  }
+
+  const wallEl = document.getElementById('seal-wall');
+  const signedSet = new Set(ck.signedDates || []);
+  let wallHtml = '';
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(`${today}T00:00:00+08:00`);
+    d.setDate(d.getDate() - i);
+    const key = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai' }).format(d);
+    const shortD = key.slice(5);
+    const isSigned = signedSet.has(key);
+    wallHtml += `
+      <div class="seal-stamp ${isSigned ? 'stamped' : ''}" title="${key}">
+        <span>${isSigned ? escapeHtml(sealLabel) : '未签'}</span>
+        <span>${shortD}</span>
+      </div>`;
+  }
+  wallEl.innerHTML = wallHtml;
+
+  document.getElementById('copy-templates').innerHTML = COPY_TEMPLATES.map(
+    (tpl, idx) => `
+      <div class="template-box">
+        <strong>${escapeHtml(tpl.title)}</strong>
+        <p class="muted">${escapeHtml(tpl.text)}</p>
+        <button class="btn btn-gold btn-sm jelly-btn" data-copy-tpl="${idx}">📋 一键复制文案</button>
+      </div>`
+  ).join('');
+}
+
+function renderArchive() {
+  const kw = archiveSearchText.trim().toLowerCase();
+  const list = (APP_STATE.archive || []).filter((item) => {
+    if (selectedArchiveType === 'FAV' && !item.favorited) return false;
+    if (selectedArchiveType !== 'ALL' && selectedArchiveType !== 'FAV' && item.type !== selectedArchiveType) return false;
+    if (kw) {
+      const hay = `${item.title} ${item.roleTag} ${item.highlight} ${item.clipTips} ${(item.tags || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+
+  const grid = document.getElementById('archive-grid');
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-bulletin"><h3>暂无匹配的归档物料</h3><p class="muted">可以点击右上角「➕ 归档新物料」收录你新发现的高清图或神仙二创！</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = list
+    .map(
+      (item) => `
+      <article class="archive-card">
+        <div>
+          <div class="archive-top">
+            <div class="news-badges" style="margin:0;">
+              <span class="badge badge-official">${escapeHtml(item.type)}</span>
+              <span class="badge badge-media">${escapeHtml(item.roleTag)}</span>
+              <span class="badge ${credibilityBadgeClass(item.credibility)}">${escapeHtml(item.credibility || '官宣')}</span>
+            </div>
+            <button class="fav-btn ${item.favorited ? 'active' : ''}" data-fav-id="${escapeHtml(item.id)}">
+              ${item.favorited ? '❤️ 已收藏' : '🤍 收藏'}
+            </button>
+          </div>
+          <h3 class="news-title">${escapeHtml(item.title)}</h3>
+          <div class="muted" style="font-size:0.84rem;margin-bottom:8px;">
+            📅 ${escapeHtml(item.date)} · 📱 ${escapeHtml(item.platform)} · 👤 ${escapeHtml(item.account)}
+          </div>
+          <p class="news-summary"><strong>✨ 看点简述：</strong>${escapeHtml(item.highlight)}</p>
+          ${
+            item.clipTips
+              ? `<div class="news-clip-tip">✂️ <strong>可剪辑亮点：</strong>${escapeHtml(item.clipTips)}</div>`
+              : ''
+          }
+        </div>
+        <div class="news-footer">
+          <div class="tags-row">
+            ${(item.tags || []).map((t) => `<span class="tag-mini">#${escapeHtml(t)}</span>`).join('')}
+          </div>
+          ${
+            item.url
+              ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">直达原物料 ↗</a>`
+              : ''
+          }
+        </div>
+      </article>`
+    )
+    .join('');
+}
+
+async function handleRoleHeart(roleId) {
+  const res = await apiPost('/api/roles/heart', { id: roleId });
+  APP_STATE.roles = res.roles;
+  renderGarden();
+}
+
+function renderGarden() {
+  renderThemePacksUI();
+
+  const f = APP_STATE.fortune;
+  const fBox = document.getElementById('fortune-display');
+  if (f && f.current) {
+    fBox.innerHTML = `
+      <div class="fortune-level">${escapeHtml(f.current.level)}</div>
+      <div style="font-weight:800;font-size:1.1rem;">${escapeHtml(f.current.title)}</div>
+      <div class="fortune-poem">「${escapeHtml(f.current.poem)}」</div>
+      <p class="muted" style="margin:8px 0;">${escapeHtml(f.current.advice)}</p>
+      <div class="badge badge-fan" style="display:inline-block;">今日护佑角色：${escapeHtml(f.current.luckyRole)}</div>
+    `;
+  }
+
+  const wl = APP_STATE.watchlist || { keywords: [], reminderNote: '' };
+  document.getElementById('watchlist-tags').innerHTML = (wl.keywords || [])
+    .map(
+      (kw) => `
+      <span class="kw-chip">
+        #${escapeHtml(kw)}
+        <button class="kw-del" data-del-kw="${escapeHtml(kw)}" title="移除关键词">×</button>
+      </span>`
+    )
+    .join('');
+  document.getElementById('watchlist-reminder').value = wl.reminderNote || '';
+
+  renderStackedDeck(APP_STATE.roles || [], handleRoleHeart);
+
+  document.getElementById('roles-grid').innerHTML = (APP_STATE.roles || [])
+    .map(
+      (r) => `
+      <div class="role-item tilt-3d" style="--role-color:${escapeHtml(r.color)};">
+        <div>
+          <div class="role-name-row">
+            <span class="role-name">${escapeHtml(r.name)}</span>
+            <span class="badge badge-cat">${escapeHtml(r.badge)}</span>
+          </div>
+          <div class="role-drama">${escapeHtml(r.drama)} · ${escapeHtml(r.year)}</div>
+          <p class="muted" style="margin:6px 0 0;">${escapeHtml(r.tagline)}</p>
+        </div>
+        <button class="heart-btn" data-role-heart="${escapeHtml(r.id)}">❤️ 心动值 ${r.hearts || 0}</button>
+      </div>`
+    )
+    .join('');
+
+  attach3DTilt('.tilt-3d');
+
+  document.getElementById('lanterns-sky').innerHTML = (APP_STATE.lanterns || [])
+    .map(
+      (l) => `
+      <div class="lantern-tile lantern-${escapeHtml(l.style || 'crimson')}">
+        <p class="lantern-msg">🏮 “${escapeHtml(l.text)}”</p>
+        <div class="lantern-foot">
+          <span>—— ${escapeHtml(l.author)}</span>
+          <span>${escapeHtml(l.createdAtBJT)}</span>
+        </div>
+      </div>`
+    )
+    .join('');
+}
+
+function renderAll() {
+  renderPortals();
+  renderDigest();
+  renderCalendarAndDrama();
+  renderCheckins();
+  renderArchive();
+  renderGarden();
+  attach3DTilt('.tilt-3d');
+}
+
+function buildPlainTextDigest() {
+  const digest = (APP_STATE.digests || []).find((d) => d.date === selectedDigestDate) || APP_STATE.digests[0];
+  if (!digest) return '';
+  const lines = [
+    `【常华森每日公开动态日报 · ${digest.date}】`,
+    `截至时间：${digest.cutoffTimeBJT}`,
+    `覆盖范围：${digest.windowDescription}`,
+    '',
+    '✨ 重点新增与快截止提醒：',
+    ...(digest.topSummary || []).map((s) => `- ${s}`),
+    ...(digest.urgentDeadlines || []).map((s) => `- [截止提醒] ${s}`),
+    '',
+  ];
+  const groups = ['本人及工作室更新', '剧综与幕后花絮', '采访/杂志/商务', '线下公开活动与直播', '粉丝原创与社交平台讨论'];
+  for (const g of groups) {
+    const items = (digest.items || []).filter((it) => it.category === g);
+    if (!items.length) continue;
+    lines.push(`▌${g}`);
+    for (const it of items) {
+      const delayStr = it.isDelayed ? ` [补收·原日期:${it.originalDate || it.actualDate}]` : '';
+      lines.push(`• [${it.credibility}]${delayStr} ${it.title}`);
+      lines.push(`  摘要：${it.summary}`);
+      lines.push(`  发布：${it.publishTimeBJT} | 实际发生：${it.actualDate} | ${it.platform} ${it.account}`);
+      if (it.clipHighlight) lines.push(`  看点/剪辑亮点：${it.clipHighlight}`);
+      lines.push(`  原帖/来源：${it.url}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
+// ==================== Event Bindings ====================
+function bindEvents() {
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      switchToTab(btn.dataset.tab);
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    const activeTab = document.querySelector('.nav-tab.active');
+    if (activeTab) updateLiquidNav(activeTab, true);
+  });
+
+  document.addEventListener('click', (e) => {
+    const jBtn = e.target.closest('.jelly-btn');
+    if (jBtn) jellyBounce(jBtn, 0.85);
+  });
+
+  // Living background toggle
+  document.getElementById('toggle-snow-btn').addEventListener('click', (e) => {
+    livingBgEnabled = !livingBgEnabled;
+    document.getElementById('living-bg-layer').classList.toggle('paused', !livingBgEnabled);
+    e.currentTarget.textContent = livingBgEnabled ? '✨ 动态背景: 开' : '✨ 动态背景: 关';
+  });
+
+  // Theme Pack Popover & Color Popover
+  const packPopover = document.getElementById('pack-popover');
+  const themePopover = document.getElementById('theme-popover');
+
+  document.getElementById('btn-pack-drawer').addEventListener('click', (e) => {
+    e.stopPropagation();
+    themePopover.classList.add('hidden');
+    packPopover.classList.toggle('hidden');
+    if (!packPopover.classList.contains('hidden')) animateSpatialFoldIn(packPopover);
+  });
+  document.getElementById('btn-close-pack-popover').addEventListener('click', () => packPopover.classList.add('hidden'));
+
+  document.getElementById('btn-theme-drawer').addEventListener('click', (e) => {
+    e.stopPropagation();
+    packPopover.classList.add('hidden');
+    themePopover.classList.toggle('hidden');
+    if (!themePopover.classList.contains('hidden')) animateSpatialFoldIn(themePopover);
+  });
+  document.getElementById('btn-close-theme-popover').addEventListener('click', () => themePopover.classList.add('hidden'));
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.theme-picker-anchor')) {
+      themePopover.classList.add('hidden');
+      packPopover.classList.add('hidden');
+    }
+  });
+
+  // Theme Pack selection (header popover or garden grid) with Radial Transition!
+  document.addEventListener('click', (e) => {
+    const packBtn = e.target.closest('[data-select-pack]');
+    if (packBtn) {
+      const id = packBtn.dataset.selectPack;
+      const target = THEME_PACKS.find((p) => p.id === id);
+      packPopover.classList.add('hidden');
+      radialThemeTransition(e, () => applyThemePack(id, { switchColor: true }));
+      showToast(`已切换剧集主题包「${target?.name || id}」`);
+      return;
+    }
+
+    const swatch = e.target.closest('.swatch-btn');
+    if (swatch) {
+      const id = swatch.dataset.themeId;
+      jellyBounce(swatch, 0.9);
+      radialThemeTransition(e, () => applyTheme(id));
+      const preset = THEME_PRESETS.find((t) => t.id === id);
+      if (id === 'night') triggerMeteorEgg();
+      else showToast(`已切换为「${preset?.name || id}」背景风格`);
+    }
+    const fontBtn = e.target.closest('[data-font-scale]');
+    if (fontBtn) {
+      jellyBounce(fontBtn, 0.8);
+      applyFontScale(fontBtn.dataset.fontScale);
+      showToast(`已切换字号为「${fontBtn.textContent}」`);
+    }
+  });
+
+  // New Theme Pack Modal
+  const openNewPackModal = () => {
+    packPopover.classList.add('hidden');
+    const m = document.getElementById('modal-new-pack');
+    m.classList.remove('hidden');
+    animateSpatialFoldIn(m.querySelector('.modal-box'));
+  };
+  document.getElementById('btn-open-new-pack')?.addEventListener('click', openNewPackModal);
+  document.getElementById('btn-open-new-pack-from-header')?.addEventListener('click', openNewPackModal);
+
+  document.getElementById('form-new-pack')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const res = await apiPost('/api/theme-packs', {
+      name: fd.get('name'),
+      dramaTitle: fd.get('dramaTitle'),
+      roleName: fd.get('roleName'),
+      siteTitle: fd.get('siteTitle'),
+      defaultColorTheme: fd.get('defaultColorTheme'),
+      ambientMotif: fd.get('ambientMotif'),
+      heroHeadingPrefix: fd.get('heroHeadingPrefix'),
+    });
+    THEME_PACKS = res.themePacks;
+    e.target.reset();
+    document.getElementById('modal-new-pack').classList.add('hidden');
+    radialThemeTransition(null, () => applyThemePack(res.pack.id, { switchColor: true }));
+    showToast(`已创建并启用新剧主题包「${res.pack.name}」！`);
+  });
+
+  document.getElementById('custom-bg-picker').addEventListener('input', (e) => {
+    applyTheme('custom', e.target.value);
+  });
+
+  document.getElementById('mascot-btn').addEventListener('click', (e) => {
+    const quotes = activePack?.mascotQuotes?.length ? activePack.mascotQuotes : ['常来皆为森！'];
+    mascotIdx = (mascotIdx + 1) % quotes.length;
+    document.getElementById('mascot-bubble').textContent = quotes[mascotIdx];
+    jellyBounce(e.currentTarget, 1.05);
+  });
+
+  document.getElementById('btn-live-refresh').addEventListener('click', async (e) => {
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.innerHTML = '⏳ 正在实时同步全站...';
+    islandNotify('正在联网巡检动态、日历与物料百宝箱…', 5000, '📡');
+    try {
+      const res = await apiPost('/api/refresh', { keywords: APP_STATE.watchlist?.keywords || [] });
+      APP_STATE = res.state;
+      selectedDigestDate = APP_STATE.digests[0]?.date;
+      renderAll();
+      const rect = btn.getBoundingClientRect();
+      burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, { count: 20 });
+      showToast(res.summary.message, 4200);
+    } catch (err) {
+      showToast(`刷新失败：${err.message}`);
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<span class="btn-icon">⚡</span> 实时更新新闻';
+    }
+  });
+
+  // Calendar day click jumps to that day's Digest!
+  document.getElementById('calendar-grid').addEventListener('click', (e) => {
+    const dayEl = e.target.closest('[data-jump-digest]');
+    if (!dayEl) return;
+    selectedDigestDate = dayEl.dataset.jumpDigest;
+    renderDigest();
+    switchToTab('digest');
+    showToast(`已跳转到 ${selectedDigestDate} 历史快报`);
+  });
+
+  document.getElementById('digest-date-select').addEventListener('change', (e) => {
+    selectedDigestDate = e.target.value;
+    renderDigest();
+    animateSpatialFoldIn(document.getElementById('digest-list'));
+  });
+
+  document.getElementById('digest-date-pills').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-pick-date]');
+    if (!btn) return;
+    jellyBounce(btn, 0.9);
+    selectedDigestDate = btn.dataset.pickDate;
+    renderDigest();
+    animateSpatialFoldIn(document.getElementById('digest-list'));
+  });
+
+  document.getElementById('btn-prev-day').addEventListener('click', () => {
+    const digests = [...(APP_STATE.digests || [])].sort((a, b) => b.date.localeCompare(a.date));
+    const idx = digests.findIndex((d) => d.date === selectedDigestDate);
+    if (idx >= 0 && idx < digests.length - 1) {
+      selectedDigestDate = digests[idx + 1].date;
+      renderDigest();
+      animateSpatialFoldIn(document.getElementById('digest-list'));
+    }
+  });
+
+  document.getElementById('btn-next-day').addEventListener('click', () => {
+    const digests = [...(APP_STATE.digests || [])].sort((a, b) => b.date.localeCompare(a.date));
+    const idx = digests.findIndex((d) => d.date === selectedDigestDate);
+    if (idx > 0) {
+      selectedDigestDate = digests[idx - 1].date;
+      renderDigest();
+      animateSpatialFoldIn(document.getElementById('digest-list'));
+    }
+  });
+
+  document.getElementById('category-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-pill');
+    if (!btn) return;
+    jellyBounce(btn, 0.8);
+    document.querySelectorAll('#category-filters .filter-pill').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedCategory = btn.dataset.cat;
+    renderDigest();
+  });
+
+  document.getElementById('credibility-filter').addEventListener('change', (e) => {
+    selectedCredibility = e.target.value;
+    renderDigest();
+  });
+
+  document.getElementById('digest-search').addEventListener('input', (e) => {
+    digestSearchText = e.target.value;
+    renderDigest();
+  });
+
+  document.getElementById('btn-copy-digest').addEventListener('click', async (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const text = buildPlainTextDigest();
+    await navigator.clipboard.writeText(text);
+    burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, { count: 16 });
+    showToast('已复制完整北京时间纯文本日报，可直接粘贴到追星群！');
+  });
+
+  document.getElementById('digest-list').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-save-to-archive]');
+    if (!btn) return;
+    const digest = APP_STATE.digests.find((d) => d.date === selectedDigestDate) || APP_STATE.digests[0];
+    const item = digest?.items.find((i) => i.id === btn.dataset.saveToArchive);
+    if (!item) return;
+    try {
+      const rect = btn.getBoundingClientRect();
+      burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, { count: 14 });
+      const res = await apiPost('/api/archive/item', {
+        type: item.category === '粉丝原创与社交平台讨论' ? '高燃二创' : '原声直拍',
+        roleTag: item.tags?.includes('夏飞雪') ? '夏飞雪·新聊斋' : '常华森日常',
+        title: item.title,
+        platform: item.platform,
+        account: item.account,
+        date: item.actualDate,
+        url: item.url,
+        highlight: item.summary,
+        clipTips: item.clipHighlight || '收藏自每日动态日报',
+        tags: item.tags || ['日报收录'],
+        credibility: item.credibility,
+      });
+      APP_STATE = res.state;
+      renderArchive();
+      showToast('已收入「物料归档百宝箱」！');
+    } catch (err) {
+      showToast(err.message);
+    }
+  });
+
+  document.querySelectorAll('.cal-month-switch button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cal-month-switch button').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedCalMonth = btn.dataset.month;
+      renderCalendarAndDrama();
+    });
+  });
+
+  document.getElementById('drama-units-grid').addEventListener('click', async (e) => {
+    const btn = e.target.closest('.ep-btn');
+    if (!btn) return;
+    jellyBounce(btn, 1.15);
+    const rect = btn.getBoundingClientRect();
+    burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, {
+      colors: ['#2c5fb8', '#f5c96b', '#60a5fa'],
+      count: 10,
+      speed: 3.4,
+    });
+    const res = await apiPost('/api/drama/episode', { episode: Number(btn.dataset.ep) });
+    APP_STATE.dramaTracker = res.dramaTracker;
+    renderCalendarAndDrama();
+  });
+
+  document.getElementById('checkin-tasks-list').addEventListener('click', async (e) => {
+    const box = e.target.closest('[data-toggle-task]');
+    if (!box) return;
+    jellyBounce(box, 0.7);
+    const rect = box.getBoundingClientRect();
+    burstParticles(rect.left + 16, rect.top + 16, { colors: ['#22c55e', '#f5c96b'], count: 10, speed: 3 });
+    const res = await apiPost('/api/checkin/toggle', {
+      action: 'toggleTask',
+      taskId: box.dataset.toggleTask,
+    });
+    APP_STATE.checkins = res.checkins;
+    renderCheckins();
+  });
+
+  document.getElementById('btn-stamp-seal').addEventListener('click', async (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, {
+      colors: ['#d13d48', '#f5c96b', '#ff8aa8', '#ffffff'],
+      count: 28,
+      speed: 6,
+    });
+    const res = await apiPost('/api/checkin/toggle', { action: 'stampSeal' });
+    APP_STATE.checkins = res.checkins;
+    renderCheckins();
+    showToast(`啪！已加盖今日“${activePack?.sealText || '飞雪印'}”朱砂印！`);
+  });
+
+  document.getElementById('btn-save-note').addEventListener('click', async () => {
+    const note = document.getElementById('checkin-note-input').value;
+    const res = await apiPost('/api/checkin/toggle', { action: 'saveNote', note });
+    APP_STATE.checkins = res.checkins;
+    showToast('今日追星小日记已保存！');
+  });
+
+  document.getElementById('copy-templates').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-copy-tpl]');
+    if (!btn) return;
+    const tpl = COPY_TEMPLATES[Number(btn.dataset.copyTpl)];
+    await navigator.clipboard.writeText(tpl.text);
+    const rect = btn.getBoundingClientRect();
+    burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, { count: 14 });
+    showToast(`已复制「${tpl.title}」，快去超话发帖吧！`);
+  });
+
+  document.getElementById('archive-type-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('.filter-pill');
+    if (!btn) return;
+    jellyBounce(btn, 0.8);
+    document.querySelectorAll('#archive-type-filters .filter-pill').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedArchiveType = btn.dataset.type;
+    renderArchive();
+  });
+
+  document.getElementById('archive-search').addEventListener('input', (e) => {
+    archiveSearchText = e.target.value;
+    renderArchive();
+  });
+
+  document.getElementById('archive-grid').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-fav-id]');
+    if (!btn) return;
+    jellyBounce(btn, 1.1);
+    const rect = btn.getBoundingClientRect();
+    burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, {
+      colors: ['#e0505b', '#ff8aa8', '#f5c96b'],
+      count: 14,
+      shape: 'petal',
+    });
+    const res = await apiPost('/api/archive/favorite', { id: btn.dataset.favId });
+    APP_STATE.archive = res.archive;
+    renderArchive();
+  });
+
+  document.getElementById('btn-draw-fortune').addEventListener('click', async (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, {
+      colors: ['#f5c96b', '#d13d48', '#ffffff'],
+      count: 24,
+      shape: 'star',
+    });
+    const res = await apiPost('/api/fortune', { redraw: true });
+    APP_STATE.fortune = res.fortune;
+    renderGarden();
+    animateSpatialFoldIn(document.getElementById('fortune-display'));
+    showToast(`抽中【${res.fortune.current.level} · ${res.fortune.current.title}】！`);
+  });
+
+  document.getElementById('btn-deck-next').addEventListener('click', () => {
+    cycleDeckNext(APP_STATE.roles || [], handleRoleHeart);
+  });
+
+  document.getElementById('btn-add-kw').addEventListener('click', async () => {
+    const input = document.getElementById('watchlist-new-kw');
+    const kw = input.value.trim();
+    if (!kw) return;
+    const next = [...new Set([...(APP_STATE.watchlist.keywords || []), kw])];
+    const res = await apiPost('/api/watchlist', { keywords: next });
+    APP_STATE.watchlist = res.watchlist;
+    input.value = '';
+    renderGarden();
+    showToast(`已添加关注词「${kw}」，下次联网更新将自动检索！`);
+  });
+
+  document.getElementById('watchlist-tags').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-del-kw]');
+    if (!btn) return;
+    const next = (APP_STATE.watchlist.keywords || []).filter((k) => k !== btn.dataset.delKw);
+    const res = await apiPost('/api/watchlist', { keywords: next });
+    APP_STATE.watchlist = res.watchlist;
+    renderGarden();
+  });
+
+  document.getElementById('btn-save-watchlist').addEventListener('click', async () => {
+    const reminderNote = document.getElementById('watchlist-reminder').value;
+    const res = await apiPost('/api/watchlist', {
+      keywords: APP_STATE.watchlist.keywords,
+      reminderNote,
+    });
+    APP_STATE.watchlist = res.watchlist;
+    showToast('我的 DIY 关注配置已保存！');
+  });
+
+  document.getElementById('roles-grid').addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-role-heart]');
+    if (!btn) return;
+    jellyBounce(btn, 1.15);
+    const rect = btn.getBoundingClientRect();
+    burstParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, {
+      colors: ['#e0505b', '#ff8aa8', '#f5c96b'],
+      count: 14,
+      shape: 'petal',
+    });
+    trackRoleHeartEgg(btn.dataset.roleHeart);
+    await handleRoleHeart(btn.dataset.roleHeart);
+  });
+
+  document.getElementById('lantern-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const author = document.getElementById('lantern-author').value.trim() || '一颗小花生';
+    const text = document.getElementById('lantern-text').value.trim();
+    const style = document.getElementById('lantern-style').value;
+    if (!text) return;
+    const res = await apiPost('/api/lanterns', { author, text, style });
+    APP_STATE.lanterns = res.lanterns;
+    document.getElementById('lantern-text').value = '';
+    renderGarden();
+    burstParticles(window.innerWidth / 2, window.innerHeight * 0.65, {
+      colors: ['#f5c96b', '#d13d48', '#fde68a'],
+      count: 26,
+      upward: 4,
+    });
+    showToast('你的许愿灯已升空并保存在小筑里！');
+  });
+
+  document.getElementById('btn-open-add-digest').addEventListener('click', () => {
+    const m = document.getElementById('modal-add-digest');
+    m.classList.remove('hidden');
+    animateSpatialFoldIn(m.querySelector('.modal-box'));
+  });
+  document.getElementById('btn-open-add-archive').addEventListener('click', () => {
+    const m = document.getElementById('modal-add-archive');
+    m.classList.remove('hidden');
+    animateSpatialFoldIn(m.querySelector('.modal-box'));
+  });
+  document.querySelectorAll('[data-close]').forEach((el) => {
+    el.addEventListener('click', () => {
+      document.getElementById(el.dataset.close).classList.add('hidden');
+    });
+  });
+
+  document.getElementById('form-add-digest').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const payload = {
+      digestDate: selectedDigestDate,
+      title: fd.get('title'),
+      category: fd.get('category'),
+      credibility: fd.get('credibility'),
+      platform: fd.get('platform'),
+      account: fd.get('account'),
+      publishTimeBJT: fd.get('publishTimeBJT') || getBeijingNow().full.slice(0, 16),
+      actualDate: fd.get('actualDate') || getBeijingNow().date,
+      url: fd.get('url'),
+      summary: fd.get('summary'),
+      isDelayed: fd.get('isDelayed') === 'on',
+      originalDate: fd.get('actualDate') || getBeijingNow().date,
+    };
+    const res = await apiPost('/api/digests/item', payload);
+    APP_STATE = res.state;
+    e.target.reset();
+    document.getElementById('modal-add-digest').classList.add('hidden');
+    renderDigest();
+    showToast('已手动收录到当前日报！');
+  });
+
+  document.getElementById('form-add-archive').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const fd = new FormData(e.target);
+    const payload = {
+      title: fd.get('title'),
+      type: fd.get('type'),
+      roleTag: fd.get('roleTag'),
+      platform: fd.get('platform'),
+      account: fd.get('account'),
+      url: fd.get('url'),
+      highlight: fd.get('highlight'),
+      clipTips: fd.get('clipTips'),
+      tags: fd.get('tags'),
+    };
+    const res = await apiPost('/api/archive/item', payload);
+    APP_STATE = res.state;
+    e.target.reset();
+    document.getElementById('modal-add-archive').classList.add('hidden');
+    renderArchive();
+    showToast('新物料已归档到百宝箱！');
+  });
+}
+
+// ==================== Bootstrap ====================
+async function init() {
+  renderThemeSwatches();
+  const savedTheme = localStorage.getItem('fx_theme') || 'sky';
+  const savedHex = localStorage.getItem('fx_custom_hex') || '#eef6ff';
+  applyTheme(savedTheme, savedHex);
+  applyFontScale(localStorage.getItem('fx_font_scale') || 1);
+
+  initDynamicIsland({
+    onQuickTheme: (themeId, ev) => {
+      radialThemeTransition(ev, () => applyTheme(themeId));
+    },
+  });
+  initEasterEggs();
+  bindEvents();
+  updateClockAndCountdowns();
+  setInterval(updateClockAndCountdowns, 1000);
+
+  try {
+    const res = await fetch('/api/bootstrap');
+    if (!res.ok) throw new Error('fallback to static');
+    APP_STATE = await res.json();
+    THEME_PACKS = APP_STATE.themePacks || [];
+  } catch {
+    IS_STATIC_MODE = true;
+    const [stateRes, packsRes] = await Promise.all([
+      fetch(`./state.json?t=${Date.now()}`),
+      fetch(`./theme-packs.json?t=${Date.now()}`),
+    ]);
+    APP_STATE = hydrateClientDynamicState(mergeStaticOverlay(await stateRes.json()));
+    const basePacks = await packsRes.json();
+    const customPacks = JSON.parse(localStorage.getItem(STATIC_PACKS_KEY) || '[]');
+    THEME_PACKS = [...basePacks, ...customPacks];
+  }
+  selectedDigestDate = APP_STATE.digests?.[0]?.date || getBeijingNow().date;
+
+  const savedPackId = localStorage.getItem('fx_pack_id') || THEME_PACKS[0]?.id;
+  if (savedPackId) {
+    applyThemePack(savedPackId, { switchColor: false });
+  } else {
+    renderLivingBackground('liaozhai');
+  }
+  renderAll();
+
+  const alignNav = () => {
+    const activeTab = document.querySelector('.nav-tab.active');
+    if (activeTab) updateLiquidNav(activeTab, true);
+  };
+  requestAnimationFrame(alignNav);
+  if (document.fonts?.ready) document.fonts.ready.then(alignNav);
+}
+
+init().catch((err) => {
+  console.error(err);
+  showToast('初始化失败，请检查本地服务是否已启动');
+});

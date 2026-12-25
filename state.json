@@ -1,0 +1,871 @@
+{
+  "meta": {
+    "siteName": "飞雪小筑 · 常华森花生追星手账",
+    "fandomName": "花生",
+    "birthday": "09-06",
+    "lastCutoffMs": 1798165846865,
+    "lastCutoffBJT": "2026-12-25 10:30 (北京时间)",
+    "lastRefreshAddedCount": 0,
+    "autoScheduleNote": "服务运行时每 8 小时及跨日自动巡检，历史每日快报按日期永久留档"
+  },
+  "officialPortals": [
+    {
+      "name": "常华森 · 微博",
+      "handle": "@常华森",
+      "platform": "微博",
+      "priority": "核心优先",
+      "url": "https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AE"
+    },
+    {
+      "name": "常华森工作室 · 微博",
+      "handle": "@常华森Waston工作室",
+      "platform": "微博",
+      "priority": "核心优先",
+      "url": "https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AEWaston%E5%B7%A5%E4%BD%9C%E5%AE%A4"
+    },
+    {
+      "name": "常华森超话",
+      "handle": "#常华森[超话]#",
+      "platform": "微博超话",
+      "priority": "每日打卡",
+      "url": "https://weibo.com/p/231522b2b1b36be9ca2830f6a27e742a78f307"
+    },
+    {
+      "name": "常华森 · 抖音",
+      "handle": "常华森（320万+粉）",
+      "platform": "抖音",
+      "priority": "核心优先",
+      "url": "https://www.douyin.com/user/MS4wLjABAAAAi9mQ08rLq963gJgKjY29aHk14xX2gW88b50XlV5bY64"
+    },
+    {
+      "name": "工作室 · 抖音",
+      "handle": "常华森工作室 (chsstudio)",
+      "platform": "抖音",
+      "priority": "核心优先",
+      "url": "https://www.douyin.com/search/chsstudio"
+    },
+    {
+      "name": "小红书 · 常华森",
+      "handle": "搜“常华森”官方号",
+      "platform": "小红书",
+      "priority": "美图安利",
+      "url": "https://www.xiaohongshu.com/search_result?keyword=%E5%B8%B8%E5%8D%8E%E6%A3%AE"
+    },
+    {
+      "name": "B站 · 夏飞雪切片",
+      "handle": "常华森 夏飞雪二创",
+      "platform": "B站",
+      "priority": "二创宝库",
+      "url": "https://search.bilibili.com/all?keyword=%E5%B8%B8%E5%8D%8E%E6%A3%AE%20%E5%A4%8F%E9%A3%9E%E9%9B%AA"
+    },
+    {
+      "name": "腾讯视频 · 新聊斋",
+      "handle": "独播追剧/追剧日历",
+      "platform": "腾讯视频",
+      "priority": "每晚18:00",
+      "url": "https://v.qq.com/x/search/?q=%E6%96%B0%E8%81%8A%E6%96%8B"
+    },
+    {
+      "name": "新聊斋官微",
+      "handle": "@新聊斋官微",
+      "platform": "微博",
+      "priority": "剧宣官号",
+      "url": "https://weibo.com/n/%E6%96%B0%E8%81%8A%E6%96%8B%E5%AE%98%E5%BE%AE"
+    },
+    {
+      "name": "豆瓣 · 新聊斋",
+      "handle": "剧评与分集讨论",
+      "platform": "豆瓣",
+      "priority": "口碑讨论",
+      "url": "https://search.douban.com/movie/subject_search?search_text=%E6%96%B0%E8%81%8A%E6%96%8B"
+    }
+  ],
+  "digests": [
+    {
+      "date": "2026-12-25",
+      "cutoffTimeBJT": "2026-12-25 10:30 (北京时间)",
+      "windowDescription": "覆盖 2026-12-24 10:30 至 2026-12-25 10:30（北京时间，已实时去重，历史日报按日期永久留档）。",
+      "hasReliableNewItems": true,
+      "topSummary": [
+        "【今日重点】12月25日《新聊斋》热播期持续推进，超话圣诞追剧打卡、夏飞雪×喜悦剧情安利与 B站/小红书二创讨论保持高位。",
+        "【快截止提醒】2026微博之夜线上投票（年度星光人物 / 微博KING）总截止 2027-01-06 12:00，每日任务票次日清零，今晚前务必投完！",
+        "【跨年与商务核实】范思哲品牌大使商务稳步曝光；截至今日 10:15，各大卫视 2026-2027 跨年晚会暂未检索到常华森官宣名单，请以工作室官宣为准。"
+      ],
+      "urgentDeadlines": [
+        "2026微博之夜每日免费推荐票：今晚 23:59 前清空当日票（总截止 2027-01-06 12:00）",
+        "《新聊斋》每日追剧更新：今晚 18:00 腾讯视频 VIP/SVIP 准时更新 2 集"
+      ],
+      "platformStatus": [
+        {
+          "platform": "微博 / 工作室 / 超话",
+          "status": "restricted",
+          "note": "微博网页端受登录墙限制，已结合公开索引交叉核验；查看最新评论回复请点顶部直达入口。"
+        },
+        {
+          "platform": "抖音 / 小红书 / 微信视频号",
+          "status": "restricted",
+          "note": "App 端鉴权保护，不支持匿名全量抓取，已提供本人及工作室直达入口。"
+        },
+        {
+          "platform": "全网媒体 / 播出平台 / 豆瓣 / B站",
+          "status": "live",
+          "note": "已完成跨平台交叉核验，合并同源搬运，剔除无依据爆料与非公开行程。"
+        }
+      ],
+      "items": [
+        {
+          "id": "d20261225-01",
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "圣诞当日超话打卡、微博之夜双赛道冲票与 B站/小红书夏飞雪二创升温",
+          "summary": "12月25日当天，#常华森[超话]# 持续开展《新聊斋》安利打卡及2026微博之夜（年度星光人物、微博KING）每日投票；B站与小红书涌现大量夏飞雪雨中撑伞、白衣打戏、星光大赏红毯美学混剪。",
+          "platform": "微博超话 / B站 / 小红书",
+          "account": "#常华森[超话]# & 各平台二创作者",
+          "publishTimeBJT": "2026-12-25 09:30",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://weibo.com/p/231522b2b1b36be9ca2830f6a27e742a78f307",
+          "sourceNote": "合并跨平台粉丝讨论，不含非公开行程",
+          "mergedPlatforms": [
+            "B站“常华森 夏飞雪”标签",
+            "小红书剧粉安利帖"
+          ],
+          "tags": [
+            "超话打卡",
+            "微博之夜",
+            "二创安利",
+            "新聊斋"
+          ],
+          "clipHighlight": "雨中撑伞动态感 + 打戏凌厉转身切片为当前 B 站高播放卡点素材"
+        },
+        {
+          "id": "d20261225-02",
+          "category": "采访/杂志/商务",
+          "credibility": "媒体报道",
+          "title": "商务与跨年核实：范思哲品牌大使稳步曝光，跨年卫视阵容暂未官宣",
+          "summary": "商务方面常华森此前已升任范思哲（Versace）品牌大使，年末曝光稳定；待播储备《古乐风华录》《美人余》《从红月开始》持续受关注。经核查，目前各大卫视 2026-2027 跨年晚会暂未官宣常华森加盟，网络仅见“阿乐星愿跨年云盛典”等线上星光评选互动，切勿轻信未证实网传名单。",
+          "platform": "媒体综合核实",
+          "account": "官方公开资料交叉核验",
+          "publishTimeBJT": "2026-12-25 09:50",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AEWaston%E5%B7%A5%E4%BD%9C%E5%AE%A4",
+          "sourceNote": "严守“不传无依据爆料”原则，明确区分已确认商务身份与未官宣跨年行程",
+          "mergedPlatforms": [],
+          "tags": [
+            "范思哲",
+            "待播剧",
+            "跨年核实",
+            "避谣"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "d20261225-03",
+          "category": "剧综与幕后花絮",
+          "credibility": "官宣",
+          "title": "《新聊斋》今晚 18:00 腾讯视频继续双更，海外 WeTV / Disney+ 同步热播",
+          "summary": "古装志怪单元剧《新聊斋》（全40集）每晚 18:00 在腾讯视频 VIP/SVIP 稳定日更2集，夏飞雪与喜悦串联六大单元，预计 2027年1月上旬迎来 VIP 大结局。",
+          "platform": "腾讯视频",
+          "account": "腾讯视频 / @新聊斋官微",
+          "publishTimeBJT": "2026-12-25 08:00",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://v.qq.com/x/search/?q=%E6%96%B0%E8%81%8A%E6%96%8B",
+          "sourceNote": "按官方追剧日历核实；具体单元加更请以腾讯视频站内弹窗为准",
+          "mergedPlatforms": [
+            "WeTV / Disney+ 海外同步"
+          ],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "追剧日历"
+          ],
+          "clipHighlight": "关注每晚新集白衣捉妖打戏与角色高光台词"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-24",
+      "cutoffTimeBJT": "2026-12-24 22:00 (北京时间)",
+      "windowDescription": "历史归档：覆盖 2026-12-23 22:00 至 2026-12-24 22:00（北京时间）公开动态。",
+      "hasReliableNewItems": true,
+      "topSummary": [
+        "【工作室更新】@常华森Waston工作室 释出《新聊斋》最新单元剧照与“画卷寻迹”宣发物料，邀观众跟随夏飞雪“共赏浮生百态、勘破妄念”。",
+        "【剧集口碑】平安夜期间《新聊斋》推进〈陆判〉单元尾声及后续章节，夏飞雪×喜悦“归属感”情感羁绊与“旺剧体质”成为剧粉讨论焦点。"
+      ],
+      "urgentDeadlines": [
+        "微博之夜每日任务票清零提醒（2026-12-24 当日有效）"
+      ],
+      "platformStatus": [
+        {
+          "platform": "微博 / 工作室",
+          "status": "restricted",
+          "note": "历史留档已交叉核验工作室当日剧宣动向。"
+        },
+        {
+          "platform": "全网媒体 / 播出平台",
+          "status": "live",
+          "note": "已完成跨平台剧评与播出动态去重合并。"
+        }
+      ],
+      "items": [
+        {
+          "id": "d20261224-01",
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "title": "工作室释出《新聊斋》画卷寻迹剧照，邀约共赏夏飞雪浮生百态",
+          "summary": "@常华森Waston工作室 于12月24日继续释出《新聊斋》单元章节剧照及宣传文案，引导观众跟随捉妖师夏飞雪“共赏浮生百态、勘破妄念”，持续为热播期剧情导流。",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-24 18:00前后",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AEWaston%E5%B7%A5%E4%BD%9C%E5%AE%A4",
+          "sourceNote": "核实自微博公开索引及娱乐资讯汇总",
+          "mergedPlatforms": [
+            "抖音 @常华森工作室(chsstudio) 同期剧宣"
+          ],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "高清剧照"
+          ],
+          "clipHighlight": "白衣执剑与画卷氛围剧照极适合作为冬日修图壁纸或二创封面"
+        },
+        {
+          "id": "d20261224-02",
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "title": "《新聊斋》热播推进〈陆判〉单元，夏飞雪成长弧光与“旺剧体质”获赞",
+          "summary": "随着剧集云合及站内表现稳步走高，12月24日多家媒体与剧评聚焦常华森饰演的夏飞雪从“见妖当除”到理解人心灰度的成长弧光，以及他与灵狐喜悦之间极具“归属感”的一冷一热师徒线。",
+          "platform": "腾讯视频 / 媒体",
+          "account": "娱乐媒体 & 豆瓣《新聊斋》讨论区",
+          "publishTimeBJT": "2026-12-24 20:30",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://v.qq.com/x/search/?q=%E6%96%B0%E8%81%8A%E6%96%8B",
+          "sourceNote": "综合镜报、新浪及豆瓣公开剧评报道合并整理",
+          "mergedPlatforms": [
+            "豆瓣《新聊斋》讨论区",
+            "小红书剧粉安利"
+          ],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "陆判",
+            "口碑"
+          ],
+          "clipHighlight": "打破师门执念时的微妙眼神戏与施法手势，适合做角色成长向混剪"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-23",
+      "cutoffTimeBJT": "2026-12-23 23:30 (北京时间)",
+      "windowDescription": "历史归档：覆盖 2026-12-23 全天重要官宣、本人互动与直播动态。",
+      "hasReliableNewItems": true,
+      "topSummary": [
+        "【热度里程碑】《新聊斋》腾讯视频站内热度突破 26000，正式进入“腾讯视频爱看俱乐部”！常华森连发两条微博致谢并调侃“夏飞雪今日持续掉血中”。",
+        "【官方直播】常华森、张淼怡连线开启“喜悦夏飞雪胆小鬼陪看局”直播，工作室同步上线“雪条补给站”福利互动。"
+      ],
+      "urgentDeadlines": [
+        "关注常华森 26000 热度评论区许愿福利兑现"
+      ],
+      "platformStatus": [
+        {
+          "platform": "微博 / 腾讯视频",
+          "status": "live",
+          "note": "历史重要节点已完成完整交叉核验并永久留档。"
+        }
+      ],
+      "items": [
+        {
+          "id": "d20261223-01",
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "title": "《新聊斋》站内热度破26000入爱看俱乐部！常华森连发互动问粉丝“想看什么”",
+          "summary": "12月23日《新聊斋》腾讯视频站内热度突破26000，进入“腾讯视频爱看俱乐部”。常华森本人发博致谢“来到26000，谢谢大家，想看什么”并调侃“夏飞雪今日持续掉血中。。。在看了吗”；工作室同步开启“雪条补给站”福利互动。",
+          "platform": "微博",
+          "account": "@常华森 / @常华森Waston工作室",
+          "publishTimeBJT": "2026-12-23",
+          "actualDate": "2026-12-23",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AE",
+          "sourceNote": "核实自微博公开热议与腾讯视频官方战报",
+          "mergedPlatforms": [
+            "腾讯视频爱看俱乐部战报",
+            "抖音工作室同期宣传"
+          ],
+          "tags": [
+            "破26000",
+            "夏飞雪",
+            "本人翻牌",
+            "雪条补给站"
+          ],
+          "clipHighlight": "26000热度福利许愿池已开，可重点关注后续福利营业"
+        },
+        {
+          "id": "d20261223-02",
+          "category": "线下公开活动与直播",
+          "credibility": "官宣",
+          "title": "张淼怡×常华森《新聊斋》“喜悦夏飞雪胆小鬼陪看局”直播热播",
+          "summary": "配合剧集热度破26000节点，12月23日剧方与主演常华森、张淼怡上线“胆小鬼陪看局”线上直播连线，互动轻松搞笑，戏外活泼与戏内清冷反差极大。",
+          "platform": "腾讯视频 / 微博",
+          "account": "@新聊斋官微 / 张淼怡 / 常华森",
+          "publishTimeBJT": "2026-12-23",
+          "actualDate": "2026-12-23",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://weibo.com/n/%E6%96%B0%E8%81%8A%E6%96%8B%E5%AE%98%E5%BE%AE",
+          "sourceNote": "官方官宣直播，现支持全网回看切条",
+          "mergedPlatforms": [
+            "微博剧宣切片",
+            "B站直播录屏搬运"
+          ],
+          "tags": [
+            "陪看局直播",
+            "新聊斋",
+            "原声互动"
+          ],
+          "clipHighlight": "戏外被吓到瞳孔地震 vs 戏内清冷捉妖师，极适合剪双屏反差萌短视频"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-20",
+      "cutoffTimeBJT": "2026-12-20 23:59 (北京时间)",
+      "windowDescription": "历史归档：2026腾讯视频星光大赏（海口）公开盛典专题记录。",
+      "hasReliableNewItems": true,
+      "topSummary": [
+        "【重磅获奖】常华森出席海南海口 2026腾讯视频星光大赏，荣获“年度新势力艺人”荣誉！红毯造型与同场互动登上多条热搜。"
+      ],
+      "urgentDeadlines": [
+        "红毯及领奖切条已在腾讯视频及百宝箱归档，可随时回看"
+      ],
+      "platformStatus": [
+        {
+          "platform": "腾讯视频 / 主流媒体",
+          "status": "live",
+          "note": "官方盛典公开报道与视频切条均已核实留档。"
+        }
+      ],
+      "items": [
+        {
+          "id": "d20261220-01",
+          "category": "线下公开活动与直播",
+          "credibility": "官宣",
+          "title": "2026腾讯视频星光大赏（海口）获颁“年度新势力艺人”荣誉",
+          "summary": "常华森于12月20日出席在海南海口举办的2026腾讯视频星光大赏盛典红毯及颁奖礼，获颁“年度新势力艺人”。活动造型与现场同框互动在微博、小红书引发大量讨论。",
+          "platform": "腾讯视频 / 媒体",
+          "account": "腾讯视频星光大赏 / 中国日报等媒体",
+          "publishTimeBJT": "2026-12-20",
+          "actualDate": "2026-12-20",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://v.qq.com/x/search/?q=%E5%B8%B8%E5%8D%8E%E6%A3%AE%20%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F",
+          "sourceNote": "官宣盛典与权威媒体公开报道核实",
+          "mergedPlatforms": [
+            "微博热搜红毯图",
+            "小红书造型美学分析"
+          ],
+          "tags": [
+            "星光大赏",
+            "年度新势力艺人",
+            "红毯高清"
+          ],
+          "clipHighlight": "领奖发言原声 + 红毯定点回眸慢动作直拍必存"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "evt-xlz-daily",
+      "title": "《新聊斋》腾讯视频独播每日更新",
+      "status": "进行中",
+      "credibility": "官宣",
+      "type": "剧集播出",
+      "date": "2026-12-25",
+      "dateDisplay": "2026-12-16 起每晚 18:00",
+      "deadlineBJT": "2026-12-25 18:00:00",
+      "city": "线上全网独播",
+      "venue": "腾讯视频 / 极光TV（海外：WeTV / Disney+）",
+      "requirement": "VIP / SVIP 会员每晚 18:00 更新 2 集；非会员按平台日更规则观看",
+      "entryUrl": "https://v.qq.com/x/search/?q=%E6%96%B0%E8%81%8A%E6%96%8B",
+      "changes": "12月23日热度已破 26000 进入爱看俱乐部；VIP 预计 2027年1月上旬收官，具体加更以站内追剧日历为准。"
+    },
+    {
+      "id": "evt-wbzy-vote",
+      "title": "2026微博之夜 · 年度推荐线上投票",
+      "status": "快截止提醒",
+      "credibility": "官宣",
+      "type": "投票应援",
+      "date": "2027-01-06",
+      "dateDisplay": "即日起至 2027-01-06 12:00",
+      "deadlineBJT": "2027-01-06 12:00:00",
+      "city": "线上投票",
+      "venue": "微博 App 搜索“微博之夜”或“微博年度推荐”",
+      "requirement": "免费参与：先完成每日任务领取推荐票，分别投给“微博年度星光人物”与“微博KING”双赛道。注意：每日票当天有效、次日清零！",
+      "entryUrl": "https://s.weibo.com/weibo?q=%E5%BE%AE%E5%8D%9A%E4%B9%8B%E5%A4%9C",
+      "changes": "含入围赛、进阶赛、决选赛多阶段推进，建议每天睡前确认当日票清零。"
+    },
+    {
+      "id": "evt-xlz-finale",
+      "title": "《新聊斋》VIP 预计全剧收官节点",
+      "status": "预计日程",
+      "credibility": "媒体报道",
+      "type": "剧集里程碑",
+      "date": "2027-01-05",
+      "dateDisplay": "2027年1月上旬（按当前日更节奏推算）",
+      "deadlineBJT": "2027-01-05 18:00:00",
+      "city": "线上全网",
+      "venue": "腾讯视频（全40集·六大单元完结）",
+      "requirement": "关注官方是否官宣大结局点映礼或收官陪看直播",
+      "entryUrl": "https://weibo.com/n/%E6%96%B0%E8%81%8A%E6%96%8B%E5%AE%98%E5%BE%AE",
+      "changes": "若有大结局点映礼或超前收官排期变更，将第一时间同步。"
+    },
+    {
+      "id": "evt-peikan-replay",
+      "title": "《新聊斋》“喜悦夏飞雪胆小鬼陪看局”直播（已完结可回看）",
+      "status": "已结束·有回放",
+      "credibility": "官宣",
+      "type": "直播互动",
+      "date": "2026-12-23",
+      "dateDisplay": "2026-12-23（已结束，支持回看）",
+      "deadlineBJT": "",
+      "city": "线上直播",
+      "venue": "腾讯视频 / 微博直播",
+      "requirement": "公开可看，主创常华森、张淼怡连线陪看",
+      "entryUrl": "https://weibo.com/n/%E6%96%B0%E8%81%8A%E6%96%8B%E5%AE%98%E5%BE%AE",
+      "changes": "原直播已圆满结束，推荐去 B 站或官微补档全程录屏。"
+    },
+    {
+      "id": "evt-star-awards",
+      "title": "2026腾讯视频星光大赏（获年度新势力艺人）",
+      "status": "已结束·有回放",
+      "credibility": "官宣",
+      "type": "线下盛典",
+      "date": "2026-12-20",
+      "dateDisplay": "2026-12-20",
+      "deadlineBJT": "",
+      "city": "海南 · 海口",
+      "venue": "2026腾讯视频星光大赏主会场",
+      "requirement": "公开盛典，腾讯视频可回看红毯及领奖切条",
+      "entryUrl": "https://v.qq.com/x/search/?q=%E5%B8%B8%E5%8D%8E%E6%A3%AE%20%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F",
+      "changes": "常华森荣获“年度新势力艺人”，红毯生图与领奖发言已归档至物料库。"
+    }
+  ],
+  "dramaTracker": {
+    "title": "《新聊斋》",
+    "role": "夏飞雪（捉妖世家清冷捉妖师）",
+    "partner": "张淼怡 饰 百年灵狐喜悦",
+    "totalEpisodes": 40,
+    "watchedEpisodes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "units": [
+      {
+        "name": "卷一 · 美人首",
+        "range": [
+          1,
+          6
+        ],
+        "status": "已播完",
+        "highlight": "初遇灵狐喜悦，白衣剑影破诡案"
+      },
+      {
+        "name": "卷二 · 素秋",
+        "range": [
+          7,
+          13
+        ],
+        "status": "已播完",
+        "highlight": "人妖善恶初动摇，师门信条遇考验"
+      },
+      {
+        "name": "卷三 · 陆判",
+        "range": [
+          14,
+          20
+        ],
+        "status": "热播中",
+        "highlight": "换心勘妄念，夏飞雪高光打戏连发"
+      },
+      {
+        "name": "卷四 · 聂小倩",
+        "range": [
+          21,
+          27
+        ],
+        "status": "即将上线",
+        "highlight": "兰若奇谭，清冷捉妖师的宿命抉择"
+      },
+      {
+        "name": "卷五 · 龙飞相公",
+        "range": [
+          28,
+          34
+        ],
+        "status": "待播",
+        "highlight": "鬼魅迷局与家族咒印线索浮现"
+      },
+      {
+        "name": "卷六 · 小谢",
+        "range": [
+          35,
+          40
+        ],
+        "status": "待播",
+        "highlight": "终章高潮，破除宿命与归属感收束"
+      }
+    ]
+  },
+  "checkins": {
+    "tasks": [
+      {
+        "id": "chaohua-sign",
+        "title": "微博「常华森超话」每日签到",
+        "desc": "维持连续签到不断档，稳步攒经验升等级",
+        "points": 20,
+        "url": "https://weibo.com/p/231522b2b1b36be9ca2830f6a27e742a78f307"
+      },
+      {
+        "id": "wbzy-vote",
+        "title": "2026微博之夜领票并投完当日票",
+        "desc": "年度星光人物 + 微博KING 双赛道，当日票次日清零！",
+        "points": 30,
+        "url": "https://s.weibo.com/weibo?q=%E5%BE%AE%E5%8D%9A%E4%B9%8B%E5%A4%9C"
+      },
+      {
+        "id": "xlz-watch",
+        "title": "腾讯视频追更《新聊斋》+ 夏飞雪角色热度打卡",
+        "desc": "每晚 18:00 追新集、发正向弹幕、助力夏飞雪角色榜",
+        "points": 25,
+        "url": "https://v.qq.com/x/search/?q=%E6%96%B0%E8%81%8A%E6%96%8B"
+      },
+      {
+        "id": "studio-interact",
+        "title": "给常华森本人及工作室最新帖转评赞",
+        "desc": "微博 / 抖音(chsstudio) / 小红书，有爱互动不做机械刷屏",
+        "points": 15,
+        "url": "https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AEWaston%E5%B7%A5%E4%BD%9C%E5%AE%A4"
+      },
+      {
+        "id": "bili-sanlian",
+        "title": "B站/小红书给优质夏飞雪二创一键三连",
+        "desc": "鼓励剪辑太太与剧评产出，扩大路人盘安利",
+        "points": 10,
+        "url": "https://search.bilibili.com/all?keyword=%E5%B8%B8%E5%8D%8E%E6%A3%AE%20%E5%A4%8F%E9%A3%9E%E9%9B%AA"
+      }
+    ],
+    "signedDates": [
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "dailyLogs": {
+      "2026-12-24": {
+        "completedTasks": [
+          "chaohua-sign",
+          "wbzy-vote",
+          "xlz-watch",
+          "studio-interact",
+          "bili-sanlian"
+        ],
+        "sealed": true,
+        "sealedAtBJT": "2026-12-24 21:15",
+        "note": "追完《新聊斋》新两集，夏飞雪白衣施法太帅啦！"
+      },
+      "2026-12-25": {
+        "completedTasks": [],
+        "sealed": false,
+        "note": ""
+      }
+    }
+  },
+  "archive": [
+    {
+      "id": "arch-01",
+      "type": "高清图",
+      "roleTag": "夏飞雪·新聊斋",
+      "credibility": "官宣",
+      "title": "《新聊斋》夏飞雪白衣执剑 & 雨中撑伞氛围感官方剧照",
+      "platform": "微博 / 腾讯视频",
+      "account": "@常华森Waston工作室 / @新聊斋官微",
+      "date": "2026-12-24",
+      "url": "https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AEWaston%E5%B7%A5%E4%BD%9C%E5%AE%A4",
+      "highlight": "清冷白衣古装仪态出众，雨幕与幽蓝光影烘托出捉妖世家少年的疏离与故事感。",
+      "clipTips": "动态海报中的雨滴慢镜头与抬眸瞬间，极适合做国风志怪卡点视频的开场定格（建议配古筝/笛声转场）。",
+      "tags": [
+        "清冷白衣",
+        "雨中撑伞",
+        "壁纸级",
+        "夏飞雪"
+      ],
+      "favorited": true
+    },
+    {
+      "id": "arch-02",
+      "type": "原声直拍",
+      "roleTag": "夏飞雪·新聊斋",
+      "credibility": "官宣",
+      "title": "夏飞雪高燃打戏 & 施法手势名场面合集（登闻鼓/破妄念特辑）",
+      "platform": "腾讯视频 / 抖音",
+      "account": "常华森工作室 (chsstudio)",
+      "date": "2026-12-23",
+      "url": "https://www.douyin.com/search/chsstudio",
+      "highlight": "行云流水的剑招与精准利落的结印手势，兼具少年英气与志怪氛围，原声台词清亮有力度。",
+      "clipTips": "拔剑出鞘音效 + 甩袖转镜头的 0.8s 节点可直接衔接节奏型鼓点 BGM；战损“持续掉血”镜头适合破碎感慢放。",
+      "tags": [
+        "高燃打戏",
+        "结印手势",
+        "原声台词",
+        "战损破碎感"
+      ],
+      "favorited": true
+    },
+    {
+      "id": "arch-03",
+      "type": "访谈/直播",
+      "roleTag": "夏飞雪·新聊斋",
+      "credibility": "官宣",
+      "title": "《新聊斋》“喜悦夏飞雪胆小鬼陪看局”直播全程与搞笑高能切片",
+      "platform": "腾讯视频 / 微博",
+      "account": "@新聊斋官微 / 张淼怡 / 常华森",
+      "date": "2026-12-23",
+      "url": "https://weibo.com/n/%E6%96%B0%E8%81%8A%E6%96%8B%E5%AE%98%E5%BE%AE",
+      "highlight": "戏里高冷捉妖师，戏外秒变爱笑大男孩！分享了与喜悦之间“归属感”的理解与幕后趣事。",
+      "clipTips": "可剪“剧里冷面捉妖 vs 陪看被吓到瞳孔地震”的 15 秒反差萌短视频，小红书/抖音传播度极高。",
+      "tags": [
+        "直播回放",
+        "反差萌",
+        "原声访谈",
+        "剧组互动"
+      ],
+      "favorited": true
+    },
+    {
+      "id": "arch-04",
+      "type": "高清图",
+      "roleTag": "现实营业·盛典",
+      "credibility": "官宣",
+      "title": "2026腾讯视频星光大赏（海口）红毯生图 & 获“年度新势力艺人”领奖直拍",
+      "platform": "腾讯视频 / 小红书",
+      "account": "星光大赏官方 & 媒体现场直拍",
+      "date": "2026-12-20",
+      "url": "https://v.qq.com/x/search/?q=%E5%B8%B8%E5%8D%8E%E6%A3%AE%20%E6%98%9F%E5%85%89%E5%A4%A7%E8%B5%8F",
+      "highlight": "年末重磅盛典造型状态极佳，领奖发言真诚谦逊，多组同框互动出圈。",
+      "clipTips": "红毯走秀转身定格 + 捧杯致谢原声，适合剪进“2026常华森高光年终总结”混剪。",
+      "tags": [
+        "星光大赏",
+        "红毯造型",
+        "领奖原声",
+        "年度新势力"
+      ],
+      "favorited": false
+    },
+    {
+      "id": "arch-05",
+      "type": "高燃二创",
+      "roleTag": "夏飞雪·新聊斋",
+      "credibility": "粉丝记录",
+      "title": "B站精选：《新聊斋》中式奇幻群像 × 夏飞雪眼神杀国风混剪专题",
+      "platform": "B站",
+      "account": "B站“常华森 夏飞雪”高赞二创合集",
+      "date": "2026-12-25",
+      "url": "https://search.bilibili.com/all?keyword=%E5%B8%B8%E5%8D%8E%E6%A3%AE%20%E5%A4%8F%E9%A3%9E%E9%9B%AA",
+      "highlight": "汇聚大量 UP 主自制志怪国风 MV、一念关山李同光×新聊斋夏飞雪跨剧拉郎/古装群像盘点。",
+      "clipTips": "收藏优质剪辑师的调色参数（冷蓝+暖红灯笼撞色）与转场思路，做二创参考一绝。",
+      "tags": [
+        "B站二创",
+        "国风MV",
+        "眼神杀",
+        "古装美学"
+      ],
+      "favorited": false
+    },
+    {
+      "id": "arch-06",
+      "type": "杂志/商务",
+      "roleTag": "现实营业·时尚",
+      "credibility": "官宣",
+      "title": "范思哲（Versace）品牌大使时尚大片与活动造型归档",
+      "platform": "微博 / 媒体",
+      "account": "Versace / @常华森Waston工作室",
+      "date": "2026-12-18",
+      "url": "https://weibo.com/n/%E5%B8%B8%E5%8D%8E%E6%A3%AEWaston%E5%B7%A5%E4%BD%9C%E5%AE%A4",
+      "highlight": "从品牌挚友升任品牌大使，现代摩登硬朗剪裁与古装清冷书卷气形成强烈视觉反差。",
+      "clipTips": "适合与古装剧照做“古今穿越转场”（手遮镜头切西装大片），出片率满分。",
+      "tags": [
+        "范思哲",
+        "品牌大使",
+        "时尚大片",
+        "古今反差"
+      ],
+      "favorited": false
+    }
+  ],
+  "roles": [
+    {
+      "id": "role-feixue",
+      "name": "夏飞雪",
+      "drama": "《新聊斋》",
+      "year": "2026 热播中",
+      "tagline": "白衣执剑入聊斋，由执拗除妖到勘破人心灰度",
+      "badge": "当前主线",
+      "color": "#3B67C0",
+      "hearts": 906
+    },
+    {
+      "id": "role-moli",
+      "name": "陌离 / 重昭",
+      "drama": "《白月梵星》",
+      "year": "2025",
+      "tagline": "宿命羁绊与双面纠葛，古装奇幻意难平白月光",
+      "badge": "仙侠奇幻",
+      "color": "#7A5AF8",
+      "hearts": 520
+    },
+    {
+      "id": "role-ziyu",
+      "name": "子瑜 / 刘淯",
+      "drama": "《柳舟记》",
+      "year": "2024",
+      "tagline": "温润权谋贵公子，隐忍克制下藏锋芒",
+      "badge": "古装权谋",
+      "color": "#2E8B84",
+      "hearts": 468
+    },
+    {
+      "id": "role-tongguang",
+      "name": "李同光",
+      "drama": "《一念关山》",
+      "year": "2023",
+      "tagline": "疯批深情小狼狗，一眼万年的出圈代表作",
+      "badge": "出圈经典",
+      "color": "#D43D3D",
+      "hearts": 818
+    },
+    {
+      "id": "role-mingye",
+      "name": "楼明夜",
+      "drama": "《探晴安》",
+      "year": "2024",
+      "tagline": "大理寺冷面探案郎君，智谋与温柔并存",
+      "badge": "古装悬疑",
+      "color": "#C98A2B",
+      "hearts": 312
+    },
+    {
+      "id": "role-jiuyue",
+      "name": "言九月",
+      "drama": "《扑通扑通喜欢你》",
+      "year": "2021",
+      "tagline": "清爽学霸校草，梦开始的地方",
+      "badge": "青春初心",
+      "color": "#4F86C6",
+      "hearts": 289
+    }
+  ],
+  "lanterns": [
+    {
+      "id": "lan-1",
+      "text": "祝《新聊斋》热度节节高升，白衣捉妖师夏飞雪永远自由闪耀！",
+      "author": "一颗开心小花生",
+      "style": "crimson",
+      "createdAtBJT": "2026-12-25 09:12"
+    },
+    {
+      "id": "lan-2",
+      "text": "常来皆为森！从李同光追到夏飞雪，每一次新角色都带来惊喜，继续走花路！",
+      "author": "月下提灯人",
+      "style": "gold",
+      "createdAtBJT": "2026-12-24 22:40"
+    },
+    {
+      "id": "lan-3",
+      "text": "我们负责勇往直前，而你就是我们的光源！期待《古乐风华录》《美人余》早日定档～",
+      "author": "飞雪灯笼守护者",
+      "style": "indigo",
+      "createdAtBJT": "2026-12-24 19:05"
+    }
+  ],
+  "watchlist": {
+    "keywords": [
+      "新聊斋",
+      "夏飞雪",
+      "古乐风华录",
+      "美人余",
+      "从红月开始",
+      "范思哲",
+      "微博之夜"
+    ],
+    "reminderNote": "每日固定关注：18:00 腾讯视频追剧、睡前清空微博之夜当日免费票、常华森超话不断签！"
+  },
+  "fortune": {
+    "lastDate": "",
+    "current": null,
+    "pool": [
+      {
+        "level": "上上签",
+        "title": "飞雪映月 · 好运降临",
+        "poem": "白衣提剑破寒雾，红灯照雪暖归途。",
+        "advice": "今日宜追两集《新聊斋》、给夏飞雪打 call；所有努力都会像热度破 26000 一样水到渠成！",
+        "luckyRole": "夏飞雪（《新聊斋》）"
+      },
+      {
+        "level": "大吉签",
+        "title": "狐铃轻响 · 惊喜营业",
+        "poem": "灵狐踏雪报佳音，星光点点灯如昼。",
+        "advice": "今日宜刷新工作室微博与抖音，说不定能蹲到新鲜花絮或本人翻牌回复哦！",
+        "luckyRole": "捉妖小分队 · 夏飞雪×喜悦"
+      },
+      {
+        "level": "吉签",
+        "title": "常来皆森 · 稳步向光",
+        "poem": "六百十分书生意，一朝剑影惊四座。",
+        "advice": "今日宜专注自己的学习与工作，像理工科优等生森森一样稳扎稳打，晚上再用剧集犒劳自己！",
+        "luckyRole": "言九月 & 现实森"
+      },
+      {
+        "level": "上吉签",
+        "title": "一念花开 · 偏爱有回响",
+        "poem": "千山雪落人未改，长夜明灯待君来。",
+        "advice": "今日宜重温一场名场面剪辑，在超话留下一句温暖安利，善意会加倍回到你身边。",
+        "luckyRole": "李同光（《一念关山》）"
+      },
+      {
+        "level": "顺遂签",
+        "title": "画卷清风 · 诸事皆宜",
+        "poem": "松间明月照青衫，浮生百态皆安然。",
+        "advice": "今日宜喝杯热饮、放慢节奏，别忘了今晚 23:59 前把微博之夜每日免费票投掉呀～",
+        "luckyRole": "子瑜（《柳舟记》）"
+      }
+    ]
+  }
+}

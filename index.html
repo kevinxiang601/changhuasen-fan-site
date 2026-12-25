@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="飞雪小筑 · 常华森花生专属追星站：《新聊斋》夏飞雪每日公开动态聚合、追剧日历、超话打卡与精选物料百宝箱。" />
+  <meta property="og:title" content="飞雪小筑 · 常华森新聊斋实时追星站" />
+  <meta property="og:description" content="每日北京时间同步常华森公开动态、追剧进度、活动日历与精选物料，支持剧集主题包一键切换与 DIY 背景配色。" />
+  <meta property="og:image" content="./feixue-avatar.jpg?v=2" />
+  <meta name="theme-color" content="#eef6ff" />
+  <title>飞雪小筑 · 常华森新聊斋实时追星站</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
+  <link rel="stylesheet" href="./styles.css?v=7" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+</head>
+<body class="theme-sky theme-light-mode">
+  <!-- SVG 液态融合滤镜（供主导航液态胶囊使用） -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <filter id="gooey-nav">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="
+          1 0 0 0 0
+          0 1 0 0 0
+          0 0 1 0 0
+          0 0 0 22 -9" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- 全屏粒子消散画布层 -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- 有生机的动态背景层（随剧集主题包切换漂浮元素与柔和流光云雾） -->
+  <div id="living-bg-layer" class="living-bg-layer" aria-hidden="true">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+    <div id="living-motifs" class="living-motifs"></div>
+  </div>
+
+  <!-- 🏝️ 飞雪灵动岛（动态岛变形 + 彩蛋收集进度 + 快捷换肤） -->
+  <div class="island-dock">
+    <div id="dynamic-island" class="dynamic-island glow-border-soft" role="region" aria-label="飞雪灵动岛">
+      <button id="island-pill-trigger" class="island-compact" title="点击展开飞雪灵动岛">
+        <span class="island-pulse"></span>
+        <span id="island-title" class="island-title">⚔️ 飞雪灵动岛</span>
+        <span class="island-sep">·</span>
+        <span id="island-countdown-mini" class="island-mini-cd">18:00追剧 --</span>
+        <span class="island-egg-pill">🥚 <span id="island-egg-count">0/12</span></span>
+      </button>
+
+      <!-- 通知变形条 -->
+      <div id="island-toast-msg" class="island-toast-msg">✨ 欢迎回到飞雪小筑</div>
+
+      <!-- 展开控制面板 -->
+      <div class="island-expanded-body">
+        <div class="island-exp-head">
+          <strong>🏮 捉妖司灵动控制舱</strong>
+          <span id="island-theme-feedback" class="island-inline-fb"></span>
+          <button id="island-close-btn" class="icon-close-sm" title="收起">✕</button>
+        </div>
+        <div class="island-quick-themes">
+          <span>径向一键换肤：</span>
+          <div class="island-theme-dots">
+            <button class="island-dot" data-island-theme="sky" style="background:#d6e9ff" title="晴空浅蓝"></button>
+            <button class="island-dot" data-island-theme="white" style="background:#ffffff" title="纯白清雪"></button>
+            <button class="island-dot" data-island-theme="pink" style="background:#ffd9e8" title="樱粉桃花"></button>
+            <button class="island-dot" data-island-theme="mint" style="background:#d5f2e3" title="青竹浅绿"></button>
+            <button class="island-dot" data-island-theme="paper" style="background:#f3e7d1" title="暖纸手账"></button>
+            <button class="island-dot" data-island-theme="night" style="background:#1d2846" title="暗夜星光"></button>
+          </div>
+        </div>
+        <div class="island-eggs-box">
+          <div class="island-eggs-title">🥚 奇遇录（随缘探索，不剧透）</div>
+          <div id="island-egg-list" class="island-egg-chips"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部导航 -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" title="常华森角色主题头像">
+          <img id="brand-avatar-img" src="./feixue-avatar.jpg?v=2" alt="Q版新聊斋黑衣夏飞雪头像" />
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1 id="brand-title-text" class="brand-title">飞雪小筑</h1>
+            <span id="brand-seal-text" class="brand-seal">常华森 · 花生专属</span>
+          </div>
+          <p id="brand-sub-text" class="brand-sub">《新聊斋》每日公开动态实时聚合 · 北京时间校准</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="bjt-clock" id="bjt-clock" title="当前北京时间">
+          <span class="clock-dot"></span>
+          <span id="clock-text">北京时间加载中...</span>
+        </div>
+
+        <div class="theme-picker-anchor">
+          <button class="btn btn-outline btn-sm jelly-btn" id="btn-pack-drawer" title="一键切换剧集主题包（支持后续新剧）">🎭 剧集主题包</button>
+          <div id="pack-popover" class="theme-popover hidden" role="dialog" aria-label="一键切换剧集主题包">
+            <div class="popover-head">
+              <strong>🎭 剧集主题包一键切换</strong>
+              <button class="icon-close-sm" id="btn-close-pack-popover">✕</button>
+            </div>
+            <div id="header-pack-list" class="pack-popover-list"></div>
+            <button class="btn btn-gold btn-sm" id="btn-open-new-pack-from-header" style="width:100%;margin-top:8px;">➕ 为未来新剧新建主题包</button>
+          </div>
+        </div>
+
+        <div class="theme-picker-anchor">
+          <button class="btn btn-outline btn-sm jelly-btn" id="btn-theme-drawer" title="DIY 背景颜色与字号">🎨 DIY 背景色</button>
+          <div id="theme-popover" class="theme-popover hidden" role="dialog" aria-label="DIY背景颜色与字号设置">
+            <div class="popover-head">
+              <strong>🎨 DIY 背景颜色与字号</strong>
+              <button class="icon-close-sm" id="btn-close-theme-popover">✕</button>
+            </div>
+            <div class="swatch-grid" id="header-swatch-grid"></div>
+            <div class="custom-color-row">
+              <label for="custom-bg-picker">自定义任意背景色：</label>
+              <div class="custom-color-controls">
+                <input type="color" id="custom-bg-picker" value="#eef6ff" title="自由选择背景色" />
+                <span id="custom-hex-label" class="hex-label">#EEF6FF</span>
+              </div>
+            </div>
+            <div class="font-size-row">
+              <span>正文字号：</span>
+              <div class="font-btns">
+                <button class="btn btn-outline btn-sm" data-font-scale="0.94">适中</button>
+                <button class="btn btn-outline btn-sm active" data-font-scale="1">大字</button>
+                <button class="btn btn-outline btn-sm" data-font-scale="1.08">超大</button>
+              </div>
+            </div>
+            <div class="font-size-row">
+              <span>背景动态生机元素：</span>
+              <button class="btn btn-outline btn-sm" id="toggle-snow-btn">✨ 动态背景: 开</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-crimson jelly-btn" id="btn-live-refresh">
+          <span class="btn-icon">⚡</span> 实时更新新闻
+        </button>
+      </div>
+    </div>
+
+    <!-- 主导航标签栏（液态融合 Gooey 滑动胶囊） -->
+    <nav class="main-nav container" aria-label="站点导航">
+      <div class="liquid-nav-track" aria-hidden="true">
+        <div id="liquid-blob-trail" class="liquid-blob trail"></div>
+        <div id="liquid-blob-lead" class="liquid-blob lead"></div>
+      </div>
+      <button class="nav-tab active" data-tab="digest">📜 每日动态快报</button>
+      <button class="nav-tab" data-tab="calendar">🏮 活动与追剧日历</button>
+      <button class="nav-tab" data-tab="checkin">🔖 超话打卡应援</button>
+      <button class="nav-tab" data-tab="archive">🎞️ 物料归档百宝箱</button>
+      <button class="nav-tab" data-tab="garden">🦊 聊斋游园与DIY</button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- Hero 标题画卷（流光边框 + 风格统一 + 3D互动角色头像） -->
+    <section class="hero-card glow-border">
+      <div id="hero-bg-art" class="hero-bg-art" style="background-image: url('./liaozhai-scene.jpg');"></div>
+      <div class="hero-overlay"></div>
+
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div id="hero-kicker" class="hero-kicker">《新聊斋》热播中 · 黑衣捉妖师夏飞雪 · 星光大赏年度新势力艺人</div>
+          <h2 class="hero-heading"><span id="hero-heading-prefix">提灯踏雪入聊斋，</span><span id="hero-heading-accent" class="accent-text">常来皆为森</span></h2>
+          <p id="hero-desc" class="hero-desc">
+            常华森每日公开动态实时聚合与追星手账：追剧日历、活动日程、物料百宝箱与每日快报全站联动更新，支持按日期回看往日快报。
+          </p>
+
+          <div class="hero-stats">
+            <div class="stat-chip">
+              <span class="stat-label">最新快报更新</span>
+              <strong id="stat-cutoff">--</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">今晚 18:00 追剧倒计时</span>
+              <strong id="stat-drama-countdown" class="accent-text">--</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">微博之夜投票截止</span>
+              <strong id="stat-vote-countdown" class="red-text">--</strong>
+            </div>
+            <div class="stat-chip">
+              <span class="stat-label">超话连续打卡</span>
+              <strong id="stat-streak">0 天</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-mascot-wrap">
+          <div class="mascot-bubble" id="mascot-bubble">
+            “一袭黑衣抱剑入聊斋，夏飞雪前来报到！花生们今天追剧了吗？”
+          </div>
+          <button class="mascot-frame glow-border tilt-3d" id="mascot-btn">
+            <img id="mascot-avatar-img" src="./feixue-avatar.jpg?v=2" alt="Q版新聊斋黑衣捉妖师夏飞雪" class="mascot-img" />
+            <span id="mascot-tag" class="mascot-tag">⚔️ 戳戳黑衣小夏</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 清爽官方直达条 -->
+    <section class="portals-bar" aria-label="官方与高频平台直达">
+      <div class="portals-inline">
+        <span class="portals-title">🧭 官方直达：</span>
+        <div class="portals-list" id="portals-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 1: 每日动态聚合 ==================== -->
+    <section id="tab-digest" class="tab-panel active">
+      <div class="history-bar">
+        <div class="history-left">
+          <span class="history-label">🗓️ 每日快报归档：</span>
+          <button class="btn btn-outline btn-sm jelly-btn" id="btn-prev-day" title="查看更早一天">← 前一日</button>
+          <div id="digest-date-pills" class="date-pills"></div>
+          <button class="btn btn-outline btn-sm jelly-btn" id="btn-next-day" title="查看更新一天">后一日 →</button>
+        </div>
+        <div class="history-right">
+          <select id="digest-date-select" class="date-select" aria-label="选择历史日报日期"></select>
+          <span class="auto-badge" title="每日定时联网更新并独立保存，支持随时翻阅前几日快报">🔄 每日自动更新 · 可查往日</span>
+        </div>
+      </div>
+
+      <div class="digest-brief-card glow-border-soft">
+        <div class="brief-top-row">
+          <div>
+            <div class="brief-date-line">
+              <span class="seal-tag" id="digest-day-tag">今日快报</span>
+              <strong class="brief-date-big" id="digest-date-heading">2026-12-25</strong>
+              <span class="cutoff-badge" id="digest-cutoff-label">--</span>
+            </div>
+            <p class="window-desc" id="digest-window-desc">--</p>
+          </div>
+          <div class="brief-actions">
+            <button class="btn btn-gold btn-sm jelly-btn" id="btn-copy-digest">📋 复制纯文本日报</button>
+            <button class="btn btn-outline btn-sm jelly-btn" id="btn-open-add-digest">➕ 手动收录一条</button>
+          </div>
+        </div>
+
+        <div class="brief-columns">
+          <div class="brief-box">
+            <h3>✨ 最重要新增速览</h3>
+            <ul id="digest-top-summary" class="bullet-list"></ul>
+          </div>
+          <div class="brief-box brief-box-urgent">
+            <h3>⏰ 快截止 / 当日必做提醒</h3>
+            <ul id="digest-urgent-list" class="bullet-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" id="category-filters">
+          <button class="filter-pill active" data-cat="ALL">全部动态</button>
+          <button class="filter-pill" data-cat="本人及工作室更新">本人及工作室更新</button>
+          <button class="filter-pill" data-cat="剧综与幕后花絮">剧综与幕后花絮</button>
+          <button class="filter-pill" data-cat="采访/杂志/商务">采访/杂志/商务</button>
+          <button class="filter-pill" data-cat="线下公开活动与直播">线下公开活动与直播</button>
+          <button class="filter-pill" data-cat="粉丝原创与社交平台讨论">粉丝原创与讨论</button>
+        </div>
+
+        <div class="filter-right">
+          <select id="credibility-filter" class="select-input" aria-label="按来源可信度筛选">
+            <option value="ALL">全部来源分级</option>
+            <option value="官宣">🔴 仅看官宣</option>
+            <option value="媒体报道">🔵 仅看媒体报道</option>
+            <option value="粉丝记录">🟡 仅看粉丝记录</option>
+            <option value="未证实说法">⚪ 未证实说法</option>
+          </select>
+          <input type="search" id="digest-search" class="search-input" placeholder="搜角色/作品/暗号..." />
+        </div>
+      </div>
+
+      <div id="digest-list" class="digest-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 活动日历 & 追剧日历 ==================== -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h2>🏮 公开活动日历 & 《新聊斋》追剧画卷</h2>
+          <p>仅收录已官宣或可核实的公开行程、直播、投票与剧播节点，不追踪任何非公开行程。</p>
+        </div>
+        <div class="cal-month-switch">
+          <button class="btn btn-outline btn-sm active jelly-btn" data-month="2026-12">2026年12月</button>
+          <button class="btn btn-outline btn-sm jelly-btn" data-month="2027-01">2027年1月</button>
+        </div>
+      </div>
+
+      <div class="calendar-layout">
+        <div class="card calendar-card">
+          <div class="calendar-header-row">
+            <h3 id="calendar-month-title">2026年12月 · 追星月历</h3>
+            <div class="cal-legend">
+              <span><i class="dot dot-red"></i>投票/截止</span>
+              <span><i class="dot dot-blue"></i>剧集更新</span>
+              <span><i class="dot dot-gold"></i>盛典/直播</span>
+            </div>
+          </div>
+          <div class="calendar-weekdays">
+            <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+          </div>
+          <div id="calendar-grid" class="calendar-grid"></div>
+        </div>
+
+        <div class="events-column">
+          <h3 class="sub-heading">📌 近期重点日程与官宣明细</h3>
+          <div id="events-list" class="events-list"></div>
+        </div>
+      </div>
+
+      <div class="card drama-tracker-card">
+        <div class="drama-head">
+          <div>
+            <h3>⚔️ 《新聊斋》追剧进度墙 · 全40集六大单元</h3>
+            <p id="drama-subtitle">常华森 饰 夏飞雪 × 张淼怡 饰 喜悦 · 点击集数触发果冻打卡与粒子特效</p>
+          </div>
+          <div class="drama-progress-badge">
+            已追 <strong id="drama-watched-count">0</strong> / 40 集
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="drama-progress-fill" style="width: 0%;"></div>
+        </div>
+        <div id="drama-units-grid" class="drama-units-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 超话打卡与每日应援 ==================== -->
+    <section id="tab-checkin" class="tab-panel">
+      <div class="checkin-grid">
+        <div class="card">
+          <div class="card-head-row">
+            <div>
+              <h2>🔖 今日花生应援打卡清单</h2>
+              <p class="muted">按北京时间每日 00:00 自动开启新一天，做完即可加盖“飞雪捉妖司”朱红印章！</p>
+            </div>
+            <span class="level-badge" id="fan-level-badge">见习小花生</span>
+          </div>
+
+          <div id="checkin-tasks-list" class="tasks-list"></div>
+
+          <div class="checkin-note-row">
+            <input type="text" id="checkin-note-input" class="text-input" placeholder="记一句今天的追星小日记..." />
+            <button class="btn btn-outline btn-sm jelly-btn" id="btn-save-note">保存日记</button>
+          </div>
+
+          <div class="seal-action-box">
+            <div>
+              <strong id="seal-status-title">今日尚未盖章</strong>
+              <p class="muted" id="seal-status-sub">完成任意任务后即可盖下今日“飞雪护体”朱砂印</p>
+            </div>
+            <button class="btn btn-crimson jelly-btn" id="btn-stamp-seal">🧧 盖下今日打卡印章</button>
+          </div>
+        </div>
+
+        <div class="checkin-side">
+          <div class="card">
+            <h3>🧧 捉妖司朱砂印章墙</h3>
+            <div class="streak-banner">
+              <div>
+                <span class="muted">已累计打卡</span>
+                <strong id="total-signed-days">0 天</strong>
+              </div>
+              <div>
+                <span class="muted">当前连续</span>
+                <strong id="streak-days-big" class="accent-text">0 天</strong>
+              </div>
+            </div>
+            <div id="seal-wall" class="seal-wall"></div>
+          </div>
+
+          <div class="card">
+            <h3>✍️ 超话发帖 / 追剧安利文案一键抄作业</h3>
+            <div id="copy-templates" class="templates-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 物料归档百宝箱 ==================== -->
+    <section id="tab-archive" class="tab-panel">
+      <div class="section-banner">
+        <div>
+          <h2>🎞️ 物料归档百宝箱 · 精选收藏与剪辑指南</h2>
+          <p>收录值得收藏的高清剧照、原声直拍、访谈直播与高燃二创，附看点与可剪辑亮点。</p>
+        </div>
+        <button class="btn btn-crimson jelly-btn" id="btn-open-add-archive">➕ 归档新物料</button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" id="archive-type-filters">
+          <button class="filter-pill active" data-type="ALL">全部物料</button>
+          <button class="filter-pill" data-type="高清图">🖼️ 高清图</button>
+          <button class="filter-pill" data-type="原声直拍">🎥 原声直拍</button>
+          <button class="filter-pill" data-type="访谈/直播">🎙️ 访谈/直播</button>
+          <button class="filter-pill" data-type="高燃二创">✂️ 高燃二创</button>
+          <button class="filter-pill" data-type="杂志/商务">✨ 杂志/商务</button>
+          <button class="filter-pill" data-type="FAV">❤️ 我的收藏</button>
+        </div>
+        <input type="search" id="archive-search" class="search-input" placeholder="搜标签或角色..." />
+      </div>
+
+      <div id="archive-grid" class="archive-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 5: 聊斋小巧思 · 花生游园会 ==================== -->
+    <section id="tab-garden" class="tab-panel">
+      <div class="card diy-theme-card">
+        <div class="card-head-row">
+          <div>
+            <h2>🎭 剧集主题包中心 · 一键换剧（支持未来新剧扩展）</h2>
+            <p class="muted">《新聊斋》只是其中一个主题包！以后常华森上线《古乐风华录》《美人余》等新剧，可在此一键切换或 10 秒新建专属新剧主题包。</p>
+          </div>
+          <button class="btn btn-crimson btn-sm jelly-btn" id="btn-open-new-pack">➕ 新建新剧主题包</button>
+        </div>
+        <div id="garden-pack-grid" class="pack-cards-grid"></div>
+      </div>
+
+      <div class="card diy-theme-card">
+        <div class="card-head-row">
+          <div>
+            <h2>🎨 飞雪小筑背景颜色 DIY（径向水波切换）</h2>
+            <p class="muted">点击任意配色卡片，从指尖绽放径向水波换肤！支持纯白、樱粉、浅绿、浅蓝、暖纸、浅紫、暖杏与暗夜星光。</p>
+          </div>
+        </div>
+        <div class="swatch-grid swatch-grid-wide" id="garden-swatch-grid"></div>
+      </div>
+
+      <div class="garden-grid">
+        <div class="card fortune-card glow-border-soft">
+          <div class="card-head-row">
+            <div>
+              <h2>🎋 飞雪灵签 · 花生每日一签</h2>
+              <p class="muted">摇一摇聊斋竹签筒，3D 空间折叠展开今日吉运！</p>
+            </div>
+            <button class="btn btn-gold btn-sm jelly-btn" id="btn-draw-fortune">🎲 摇一签</button>
+          </div>
+          <div id="fortune-display" class="fortune-display">
+            <p class="muted">点击右上角“摇一签”，开启今日飞雪好运～</p>
+          </div>
+        </div>
+
+        <div class="card watchlist-card">
+          <h2>⚙️ 我的关注清单 DIY（联动实时更新）</h2>
+          <p class="muted">添加你想长期关注的待播剧名、品牌或活动词，联网更新时会自动纳入检索。</p>
+          <div id="watchlist-tags" class="watchlist-tags"></div>
+          <div class="inline-form">
+            <input type="text" id="watchlist-new-kw" class="text-input" placeholder="新增关注词，如：古乐风华录、新代言..." />
+            <button class="btn btn-outline btn-sm jelly-btn" id="btn-add-kw">添加</button>
+          </div>
+          <div class="watchlist-note-wrap">
+            <label for="watchlist-reminder" class="field-label">我的追星便签</label>
+            <textarea id="watchlist-reminder" rows="2" class="text-input" placeholder="记录自己的抢票备忘或待补档清单..."></textarea>
+            <button class="btn btn-gold btn-sm jelly-btn" id="btn-save-watchlist">保存 DIY 配置</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 🃏 层叠卡片画卷 + 角色全览 -->
+      <div class="card roles-card">
+        <div class="card-head-row">
+          <div>
+            <h2>🃏 常华森角色层叠画卷 · 拖动或点击切牌</h2>
+            <p class="muted" id="deck-counter">支持左右拖拽甩牌或直接点击翻阅常华森经典角色，也可在右侧全览点赞！</p>
+          </div>
+          <button class="btn btn-outline btn-sm jelly-btn" id="btn-deck-next">🃏 切换下一张</button>
+        </div>
+
+        <div class="roles-deck-layout">
+          <div class="deck-stage-wrap">
+            <div id="stacked-deck-stage" class="stacked-deck-stage"></div>
+          </div>
+          <div id="roles-grid" class="roles-grid-compact"></div>
+        </div>
+      </div>
+
+      <div class="card lanterns-card">
+        <div class="card-head-row">
+          <div>
+            <h2>🏮 聊斋夜话 · 给华森放一盏许愿灯</h2>
+            <p class="muted">写下一句温柔的祝福或观剧感想，保存在你的专属小筑里。</p>
+          </div>
+        </div>
+        <form id="lantern-form" class="lantern-form">
+          <input type="text" id="lantern-author" class="text-input lantern-author-input" placeholder="你的花生昵称" maxlength="24" />
+          <input type="text" id="lantern-text" class="text-input lantern-text-input" placeholder="写下想对常华森/夏飞雪说的话..." maxlength="120" required />
+          <select id="lantern-style" class="select-input">
+            <option value="crimson">🏮 绯红灯笼</option>
+            <option value="gold">✨ 暖金灯笼</option>
+            <option value="indigo">🌙 玄蓝灯笼</option>
+          </select>
+          <button type="submit" class="btn btn-crimson jelly-btn">放飞灯笼</button>
+        </form>
+        <div id="lanterns-sky" class="lanterns-sky"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div id="footer-brand-sign" class="footer-sign"><strong>飞雪小筑 · 常华森花生追星站</strong> · 北京时间 (UTC+8) 实时校准</div>
+      <div class="footer-right-eggs">
+        <span>仅收录可核实公开信息 · 不追踪非公开行程</span>
+        <button id="egg-footer-seal" class="footer-secret-seal">🏮 26000</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 隐藏体验式天幕演出层（流星、升空红灯、飞鹤） -->
+  <div id="egg-sky-effects" class="egg-sky-effects" aria-hidden="true"></div>
+
+  <!-- ==================== 隐藏彩蛋专属演出层 ==================== -->
+  <!-- 彩蛋1：夏飞雪剑气破妄光弧 -->
+  <div id="egg-sword-overlay" class="egg-sword-overlay hidden" aria-hidden="true">
+    <div class="sword-beam"></div>
+    <div class="sword-caption">⚔️ 飞雪出鞘 · 破妄斩妖！</div>
+  </div>
+
+  <!-- 彩蛋3：灵狐喜悦悄悄探头 -->
+  <div id="egg-fox-peek" class="egg-fox-peek hidden" aria-live="polite">
+    <div class="fox-bubble">🦊 “嘘～我是灵狐喜悦！夏飞雪嘴硬心软，其实超宠花生的！”</div>
+    <svg class="fox-svg" viewBox="0 0 120 90" width="110" height="82" aria-hidden="true">
+      <path d="M22,78 L30,26 L54,48 Z" fill="#fffaf2" stroke="#3b2620" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M28,62 L33,35 L46,49 Z" fill="#ff9eb1"/>
+      <path d="M98,78 L90,26 L66,48 Z" fill="#fffaf2" stroke="#3b2620" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M92,62 L87,35 L74,49 Z" fill="#ff9eb1"/>
+      <ellipse cx="60" cy="68" rx="42" ry="30" fill="#fffaf2" stroke="#3b2620" stroke-width="3.5"/>
+      <circle cx="44" cy="62" r="4.5" fill="#3b2620"/>
+      <circle cx="76" cy="62" r="4.5" fill="#3b2620"/>
+      <circle cx="45.5" cy="60.5" r="1.5" fill="#fff"/>
+      <circle cx="77.5" cy="60.5" r="1.5" fill="#fff"/>
+      <ellipse cx="35" cy="69" rx="6" ry="3.5" fill="#ffb3c1" opacity="0.8"/>
+      <ellipse cx="85" cy="69" rx="6" ry="3.5" fill="#ffb3c1" opacity="0.8"/>
+      <polygon points="56,69 64,69 60,74" fill="#d94b5a"/>
+      <path d="M54,76 Q60,82 66,76" fill="none" stroke="#3b2620" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <!-- 彩蛋5：飞雪护体朱砂符箓（随后粒子消散） -->
+  <div id="egg-talisman" class="egg-talisman hidden" aria-hidden="true">
+    <div class="talisman-inner">
+      <div class="talisman-top">敕令 · 捉妖司</div>
+      <div class="talisman-char">飞雪护体</div>
+      <div class="talisman-sub">诸邪退散 · 花生顺遂</div>
+    </div>
+  </div>
+
+  <!-- 彩蛋4：3D空间折叠《新聊斋》26000纪念票根弹窗 -->
+  <div id="modal-egg-ticket" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="modal-egg-ticket"></div>
+    <div class="ticket-origami glow-border">
+      <div class="ticket-header">
+        <span>🏮 捉妖司限定纪念票根 · 隐藏彩蛋</span>
+        <button class="icon-close-sm" data-close="modal-egg-ticket">✕</button>
+      </div>
+      <div class="ticket-body">
+        <div class="ticket-badge">腾讯视频爱看俱乐部 · 热度破 26000</div>
+        <h3>《新聊斋》· 夏飞雪</h3>
+        <p class="ticket-quote">“来到 26000，谢谢大家，想看什么？” —— 常华森 · 2026.12.23</p>
+        <div class="ticket-meta">
+          <span>持票人：专属小花生</span>
+          <span>检票口：飞雪小筑 0906 号</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：手动收录一条动态 -->
+  <div id="modal-add-digest" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="modal-add-digest"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>➕ 手动收录一条公开动态</h3>
+        <button class="icon-close" data-close="modal-add-digest">✕</button>
+      </div>
+      <form id="form-add-digest" class="modal-form">
+        <label>动态标题 *
+          <input type="text" name="title" class="text-input" required placeholder="例：常华森微博晒夏飞雪花絮并回复粉丝评论" />
+        </label>
+        <div class="form-row-2">
+          <label>所属分类
+            <select name="category" class="select-input">
+              <option>本人及工作室更新</option>
+              <option>剧综与幕后花絮</option>
+              <option>采访/杂志/商务</option>
+              <option>线下公开活动与直播</option>
+              <option>粉丝原创与社交平台讨论</option>
+            </select>
+          </label>
+          <label>可信度分级
+            <select name="credibility" class="select-input">
+              <option>官宣</option>
+              <option>媒体报道</option>
+              <option>粉丝记录</option>
+              <option>未证实说法</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label>发布平台
+            <input type="text" name="platform" class="text-input" value="微博" />
+          </label>
+          <label>发布账号
+            <input type="text" name="account" class="text-input" value="@常华森" />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label>发布时间 (北京时间)
+            <input type="text" name="publishTimeBJT" class="text-input" placeholder="如 2026-12-25 12:30" />
+          </label>
+          <label>实际发生日
+            <input type="text" name="actualDate" class="text-input" placeholder="如 2026-12-25" />
+          </label>
+        </div>
+        <label>原帖直达链接
+          <input type="url" name="url" class="text-input" placeholder="https://weibo.com/..." />
+        </label>
+        <label>动态摘要与看点 *
+          <textarea name="summary" rows="3" class="text-input" required placeholder="简述核心内容、看点或活动条件..."></textarea>
+        </label>
+        <label class="checkbox-inline">
+          <input type="checkbox" name="isDelayed" /> 属于延迟补收信息（勾选后标明原日期）
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modal-add-digest">取消</button>
+          <button type="submit" class="btn btn-crimson">保存并加入当前日报</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗：归档新物料 -->
+  <div id="modal-add-archive" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="modal-add-archive"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🎞️ 归档新物料到百宝箱</h3>
+        <button class="icon-close" data-close="modal-add-archive">✕</button>
+      </div>
+      <form id="form-add-archive" class="modal-form">
+        <label>物料标题 *
+          <input type="text" name="title" class="text-input" required placeholder="例：夏飞雪第20集雪夜挥剑 4K 纯享切片" />
+        </label>
+        <div class="form-row-2">
+          <label>物料类型
+            <select name="type" class="select-input">
+              <option>高清图</option>
+              <option>原声直拍</option>
+              <option>访谈/直播</option>
+              <option>高燃二创</option>
+              <option>杂志/商务</option>
+            </select>
+          </label>
+          <label>角色 / 时期标签
+            <input type="text" name="roleTag" class="text-input" value="夏飞雪·新聊斋" />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label>来源平台
+            <input type="text" name="platform" class="text-input" value="B站" />
+          </label>
+          <label>发布账号
+            <input type="text" name="account" class="text-input" placeholder="UP主或官博名" />
+          </label>
+        </div>
+        <label>直达链接
+          <input type="url" name="url" class="text-input" placeholder="https://www.bilibili.com/video/..." />
+        </label>
+        <label>看点简述
+          <textarea name="highlight" rows="2" class="text-input" placeholder="为什么值得收藏？"></textarea>
+        </label>
+        <label>可剪辑亮点 / 卡点建议
+          <textarea name="clipTips" rows="2" class="text-input" placeholder="例如：00:42 回眸眼神杀极适合做转场"></textarea>
+        </label>
+        <label>标签（空格或逗号分隔）
+          <input type="text" name="tags" class="text-input" placeholder="白衣 打戏 眼神杀" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modal-add-archive">取消</button>
+          <button type="submit" class="btn btn-crimson">收入百宝箱</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 弹窗：新建新剧主题包 -->
+  <div id="modal-new-pack" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close="modal-new-pack"></div>
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>🎭 为常华森未来新剧新建主题包</h3>
+        <button class="icon-close" data-close="modal-new-pack">✕</button>
+      </div>
+      <form id="form-new-pack" class="modal-form">
+        <div class="form-row-2">
+          <label>主题包名称 *
+            <input type="text" name="name" class="text-input" required placeholder="例：美人余 · 都市悬疑" />
+          </label>
+          <label>剧集名称 *
+            <input type="text" name="dramaTitle" class="text-input" required placeholder="例：《美人余》" />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label>饰演角色名
+            <input type="text" name="roleName" class="text-input" placeholder="例：角色名" />
+          </label>
+          <label>小筑站点名
+            <input type="text" name="siteTitle" class="text-input" placeholder="例：森光小筑" />
+          </label>
+        </div>
+        <div class="form-row-2">
+          <label>推荐背景配色
+            <select name="defaultColorTheme" class="select-input">
+              <option value="sky">🩵 晴空浅蓝</option>
+              <option value="white">🤍 纯白清雪</option>
+              <option value="pink">🌸 樱粉桃花</option>
+              <option value="mint">🍃 青竹浅绿</option>
+              <option value="paper">🏮 暖纸手账</option>
+              <option value="lavender">💜 幽兰浅紫</option>
+              <option value="peach">🍑 暖杏奶油</option>
+              <option value="night">🌙 暗夜星光</option>
+            </select>
+          </label>
+          <label>动态背景漂浮元素
+            <select name="ambientMotif" class="select-input">
+              <option value="liaozhai">❄️ 飘雪与星光（古装志怪）</option>
+              <option value="maple">🍁 绯红枫叶（古装武侠）</option>
+              <option value="starlight">🌙 弯月星芒（仙侠奇幻）</option>
+              <option value="music">🎵 清雅音符青叶（古风/都市）</option>
+            </select>
+          </label>
+        </div>
+        <label>标语前缀
+          <input type="text" name="heroHeadingPrefix" class="text-input" placeholder="例：星光落幕新篇启，" />
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" data-close="modal-new-pack">取消</button>
+          <button type="submit" class="btn btn-crimson">保存并立即启用主题包</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js?v=7"></script>
+</body>
+</html>
