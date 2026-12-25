@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798179956321,
-    "lastCutoffBJT": "2026-12-25 14:25 (北京时间)",
-    "lastRefreshAddedCount": 18,
+    "lastCutoffMs": 1798181964389,
+    "lastCutoffBJT": "2026-12-25 14:59 (北京时间)",
+    "lastRefreshAddedCount": 5,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,7 +83,7 @@
   "digests": [
     {
       "date": "2026-12-25",
-      "cutoffTimeBJT": "2026-12-25 14:25 (北京时间)",
+      "cutoffTimeBJT": "2026-12-25 14:59 (北京时间)",
       "windowDescription": "云端自动同步：覆盖 2026-12-24 11:59 至 2026-12-25 11:59（北京时间，已实时去重）。",
       "hasReliableNewItems": true,
       "topSummary": [
@@ -115,6 +115,152 @@
         }
       ],
       "items": [
+        {
+          "id": "douban-509572497",
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "新聊斋站内角色热度前七",
+          "summary": "",
+          "platform": "豆瓣",
+          "account": "聊斋",
+          "publishTimeBJT": "2026-12-23 21:29",
+          "actualDate": "2026-12-23",
+          "isDelayed": true,
+          "originalDate": "2026-12-23",
+          "url": "https://www.douban.com/group/topic/509572497/",
+          "metrics": {
+            "replies": 22
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1UnStzKE47",
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "被虐被打被缚，惨但实在好味｜ 常华森 ｜ 夏飞雪 ｜重昭｜梵云飞｜",
+          "summary": "惨惨的，美美的，很会演。",
+          "platform": "B站",
+          "account": "UP主 起床攀月亮",
+          "publishTimeBJT": "2026-12-24 21:55",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1UnStzKE47",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/e7034b999998ff0c577b7179ca40516bc2db6ece.jpg"
+          ],
+          "mediaLabel": "时长 1:17",
+          "metrics": {
+            "play": 1384,
+            "danmaku": 1,
+            "favorites": 35
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV19dStzGENA",
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "【 夏飞雪 | 常华森 】哎呀，被撩的不敢看她啦",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 吐司遇森森_",
+          "publishTimeBJT": "2026-12-24 21:04",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV19dStzGENA",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/9bdaef3bebf77a4cd7f473e373ef5954f3f9ff26.jpg"
+          ],
+          "mediaLabel": "时长 0:13",
+          "metrics": {
+            "play": 224,
+            "danmaku": 0,
+            "favorites": 3
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1o2StzEE9q",
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "养狐撒手没，捉妖师转行啦！",
+          "summary": "养狐狸之前，夏飞雪是个捉妖师。 养狐狸之后，夏飞雪是个有求必应的捉妖师。 「师父，抱！」 「自己走。」 「那我变回去！」 「……就这样，挺好。」 小狐狸有什么坏心思呢？不过是想让师父抱抱罢了。 原来这世上最厉害的妖术， 是悦儿喊的那一声「师",
+          "platform": "B站",
+          "account": "UP主 大眼萌泡泡oO",
+          "publishTimeBJT": "2026-12-24 20:41",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1o2StzEE9q",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/7a36da1dee16a02722ac94c2bf38624f721b1b4e.jpg"
+          ],
+          "mediaLabel": "时长 2:13",
+          "metrics": {
+            "play": 198,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1MnSxzbEgi",
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "常华森 画符念咒这双手也太犯规了！结印干脆利落，甩符行云流水！一张清冷正气脸配一身道士骨，帅得我头皮发麻！",
+          "summary": "常华森 新聊斋 个人打戏混剪",
+          "platform": "B站",
+          "account": "UP主 奶呼的小剧粉",
+          "publishTimeBJT": "2026-12-24 19:14",
+          "actualDate": "2026-12-24",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1MnSxzbEgi",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/b06023a3c07d97409c144cf510d122a676a67b04.jpg"
+          ],
+          "mediaLabel": "时长 1:23",
+          "metrics": {
+            "play": 1458,
+            "danmaku": 21,
+            "favorites": 46
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5379778804976248",
           "category": "本人及工作室更新",
