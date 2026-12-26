@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798253324633,
-    "lastCutoffBJT": "2026-12-26 10:48 (北京时间)",
-    "lastRefreshAddedCount": 8,
+    "lastCutoffMs": 1798277581856,
+    "lastCutoffBJT": "2026-12-26 17:33 (北京时间)",
+    "lastRefreshAddedCount": 7,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,12 +83,12 @@
   "digests": [
     {
       "date": "2026-12-26",
-      "cutoffTimeBJT": "2026-12-26 10:48 (北京时间)",
+      "cutoffTimeBJT": "2026-12-26 17:33 (北京时间)",
       "windowDescription": "覆盖 2026-12-25 03:38 至 2026-12-26 03:38",
       "hasReliableNewItems": true,
       "topSummary": [
         "🌟 常华森本人（12-24 22:37）：「晚安」",
-        "🎬 工作室更新（1图）：🗓️ #常华森夏飞雪雪条补给站# 飞雪破局手札已更新🔄 百年因果纠缠，执念远比锁链禁锢。命运齿轮转动，夏飞雪 @常华森 又将何去何从？",
+        "🎬 工作室更新（9图）：情字难解，困魂困心。兰若寺之谜已破，但夏飞雪 @常华森 的故事仍在继续。",
         "🔥 热门看点（1005赞）：姥姥你根本没有好好和他打架！姥姥开始对夏飞雪感兴趣"
       ],
       "urgentDeadlines": [
@@ -96,6 +96,240 @@
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5380371778373534",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "情字难解，困魂困心。兰若寺之谜已破，但夏飞雪 @常华森 的故事仍在继续。",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-26 13:47",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380371778373534",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ike88u2gkdj32dc3k0x6q.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ike88wbpsfj32dc3k0b2b.jpg",
+            "https://wx1.sinaimg.cn/orj360/008gyNjpgy1ike88yvjk0j32dc3k0npg.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 75,
+            "comments": 77,
+            "likes": 682
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380053329510708",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋#",
+          "summary": "风花雪悦｜常华森 张淼怡",
+          "platform": "微博",
+          "account": "@甜札",
+          "publishTimeBJT": "2026-12-25 16:42",
+          "actualDate": "2026-12-25",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380053329510708",
+          "images": [
+            "https://wx4.sinaimg.cn/orj360/005yDAqGgy1ikd66r7vqhj312q1fme36.jpg",
+            "https://wx1.sinaimg.cn/orj360/005yDAqGgy1ikd66jyiwdj31081cch3a.jpg",
+            "https://wx2.sinaimg.cn/orj360/005yDAqGgy1ikd66nf5xcj311g1dytwh.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 42,
+            "comments": 23,
+            "likes": 341
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380408230544425",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "@低速燃烧雪顶 分享",
+          "summary": "爱多可悲 #常华森张燧#",
+          "platform": "微博",
+          "account": "@低速燃烧雪顶",
+          "publishTimeBJT": "2026-12-26 16:12",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380408230544425",
+          "images": [
+            "https://wx4.sinaimg.cn/orj480/006uExG5gy1ikecgmsvunj31o02814qp.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 95,
+            "comments": 16,
+            "likes": 187
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森张燧",
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1LGSEzDEnM",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "今后，我就是你的家挚友，亲人，爱人",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 Nami小丢",
+          "publishTimeBJT": "2026-12-26 17:10",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1LGSEzDEnM",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/2c975772192fec7f54d65b5046fea0b06cb47d95.jpg"
+          ],
+          "mediaLabel": "时长 0:46",
+          "metrics": {
+            "play": 1,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV13jSjzgEiD",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "喜悦都不叫师傅而叫 飞雪 了，夏道长你就宠悦儿吧！#新聊斋 # 常华森 #张淼怡",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 在那河畔的少年",
+          "publishTimeBJT": "2026-12-26 13:30",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV13jSjzgEiD",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/e01d89ff87e3f15619c5c610cd60af253c697101.jpg"
+          ],
+          "mediaLabel": "时长 0:33",
+          "metrics": {
+            "play": 380,
+            "danmaku": 0,
+            "favorites": 5
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1SVSWzsESu",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "好萌的两个人",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 西间月",
+          "publishTimeBJT": "2026-12-24 18:52",
+          "actualDate": "2026-12-24",
+          "isDelayed": true,
+          "originalDate": "2026-12-24",
+          "url": "https://www.bilibili.com/video/BV1SVSWzsESu",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/b2515e9885c9b516dfa8632bbd2e037ded350179.jpg"
+          ],
+          "mediaLabel": "时长 0:25",
+          "metrics": {
+            "play": 279,
+            "danmaku": 0,
+            "favorites": 4
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1iCSxzkEpr",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "【陌离× 夏飞雪 】想做便做了",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 会发光的糯米糍",
+          "publishTimeBJT": "2026-12-24 17:15",
+          "actualDate": "2026-12-24",
+          "isDelayed": true,
+          "originalDate": "2026-12-24",
+          "url": "https://www.bilibili.com/video/BV1iCSxzkEpr",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/b828baed0b3aff963019efa72ca2150ea60c050b.jpg"
+          ],
+          "mediaLabel": "时长 1:24",
+          "metrics": {
+            "play": 1041,
+            "danmaku": 3,
+            "favorites": 27
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5380321638881895",
           "schemaVersion": 2,
