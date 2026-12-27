@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798301099866,
-    "lastCutoffBJT": "2026-12-27 00:04 (北京时间)",
-    "lastRefreshAddedCount": 8,
+    "lastCutoffMs": 1798338057818,
+    "lastCutoffBJT": "2026-12-27 10:20 (北京时间)",
+    "lastRefreshAddedCount": 7,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,7 +83,7 @@
   "digests": [
     {
       "date": "2026-12-27",
-      "cutoffTimeBJT": "2026-12-27 00:04 (北京时间)",
+      "cutoffTimeBJT": "2026-12-27 10:20 (北京时间)",
       "windowDescription": "覆盖 2026-12-26 00:04 至 2026-12-27 00:04",
       "hasReliableNewItems": true,
       "topSummary": [
@@ -96,6 +96,242 @@
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5380396495930634",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "@eashao 分享",
+          "summary": "天与君共 不悔孤勇",
+          "platform": "微博",
+          "account": "@eashao",
+          "publishTimeBJT": "2026-12-26 15:25",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380396495930634",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/6859e5fcgy1ikebba2v7rj21o02you0z.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 163,
+            "comments": 75,
+            "likes": 441
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380526242268997",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪#",
+          "summary": "chs #常华森夏飞雪# 宝宝们新的一天又到来啦 快来和小数一起来盖🏠吧～每人🍎25条，👍🏻15条（内外赞均点）！ 昨日超like最终落点为【2227】，今日目标【2350】。 1️⃣🆘数控组招募👉🏻 2️⃣积分赞赏👉🏻 3️⃣vx📖🍊👗👉🏻 今日建筑工地施工：2396 #常华森美人余# chs #常华森焦旭# 常华森一念关山李同光｜探晴安楼明夜｜柳舟记子瑜｜白月梵星重昭｜天地剑心梵云飞｜暗河传苏昌河｜月鳞绮纪言壁 ｜古乐风华录千晓｜新聊斋夏飞雪｜美人余焦旭｜虽然不能同时拥有一切梁思源｜从红月开始壁虎｜开到荼蘼左文思｜八尾张燧 @常华森",
+          "platform": "微博",
+          "account": "@常华森花生吐司工坊",
+          "publishTimeBJT": "2026-12-27 00:01",
+          "actualDate": "2026-12-27",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380526242268997",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/007Zpwfigy1ikeq0klsb5j30zk0zkgpi.jpg",
+            "https://wx3.sinaimg.cn/orj360/007Zpwfigy1ikeq0k7h53j316o16oaep.jpg"
+          ],
+          "mediaLabel": "2图",
+          "metrics": {
+            "reposts": 1,
+            "comments": 259,
+            "likes": 110
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪",
+            "常华森美人余",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380120447814426",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "@zhifeij煊赫 分享",
+          "summary": "师傅好会拍 #常华森# #新聊斋# #张淼怡#",
+          "platform": "微博",
+          "account": "@zhifeij煊赫",
+          "publishTimeBJT": "2026-12-25 21:08",
+          "actualDate": "2026-12-25",
+          "isDelayed": true,
+          "originalDate": "2026-12-25",
+          "url": "https://m.weibo.cn/detail/5380120447814426",
+          "images": [
+            "https://wx4.sinaimg.cn/orj360/008KvfXtly1ikdfe5qeuwj31hc1z4qfl.jpg",
+            "https://wx1.sinaimg.cn/orj360/008KvfXtly1ikdfe5bn3ej31hc1z4k3d.jpg",
+            "https://wx4.sinaimg.cn/orj360/008KvfXtly1ikdfe461gmj31hc1z4alt.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 86,
+            "comments": 102,
+            "likes": 127
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森",
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1UNSJz5Emb",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "「 夏飞雪 x千晓」“我爱了个短命鬼，可他临死前给我留了个礼物”",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 小禹要吃堡",
+          "publishTimeBJT": "2026-12-27 00:08",
+          "actualDate": "2026-12-27",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1UNSJz5Emb",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/95e83bfb3662d5934d354604a5d6b2f09c800178.jpg"
+          ],
+          "mediaLabel": "时长 0:39",
+          "metrics": {
+            "play": 247,
+            "danmaku": 0,
+            "favorites": 6
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "千晓",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV16nS7zxEDh",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "夏道长你不对劲哦",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 梨子汁一万三一杯",
+          "publishTimeBJT": "2026-12-26 21:01",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV16nS7zxEDh",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/706a0ba4b9636bf734a053418e4575c7beff98cb.jpg"
+          ],
+          "mediaLabel": "时长 0:32",
+          "metrics": {
+            "play": 153,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1YeS7z2EQZ",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "【 常华森 | 孙凡清】这俩同框真是养眼！",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 吐司遇森森_",
+          "publishTimeBJT": "2026-12-26 20:03",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1YeS7z2EQZ",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/9187d763e8aa860133e39f7be3d6e2261b11dc80.jpg"
+          ],
+          "mediaLabel": "时长 0:11",
+          "metrics": {
+            "play": 189,
+            "danmaku": 0,
+            "favorites": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1LGSEzDEcs",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "风·花·雪·悦",
+          "summary": "歌排：@再会了小仙女",
+          "platform": "B站",
+          "account": "UP主 水边的红鸟",
+          "publishTimeBJT": "2026-12-26 17:11",
+          "actualDate": "2026-12-26",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1LGSEzDEcs",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/62ab0f73be888b02e944b007ccce26a78bfe9275.jpg"
+          ],
+          "mediaLabel": "时长 0:22",
+          "metrics": {
+            "play": 102,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5380483958707541",
           "schemaVersion": 2,
