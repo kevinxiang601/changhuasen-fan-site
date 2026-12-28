@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798455533417,
-    "lastCutoffBJT": "2026-12-28 18:58 (北京时间)",
-    "lastRefreshAddedCount": 13,
+    "lastCutoffMs": 1798493203897,
+    "lastCutoffBJT": "2026-12-29 05:26 (北京时间)",
+    "lastRefreshAddedCount": 10,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -81,6 +81,353 @@
     }
   ],
   "digests": [
+    {
+      "date": "2026-12-29",
+      "cutoffTimeBJT": "2026-12-29 05:26 (北京时间)",
+      "windowDescription": "覆盖 2026-12-28 05:26 至 2026-12-29 05:26",
+      "hasReliableNewItems": true,
+      "topSummary": [
+        "🎬 工作室更新（9图）：是非标尺判不定世间情意，宿命谜题何解？ 叹息，殊途二字多思量 @常华森",
+        "🔥 热门看点（742赞）：#新聊斋有效播放量破3亿# · 新聊斋 #新聊斋有效播放量破3亿# 据猫眼专业版数据， @张淼怡 @常华森 领衔主演（按姓氏笔画排序）剧集《…"
+      ],
+      "urgentDeadlines": [
+        "📺 今晚 18:00《新聊斋》双更",
+        "⏰ 微博之夜今日票 23:59 清零"
+      ],
+      "items": [
+        {
+          "id": "wb-5381189099591144",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "是非标尺判不定世间情意，宿命谜题何解？ 叹息，殊途二字多思量 @常华森",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-28 19:55",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381189099591144",
+          "images": [
+            "https://wx2.sinaimg.cn/orj360/008gyNjpgy1ikgu4ect2oj32dc3k0npg.jpg",
+            "https://wx2.sinaimg.cn/orj360/008gyNjpgy1ikgu4gvntsj32dc3k0hdw.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikgu4jtl0hj32dc3k07wk.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 76,
+            "comments": 72,
+            "likes": 809
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381063829619028",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋有效播放量破3亿#",
+          "summary": "新聊斋 #新聊斋有效播放量破3亿# 据猫眼专业版数据， @张淼怡 @常华森 领衔主演（按姓氏笔画排序）剧集《新聊斋》热播中，全网有效播放量破3亿！",
+          "platform": "微博",
+          "account": "@猫眼专业版",
+          "publishTimeBJT": "2026-12-28 11:37",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381063829619028",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/00662aZVly1ikgfr92zjsj30u01hc4d5.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 33,
+            "comments": 51,
+            "likes": 742
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋有效播放量破3亿",
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381162919791940",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "@吾妻千晓 分享",
+          "summary": "看完预告夏飞雪受刑镜头我选择拿出路透",
+          "platform": "微博",
+          "account": "@吾妻千晓",
+          "publishTimeBJT": "2026-12-28 18:11",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381162919791940",
+          "images": [
+            "https://wx2.sinaimg.cn/orj480/008v7W5Qly1ikgr4gy1tbj30u01hcwga.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 10,
+            "comments": 37,
+            "likes": 399
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "千晓"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381174680881797",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "@霖雨时ling 分享",
+          "summary": "新聊斋我真是求你了我没招了呀。。男女主甜了有十分钟没就开虐？为虐而虐都不管人设逻辑了吗，喜悦之前还说不管怎样都相信夏飞雪就算有什么瞒着她肯定也有自己理由和苦衷，现在这是搞啥啊？喜悦那么善良的对任何人都抱有最大的善意怎么会一时冲动不问清楚就对夏飞雪动手啊。。我真的最不喜欢女主鲨男主",
+          "platform": "微博",
+          "account": "@霖雨时ling",
+          "publishTimeBJT": "2026-12-28 18:58",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381174680881797",
+          "images": [
+            "https://wx4.sinaimg.cn/thumbnail/008Jww8uly8ikaub9sqi8j30u00ykq5a.jpg"
+          ],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 0,
+            "comments": 34,
+            "likes": 226
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381167051180327",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋#",
+          "summary": "预告33-34集虐哭！喜悦跟夏飞雪一刀两断！夏飞雪中剑昏迷！喜悦二人彻底决裂！ #微博视频精选大赏# #二创有戏# 新聊斋 张淼怡 常华森",
+          "platform": "微博",
+          "account": "@在哄我么",
+          "publishTimeBJT": "2026-12-28 18:27",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381167051180327",
+          "images": [
+            "https://wx4.sinaimg.cn/orj480/008AepAOly1ikgsf0qzeuj31hc0o0ab1.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 7,
+            "comments": 18,
+            "likes": 218
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "微博视频精选大赏",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "douban-510038038",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "常华森张淼怡粉丝可能不想拍聊斋2但是我作为路人真的很想看",
+          "summary": "",
+          "platform": "豆瓣",
+          "account": "聊斋",
+          "publishTimeBJT": "2026-12-28 19:09",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.douban.com/group/topic/510038038/",
+          "metrics": {
+            "replies": 14
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1Pk2wzLEVe",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "浅水困蛟龙",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 柳月安时",
+          "publishTimeBJT": "2026-12-29 00:31",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1Pk2wzLEVe",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/a79a72b1699e04535037fcbb993a4da55fa36810.jpg"
+          ],
+          "mediaLabel": "时长 0:8",
+          "metrics": {
+            "play": 6,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1aB1fznEW5",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "因为在乎，所以克制｜ 常华森 ｜ 夏飞雪 ｜苏昌河｜",
+          "summary": "情绪的隐忍又何尝不是感情的体现。",
+          "platform": "B站",
+          "account": "UP主 起床攀月亮",
+          "publishTimeBJT": "2026-12-28 22:47",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1aB1fznEW5",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/6d9f77481a29abf8e1ac7906bbe2c46747c17ce3.jpg"
+          ],
+          "mediaLabel": "时长 0:15",
+          "metrics": {
+            "play": 55,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1hn2FzQEWR",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "喜悦 夏飞雪 开虐，喜悦要杀师傅为母亲报仇",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 未来你好yu",
+          "publishTimeBJT": "2026-12-28 21:56",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1hn2FzQEWR",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/02bd00d75894138ae644a372feba4dbd6eb85e1d.jpg"
+          ],
+          "mediaLabel": "时长 0:38",
+          "metrics": {
+            "play": 363,
+            "danmaku": 0,
+            "favorites": 6
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV16c2FzvE2B",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "新聊斋】最终喜悦找到狐仙谷恢复记忆 欲杀 夏飞雪 给母亲报仇 龙飞把自己的一半内丹给了薛道薇 自此她彻底爱上了龙飞",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 青衫薄intp版",
+          "publishTimeBJT": "2026-12-28 21:45",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV16c2FzvE2B",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/1046f8edb7ba10c52a648aa8ee1c4412329807fc.jpg"
+          ],
+          "mediaLabel": "时长 1:43",
+          "metrics": {
+            "play": 583,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        }
+      ]
+    },
     {
       "date": "2026-12-28",
       "cutoffTimeBJT": "2026-12-28 18:58 (北京时间)",
@@ -4541,7 +4888,7 @@
           28,
           34
         ],
-        "status": "热播中",
+        "status": "即将上线",
         "highlight": "鬼魅迷局与家族咒印线索浮现"
       },
       {
@@ -4554,7 +4901,7 @@
         "highlight": "终章高潮，破除宿命与归属感收束"
       }
     ],
-    "airedEpisodes": 29
+    "airedEpisodes": 27
   },
   "checkins": {
     "tasks": [
