@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798390328890,
-    "lastCutoffBJT": "2026-12-28 00:52 (北京时间)",
-    "lastRefreshAddedCount": 10,
+    "lastCutoffMs": 1798425779062,
+    "lastCutoffBJT": "2026-12-28 10:42 (北京时间)",
+    "lastRefreshAddedCount": 8,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,11 +83,11 @@
   "digests": [
     {
       "date": "2026-12-28",
-      "cutoffTimeBJT": "2026-12-28 00:52 (北京时间)",
+      "cutoffTimeBJT": "2026-12-28 10:42 (北京时间)",
       "windowDescription": "覆盖 2026-12-27 00:52 至 2026-12-28 00:52",
       "hasReliableNewItems": true,
       "topSummary": [
-        "🌟 常华森本人（12-27 19:21）：「又到了说再见的时候，和大家聊聊我眼中的千晓。 他在寒风中诞生，不懂是非善恶，只知交付忠心。只求那一份自己努力握住的温情，」",
+        "🌟 常华森本人（12-27 20:13）：「也替飞雪报个平安！眼睛尚且安好👀」",
         "🎬 工作室更新（1图）：看完千晓短短几集的镜头，却好似陪千晓度过了一生的光影。作为观众，站在第三视角看待千晓的故事尚且唏嘘，总是会想如果如果就好了，",
         "🔥 热门看点（807赞）：常华森这战损哭戏的感染力……入戏时刻好迷人"
       ],
@@ -96,6 +96,268 @@
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5380831255205434",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": true,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "常华森本人发声",
+          "summary": "也替飞雪报个平安！眼睛尚且安好👀",
+          "platform": "微博",
+          "account": "@常华森",
+          "publishTimeBJT": "2026-12-27 20:13",
+          "actualDate": "2026-12-27",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380831255205434",
+          "images": [
+            "https://wx1.sinaimg.cn/thumbnail/005Lq3P4ly8ik1vs67nc4j30u00u0wkw.jpg"
+          ],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 208,
+            "comments": 1098,
+            "likes": 2551
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380433764156357",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森新聊斋#",
+          "summary": "夏大侠专业对口 #常华森新聊斋# 📿 #常华森夏飞雪# @常华森",
+          "platform": "微博",
+          "account": "@下周日_chs",
+          "publishTimeBJT": "2026-12-26 17:53",
+          "actualDate": "2026-12-26",
+          "isDelayed": true,
+          "originalDate": "2026-12-26",
+          "url": "https://m.weibo.cn/detail/5380433764156357",
+          "images": [
+            "https://wx3.sinaimg.cn/orj480/0096yHenly1ikefdw5n4uj30u00gw77v.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 60,
+            "comments": 16,
+            "likes": 196
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森新聊斋",
+            "常华森夏飞雪",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380807722272811",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "@加油又活了一天真棒 分享",
+          "summary": "新聊斋市占率20.4％，夏飞雪霸榜角色第一",
+          "platform": "微博",
+          "account": "@加油又活了一天真棒",
+          "publishTimeBJT": "2026-12-27 18:39",
+          "actualDate": "2026-12-27",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380807722272811",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/008ovRd1ly1ikfmbvk6b6j30u01uo79v.jpg",
+            "https://wx2.sinaimg.cn/orj360/008ovRd1ly1ikfmbvk1hbj30u01uon2v.jpg"
+          ],
+          "mediaLabel": "2图",
+          "metrics": {
+            "reposts": 36,
+            "comments": 38,
+            "likes": 215
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380887668851765",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪#",
+          "summary": "有缘千里来送纸 @常华森",
+          "platform": "微博",
+          "account": "@得意的厂花",
+          "publishTimeBJT": "2026-12-27 23:57",
+          "actualDate": "2026-12-27",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5380887668851765",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/008i5Me7ly1ikfviqy4hpj31kw1kwk6s.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 67,
+            "comments": 29,
+            "likes": 96
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪",
+            "常华森夏飞雪雪条补给站",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "douban-509973380",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "你一开始是因为什么来看新聊斋的？",
+          "summary": "",
+          "platform": "豆瓣",
+          "account": "聊斋",
+          "publishTimeBJT": "2026-12-28 00:07",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.douban.com/group/topic/509973380/",
+          "metrics": {
+            "replies": 11
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1tL2jzFEkm",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "【 常华森夏飞雪 】20261225 新聊斋直播（ 常华森 cut）",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 森刻记录",
+          "publishTimeBJT": "2026-12-27 19:39",
+          "actualDate": "2026-12-27",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1tL2jzFEkm",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/fce1a7153f94473af6ee3a5ccd6eef655ceaf9d5.jpg"
+          ],
+          "mediaLabel": "时长 23:24",
+          "metrics": {
+            "play": 241,
+            "danmaku": 0,
+            "favorites": 6
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1eK2jzKE2E",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "【procreate】绘画练习——踏破铁鞋无处觅",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 鱼兮lala",
+          "publishTimeBJT": "2026-12-27 19:13",
+          "actualDate": "2026-12-27",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1eK2jzKE2E",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/e61ed6c87579cbc23e31a483a8407569bf16795f.jpg"
+          ],
+          "mediaLabel": "时长 0:51",
+          "metrics": {
+            "play": 84,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV18o2jzwEML",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "三尺微命也 | 夏飞雪 /徐明瑞友情向",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 水边的红鸟",
+          "publishTimeBJT": "2026-12-27 17:43",
+          "actualDate": "2026-12-27",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV18o2jzwEML",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/4b1a59074a9bfd29e79b9fe698288e4c0cd0d11d.jpg"
+          ],
+          "mediaLabel": "时长 1:29",
+          "metrics": {
+            "play": 286,
+            "danmaku": 0,
+            "favorites": 22
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5380818916871941",
           "schemaVersion": 2,
