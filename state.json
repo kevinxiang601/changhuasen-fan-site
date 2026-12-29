@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798550549615,
-    "lastCutoffBJT": "2026-12-29 21:22 (北京时间)",
-    "lastRefreshAddedCount": 15,
+    "lastCutoffMs": 1798578380499,
+    "lastCutoffBJT": "2026-12-30 05:06 (北京时间)",
+    "lastRefreshAddedCount": 7,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -81,6 +81,246 @@
     }
   ],
   "digests": [
+    {
+      "date": "2026-12-30",
+      "cutoffTimeBJT": "2026-12-30 05:06 (北京时间)",
+      "windowDescription": "覆盖 2026-12-29 05:06 至 2026-12-30 05:06",
+      "hasReliableNewItems": true,
+      "topSummary": [
+        "🔥 热门看点（258赞）：感觉夏飞雪做错了零件事然后莫名其妙就要追妻火葬场了"
+      ],
+      "urgentDeadlines": [
+        "📺 今晚 18:00《新聊斋》双更",
+        "⏰ 微博之夜今日票 23:59 清零"
+      ],
+      "items": [
+        {
+          "id": "wb-5381557101268195",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "@23點零八分 分享",
+          "summary": "感觉夏飞雪做错了零件事然后莫名其妙就要追妻火葬场了",
+          "platform": "微博",
+          "account": "@23點零八分",
+          "publishTimeBJT": "2026-12-29 20:17",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381557101268195",
+          "images": [],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 14,
+            "comments": 41,
+            "likes": 258
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381582871331242",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "@yl哒哒哒 分享",
+          "summary": "常华森演戏我很喜欢的一点是非常克制的生活化演技，举重若轻地演出浓烈情感，我真的是怕了当下男明星们追求的晋江式演技了。。。",
+          "platform": "微博",
+          "account": "@yl哒哒哒",
+          "publishTimeBJT": "2026-12-29 22:00",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381582871331242",
+          "images": [],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 22,
+            "comments": 10,
+            "likes": 225
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381550686342448",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "@竹汐瓜_好运连连blisss 分享",
+          "summary": "辜负他删他戏份的人 您有心吗",
+          "platform": "微博",
+          "account": "@竹汐瓜_好运连连blisss",
+          "publishTimeBJT": "2026-12-29 19:52",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381550686342448",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/008arFpMgy1ikhznioyudj30u01tiq94.jpg",
+            "https://wx4.sinaimg.cn/orj360/008arFpMly1ikhznra6o0j30k00zkq52.jpg"
+          ],
+          "mediaLabel": "视频 · 2图",
+          "metrics": {
+            "reposts": 15,
+            "comments": 12,
+            "likes": 134
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1rn2gzaEXz",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "爱痛交织",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 西间月",
+          "publishTimeBJT": "2026-12-29 23:36",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1rn2gzaEXz",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/78e8e9129ae23cf6ccae98c6162fcac75a2c090d.jpg"
+          ],
+          "mediaLabel": "时长 0:26",
+          "metrics": {
+            "play": 11,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1jc2TzUEtx",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "亲爱的，要抱紧，用尽全身的力气#新聊斋 #张淼怡 # 常华森 #喜悦 # 夏飞雪 #宋祖儿#陈小纭",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 爱浪少年",
+          "publishTimeBJT": "2026-12-29 14:24",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1jc2TzUEtx",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/7315ee5a98429e6d1387434f763d9eb4e3d46720.jpg"
+          ],
+          "mediaLabel": "时长 0:43",
+          "metrics": {
+            "play": 413,
+            "danmaku": 0,
+            "favorites": 4
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1y22PznEwb",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "夏飞雪 都快急哭了",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 西间月",
+          "publishTimeBJT": "2026-12-29 12:40",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1y22PznEwb",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/065c97782a718d8535a8319fb50bd8125c774b06.jpg"
+          ],
+          "mediaLabel": "时长 0:26",
+          "metrics": {
+            "play": 480,
+            "danmaku": 0,
+            "favorites": 5
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1Xw2AzhEN8",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "你转身便随风去也",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 下落不明luck",
+          "publishTimeBJT": "2026-12-29 08:23",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1Xw2AzhEN8",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/7fab45288392f5860a044c2f2cedf077a039a6c4.jpg"
+          ],
+          "mediaLabel": "时长 0:52",
+          "metrics": {
+            "play": 224,
+            "danmaku": 0,
+            "favorites": 9
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "cutoffTimeBJT": "2026-12-29 21:22 (北京时间)",
@@ -5672,11 +5912,11 @@
           35,
           40
         ],
-        "status": "即将上线",
+        "status": "待播",
         "highlight": "终章高潮，破除宿命与归属感收束"
       }
     ],
-    "airedEpisodes": 31
+    "airedEpisodes": 29
   },
   "checkins": {
     "tasks": [
