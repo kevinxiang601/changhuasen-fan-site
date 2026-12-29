@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798518922540,
-    "lastCutoffBJT": "2026-12-29 12:35 (北京时间)",
-    "lastRefreshAddedCount": 8,
+    "lastCutoffMs": 1798550549615,
+    "lastCutoffBJT": "2026-12-29 21:22 (北京时间)",
+    "lastRefreshAddedCount": 15,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,19 +83,518 @@
   "digests": [
     {
       "date": "2026-12-29",
-      "cutoffTimeBJT": "2026-12-29 12:35 (北京时间)",
+      "cutoffTimeBJT": "2026-12-29 21:22 (北京时间)",
       "windowDescription": "覆盖 2026-12-28 05:26 至 2026-12-29 05:26",
       "hasReliableNewItems": true,
       "topSummary": [
-        "🌟 常华森本人（12-27 20:13）：「给大家送纸来了🧻🧻🧻」",
-        "🎬 工作室更新（9图）：花开花落为情生，一曲唱罢新篇始。执手同行，纵有万难皆可平。 @常华森",
+        "🔴 直播看点（@常华森）：半夜唱戏本就蹊跷，偏偏小狐狸还爱凑热闹！这下哪还坐得住？速来直播间，随夏飞雪一探鬼戏台！ #新聊斋# 常华森的微博直播",
+        "🌟 常华森本人（12-29 20:37）：「那就🧻多来一点 🧻🧻🧻🧻🧻🧻🧻」",
+        "🎬 工作室更新（9图）：寻心迹，见真相，看夏飞雪 @常华森 如何破开命运这无解的伏笔！",
         "🔥 热门看点（742赞）：#新聊斋有效播放量破3亿# · 新聊斋 #新聊斋有效播放量破3亿# 据猫眼专业版数据， @张淼怡 @常华森 领衔主演（按姓氏笔画排序）剧集《…"
       ],
       "urgentDeadlines": [
+        "🔴 直播提醒：@常华森 预告直播",
         "📺 今晚 18:00《新聊斋》双更",
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5381565833282418",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "寻心迹，见真相，看夏飞雪 @常华森 如何破开命运这无解的伏笔！",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-29 20:52",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381565833282418",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1iki1ddg7xcj32w01xcu0z.jpg",
+            "https://wx1.sinaimg.cn/orj360/008gyNjpgy1iki1duelioj32w01xchdu.jpg",
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1iki1dybiqhj32w01xcnpf.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 41,
+            "comments": 39,
+            "likes": 314
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381562117652951",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": true,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "常华森本人发声",
+          "summary": "那就🧻多来一点 🧻🧻🧻🧻🧻🧻🧻",
+          "platform": "微博",
+          "account": "@常华森",
+          "publishTimeBJT": "2026-12-29 20:37",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381562117652951",
+          "images": [
+            "https://wx1.sinaimg.cn/thumbnail/005Lq3P4ly8ik1vs67nc4j30u00u0wkw.jpg"
+          ],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 227,
+            "comments": 2380,
+            "likes": 3237
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381522467066768",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "❣️ #常华森夏飞雪雪条补给站# 风吹旧梦，月照孤影。真相揭露那刻，夏飞雪 @常华森 有释怀有悲叹有哀愁💧",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-29 18:00",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381522467066768",
+          "images": [
+            "https://wx4.sinaimg.cn/orj480/008gyNjpgy1ikhwfi7krij32yo1o0kjl.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 121,
+            "comments": 85,
+            "likes": 829
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381507361276755",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": true,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋好戏连台#",
+          "summary": "半夜唱戏本就蹊跷，偏偏小狐狸还爱凑热闹！这下哪还坐得住？速来直播间，随夏飞雪一探鬼戏台！ #新聊斋# 常华森的微博直播",
+          "platform": "微博",
+          "account": "@常华森",
+          "publishTimeBJT": "2026-12-29 17:00",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381507361276755",
+          "images": [
+            "https://wx3.sinaimg.cn/large/74f67c55ly8ikhm5kjbqwj20k00qo11h.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 124,
+            "comments": 1199,
+            "likes": 2086
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋好戏连台",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381490485497276",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "⛓️ #常华森夏飞雪雪条补给站# 狐仙谷发来一则「雪」消息👀夏飞雪 @常华森 被困，血库库存告急中…",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-29 15:52",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381490485497276",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikhsq9l8a5j31hc140130.jpg",
+            "https://wx1.sinaimg.cn/orj360/008gyNjpgy1ikhsqhkohyj31hc140n7b.jpg",
+            "https://wx2.sinaimg.cn/orj360/008gyNjpgy1ikhsqmryxxj31hc140gve.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 332,
+            "comments": 255,
+            "likes": 1425
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381563502299619",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "这次雪条真的告急了 给雪雪补点",
+          "platform": "微博",
+          "account": "@球球不感冒",
+          "publishTimeBJT": "2026-12-29 20:43",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381563502299619",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/008J1YK6ly1iki14r07r3j32si2bctvq.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 70,
+            "comments": 54,
+            "likes": 518
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381363911098796",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#北京大视听和你说早安#",
+          "summary": "想要在人间行走，需要谨记四个字：人心似海。 ——北京市广电局重点资助项目、“北京大视听”重点文艺项目《新聊斋》领衔主演（按姓氏笔画排序）： @张淼怡 @常华森",
+          "platform": "微博",
+          "account": "@首都广电",
+          "publishTimeBJT": "2026-12-29 07:30",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381363911098796",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/9bab9049ly1ikd7cthlfkj20yi1a0b29.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 19,
+            "comments": 37,
+            "likes": 290
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "北京大视听和你说早安",
+            "新聊斋"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381533793518418",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "@吾妻千晓 分享",
+          "summary": "“动手吧” “解契吧” 夏飞雪＊千晓",
+          "platform": "微博",
+          "account": "@吾妻千晓",
+          "publishTimeBJT": "2026-12-29 18:45",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381533793518418",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008v7W5Qgy1ikhxpzzr53j31v01eatm4.jpg",
+            "https://wx2.sinaimg.cn/orj360/008v7W5Qgy1ikhxq21jo0j31hc140drn.jpg"
+          ],
+          "mediaLabel": "2图",
+          "metrics": {
+            "reposts": 10,
+            "comments": 35,
+            "likes": 154
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "千晓"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381550587251723",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋#",
+          "summary": "完全杀破狼 常华森·夏飞雪",
+          "platform": "微博",
+          "account": "@与易歌-",
+          "publishTimeBJT": "2026-12-29 19:51",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381550587251723",
+          "images": [
+            "https://wx2.sinaimg.cn/orj360/9399fc27ly1ikhznp70usj21hc0u0aeu.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 40,
+            "comments": 7,
+            "likes": 67
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "douban-510159405",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "首页这群人我只敢抄常华森的卷子",
+          "summary": "",
+          "platform": "豆瓣",
+          "account": "豆瓣无定岛",
+          "publishTimeBJT": "2026-12-29 19:36",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.douban.com/group/topic/510159405/",
+          "metrics": {
+            "replies": 15
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "douban-510123385",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "董思成，赖伟明，常华森以后应该都很好接饼，笔画很多",
+          "summary": "",
+          "platform": "豆瓣",
+          "account": "你摸着良心说",
+          "publishTimeBJT": "2026-12-29 13:43",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.douban.com/group/topic/510123385/",
+          "metrics": {
+            "replies": 8
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1np1fzaEur",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "古早武侠男主",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 西间月",
+          "publishTimeBJT": "2026-12-29 21:22",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1np1fzaEur",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/d25b2b70f953005393d3bb33fdd97d9b00e89672.jpg"
+          ],
+          "mediaLabel": "时长 0:13",
+          "metrics": {
+            "play": 0,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1YD2Tz5EZM",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "喜悦主动献吻 飞雪 #新聊斋# 常华森 #张淼怡",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 在那河畔的少年",
+          "publishTimeBJT": "2026-12-29 21:16",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1YD2Tz5EZM",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/a00204af484563d31e85011d893812b62e980005.jpg"
+          ],
+          "mediaLabel": "时长 1:6",
+          "metrics": {
+            "play": 5,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1EJ2MzsE1A",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "喜悦恢复了记忆，原来 夏飞雪 是鲨母仇人，早就知道喜悦的身份故意接近自己，两个人要开虐了【新聊斋】",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 才貌双全的幸运儿",
+          "publishTimeBJT": "2026-12-29 20:07",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1EJ2MzsE1A",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/b72210f231ce787be6c1d9ac55f2767a94346291.jpg"
+          ],
+          "mediaLabel": "时长 2:37",
+          "metrics": {
+            "play": 615,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1Tk2MzzEZR",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "原来龙飞并非喜悦的亲哥哥，龙飞把所有的真相都告诉了白霜， 夏飞雪 知道自己活不久了",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 才貌双全的幸运儿",
+          "publishTimeBJT": "2026-12-29 19:03",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1Tk2MzzEZR",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/b87ae75cf85b6d03bc20150d22e8463e370d46f6.jpg"
+          ],
+          "mediaLabel": "时长 2:1",
+          "metrics": {
+            "play": 2152,
+            "danmaku": 0,
+            "favorites": 6
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5381433275188708",
           "schemaVersion": 2,
@@ -5164,7 +5663,7 @@
           28,
           34
         ],
-        "status": "即将上线",
+        "status": "热播中",
         "highlight": "鬼魅迷局与家族咒印线索浮现"
       },
       {
@@ -5173,11 +5672,11 @@
           35,
           40
         ],
-        "status": "待播",
+        "status": "即将上线",
         "highlight": "终章高潮，破除宿命与归属感收束"
       }
     ],
-    "airedEpisodes": 27
+    "airedEpisodes": 31
   },
   "checkins": {
     "tasks": [
