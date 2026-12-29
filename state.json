@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798493203897,
-    "lastCutoffBJT": "2026-12-29 05:26 (北京时间)",
-    "lastRefreshAddedCount": 10,
+    "lastCutoffMs": 1798518922540,
+    "lastCutoffBJT": "2026-12-29 12:35 (北京时间)",
+    "lastRefreshAddedCount": 8,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,11 +83,12 @@
   "digests": [
     {
       "date": "2026-12-29",
-      "cutoffTimeBJT": "2026-12-29 05:26 (北京时间)",
+      "cutoffTimeBJT": "2026-12-29 12:35 (北京时间)",
       "windowDescription": "覆盖 2026-12-28 05:26 至 2026-12-29 05:26",
       "hasReliableNewItems": true,
       "topSummary": [
-        "🎬 工作室更新（9图）：是非标尺判不定世间情意，宿命谜题何解？ 叹息，殊途二字多思量 @常华森",
+        "🌟 常华森本人（12-27 20:13）：「给大家送纸来了🧻🧻🧻」",
+        "🎬 工作室更新（9图）：花开花落为情生，一曲唱罢新篇始。执手同行，纵有万难皆可平。 @常华森",
         "🔥 热门看点（742赞）：#新聊斋有效播放量破3亿# · 新聊斋 #新聊斋有效播放量破3亿# 据猫眼专业版数据， @张淼怡 @常华森 领衔主演（按姓氏笔画排序）剧集《…"
       ],
       "urgentDeadlines": [
@@ -95,6 +96,281 @@
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5381433275188708",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "花开花落为情生，一曲唱罢新篇始。执手同行，纵有万难皆可平。 @常华森",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-29 12:05",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381433275188708",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/008gyNjpgy1ikhm648ctrj32dc3k0e83.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikhm67ggxoj32dc3k07wj.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikhm60mv5hj32dc3k0x6r.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 24,
+            "comments": 27,
+            "likes": 206
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5380831164239204",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": true,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "常华森本人发声",
+          "summary": "给大家送纸来了🧻🧻🧻",
+          "platform": "微博",
+          "account": "@常华森",
+          "publishTimeBJT": "2026-12-27 20:13",
+          "actualDate": "2026-12-27",
+          "isDelayed": true,
+          "originalDate": "2026-12-27",
+          "url": "https://m.weibo.cn/detail/5380831164239204",
+          "images": [
+            "https://wx1.sinaimg.cn/thumbnail/005Lq3P4ly8ik1vs67nc4j30u00u0wkw.jpg"
+          ],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 609,
+            "comments": 2355,
+            "likes": 6307
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381388321950966",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#剧集角色新媒体指数#",
+          "summary": "12月28日 #剧集角色新媒体指数# Top 20：夏飞雪/新聊斋、刘美顺/美顺与长生、林三酒/明日乐园、喜悦/新聊斋、云初/云初令、罗迅/心诉、朱瞻基/两京十五日、陈岩/此刻的生活、辛丽花/紫色大丽花、越央央|希音/古乐风华录分列前十。",
+          "platform": "微博",
+          "account": "@Vlinkage",
+          "publishTimeBJT": "2026-12-29 09:07",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381388321950966",
+          "images": [
+            "https://wx2.sinaimg.cn/orj360/79aba393gy1ikhe6znwhsj21qi2p8e81.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 71,
+            "comments": 34,
+            "likes": 514
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "剧集角色新媒体指数",
+            "新聊斋",
+            "夏飞雪",
+            "古乐风华录"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381071036222454",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪#",
+          "summary": "截止到今天，常华森和粉丝及亲友给新聊斋云包场超85000座，夏飞雪角色热度953万位列剧内断层第一，都是真金白银投入。同时常华森粉丝每天号召挂播发弹幕冲热度，全力支持剧集热度冲新高。纵然中间因为戏份和花絮少有些委屈，但粉丝对外一直爱剧护剧，在各平台发帖宣传夸新聊斋。我要夸夸森毛们真的很棒很团结，也很有大局观👍如今新聊斋热度已连续破26000，进入腾讯爱看俱乐部，足以证明常华森担得起男主剧，常华森粉丝当得起男主剧粉丝。这些成绩和投入，希望平台、公司、剧方和制作团队都能看清楚，常华森又高又帅演技好勤恳努力，观众缘很好，期待今后常华森能带来更多好剧好角色 @腾讯视频 @东方飞云国际影视 @新聊斋官微 @沙维琪 @浩瀚娱乐 @刘大腕儿 @常华森Waston工作室",
+          "platform": "微博",
+          "account": "@白丹丹儿",
+          "publishTimeBJT": "2026-12-28 12:06",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381071036222454",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/68660c59gy1ikggg1echaj20rf0kjmzj.jpg",
+            "https://wx1.sinaimg.cn/orj360/68660c59gy1ikgg4sf0a4j26683h04r7.jpg",
+            "https://wx2.sinaimg.cn/orj360/68660c59gy1ikgg4ni8tbj2140140aei.jpg"
+          ],
+          "mediaLabel": "3图",
+          "metrics": {
+            "reposts": 49,
+            "comments": 20,
+            "likes": 291
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪",
+            "常华森新聊斋",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1P62wz2Exe",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "【 夏飞雪 】总有一天我会回到老故乡",
+          "summary": "歌词排版：@白迟憋摸鱼了哇 BGM：李宇春-大梦归离",
+          "platform": "B站",
+          "account": "UP主 朔宁_月惟朔",
+          "publishTimeBJT": "2026-12-29 00:41",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1P62wz2Exe",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/19cf0e62a1c0daa89a2324a5ec42a66dac63d02e.jpg"
+          ],
+          "mediaLabel": "时长 3:16",
+          "metrics": {
+            "play": 200,
+            "danmaku": 0,
+            "favorites": 8
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1gw2cz9E8u",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "苏昌河| 夏飞雪 “不如我来教你，做点有意思的事”",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 苏狸阮棠",
+          "publishTimeBJT": "2026-12-28 20:18",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1gw2cz9E8u",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/025610e2855703822bba167de2a4b01e4c1926f0.jpg"
+          ],
+          "mediaLabel": "时长 1:32",
+          "metrics": {
+            "play": 485,
+            "danmaku": 0,
+            "favorites": 12
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1Fm2FzPETa",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "明天要开虐了…… 夏飞雪 自从知道一生一死之后就没打算自己活吧",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 森味花生",
+          "publishTimeBJT": "2026-12-28 19:19",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1Fm2FzPETa",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/941b85aff298fd4f1a1144906820ebfcd05a99f7.jpg"
+          ],
+          "mediaLabel": "时长 0:12",
+          "metrics": {
+            "play": 1178,
+            "danmaku": 0,
+            "favorites": 6
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1Vo2pzxEkq",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "保护你已成为我的本能！#新聊斋 #张淼怡 # 常华森 #喜悦 # 夏飞雪",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 爱浪少年",
+          "publishTimeBJT": "2026-12-28 12:32",
+          "actualDate": "2026-12-28",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1Vo2pzxEkq",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/0770ef7ceb18a4ba71bd800cf5e5d427766d5c00.jpg"
+          ],
+          "mediaLabel": "时长 0:27",
+          "metrics": {
+            "play": 397,
+            "danmaku": 0,
+            "favorites": 5
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5381189099591144",
           "schemaVersion": 2,
