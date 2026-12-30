@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798578380499,
-    "lastCutoffBJT": "2026-12-30 05:06 (北京时间)",
-    "lastRefreshAddedCount": 7,
+    "lastCutoffMs": 1798600731082,
+    "lastCutoffBJT": "2026-12-30 11:18 (北京时间)",
+    "lastRefreshAddedCount": 5,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,10 +83,11 @@
   "digests": [
     {
       "date": "2026-12-30",
-      "cutoffTimeBJT": "2026-12-30 05:06 (北京时间)",
+      "cutoffTimeBJT": "2026-12-30 11:18 (北京时间)",
       "windowDescription": "覆盖 2026-12-29 05:06 至 2026-12-30 05:06",
       "hasReliableNewItems": true,
       "topSummary": [
+        "🎬 工作室更新（9图）：随叫燧到！治愈Buff拉满开启看雪的一天",
         "🔥 热门看点（258赞）：感觉夏飞雪做错了零件事然后莫名其妙就要追妻火葬场了"
       ],
       "urgentDeadlines": [
@@ -94,6 +95,171 @@
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5381770998450814",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#周森见#",
+          "summary": "随叫燧到！治愈Buff拉满开启看雪的一天",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-30 10:27",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381770998450814",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/008gyNjpgy1ikioylobemj32dc35se81.jpg",
+            "https://wx2.sinaimg.cn/orj360/008gyNjpgy1ikioynntmjj31o02807wh.jpg",
+            "https://wx2.sinaimg.cn/orj360/008gyNjpgy1ikioysmsgoj32522us1ky.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 199,
+            "comments": 191,
+            "likes": 727
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "周森见",
+            "常华森张燧",
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1JJ2MzsEsz",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "[揽金银 掌权柄]-苏昌河",
+          "summary": "歌词排版：by @叩莲",
+          "platform": "B站",
+          "account": "UP主 哈哈哈哈hhhooo",
+          "publishTimeBJT": "2026-12-29 20:08",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1JJ2MzsEsz",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/35f8396c88f140aa3be5fd2c3807c9decf9149a2.jpg"
+          ],
+          "mediaLabel": "时长 0:26",
+          "metrics": {
+            "play": 108,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1H52MzZEvt",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "情藏肝胆，义照山河！",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 娑婆听禅",
+          "publishTimeBJT": "2026-12-29 20:03",
+          "actualDate": "2026-12-29",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1H52MzZEvt",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/b229c5bf5d1abd6657bec4b5353a451ef8be03de.jpg"
+          ],
+          "mediaLabel": "时长 0:34",
+          "metrics": {
+            "play": 116,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1Xz2cztEXX",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "都来严肃品鉴 夏飞雪 的美貌，这个bgm真对味儿",
+          "summary": "兴许你没看过新聊斋，但你一定听说过夏飞雪",
+          "platform": "B站",
+          "account": "UP主 -2hy-",
+          "publishTimeBJT": "2026-12-29 02:17",
+          "actualDate": "2026-12-29",
+          "isDelayed": true,
+          "originalDate": "2026-12-29",
+          "url": "https://www.bilibili.com/video/BV1Xz2cztEXX",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/1a18549af5bb5d57e717c975214ba65c6c71683c.jpg"
+          ],
+          "mediaLabel": "时长 0:16",
+          "metrics": {
+            "play": 113,
+            "danmaku": 0,
+            "favorites": 6
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1c12wzVEY2",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "夏飞雪 这一刻是风动还是你的心动【新聊斋】",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 暴躁狗姐",
+          "publishTimeBJT": "2026-12-29 00:02",
+          "actualDate": "2026-12-29",
+          "isDelayed": true,
+          "originalDate": "2026-12-29",
+          "url": "https://www.bilibili.com/video/BV1c12wzVEY2",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/c9cdd1bc4adc0f1624af5d120b3de0728bd692de.jpg"
+          ],
+          "mediaLabel": "时长 0:34",
+          "metrics": {
+            "play": 147,
+            "danmaku": 0,
+            "favorites": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5381557101268195",
           "schemaVersion": 2,
