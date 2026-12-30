@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798600731082,
-    "lastCutoffBJT": "2026-12-30 11:18 (北京时间)",
-    "lastRefreshAddedCount": 5,
+    "lastCutoffMs": 1798630695353,
+    "lastCutoffBJT": "2026-12-30 19:38 (北京时间)",
+    "lastRefreshAddedCount": 10,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,18 +83,352 @@
   "digests": [
     {
       "date": "2026-12-30",
-      "cutoffTimeBJT": "2026-12-30 11:18 (北京时间)",
+      "cutoffTimeBJT": "2026-12-30 19:38 (北京时间)",
       "windowDescription": "覆盖 2026-12-29 05:06 至 2026-12-30 05:06",
       "hasReliableNewItems": true,
       "topSummary": [
-        "🎬 工作室更新（9图）：随叫燧到！治愈Buff拉满开启看雪的一天",
-        "🔥 热门看点（258赞）：感觉夏飞雪做错了零件事然后莫名其妙就要追妻火葬场了"
+        "🎬 工作室更新（视频）：🗡️ #常华森夏飞雪雪条补给站# 过往种种，皆能一剑破之，但夏飞雪 @常华森 心里那份苦涩却无法剔除。",
+        "🔥 热门看点（2944赞）：#新聊斋# · 喜悦 @张淼怡 一心笃信夏飞雪 @常华森 ，白霜 @张璇0616 解开喜悦的记忆枷锁，往事翻涌。"
       ],
       "urgentDeadlines": [
         "📺 今晚 18:00《新聊斋》双更",
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5381889552811162",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "🗡️ #常华森夏飞雪雪条补给站# 过往种种，皆能一剑破之，但夏飞雪 @常华森 心里那份苦涩却无法剔除。",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-30 18:18",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381889552811162",
+          "images": [
+            "https://wx2.sinaimg.cn/orj480/008gyNjply1ikj2kvjovlj31hc0u0djg.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 56,
+            "comments": 63,
+            "likes": 601
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381859708241937",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "太虐了决定再翻点不一样的雪缓缓 @常华森 乌云乌云快走开，风火雷电破！",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-30 16:20",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381859708241937",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/008gyNjpgy1ikiz5lmuefj31hc140k51.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikiz5mjm38j31hc140amk.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikiz5niax7j31hc140k2a.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 167,
+            "comments": 150,
+            "likes": 1243
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381808573386680",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "竭尽所能，救人渡己。夏飞雪 @常华森 身负使命，唯愿坚守道义，无愧于心。",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-30 12:56",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381808573386680",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikit49worjj32dc3k04qs.jpg",
+            "https://wx2.sinaimg.cn/orj360/008gyNjpgy1ikit4kixk8j32dc3k0nph.jpg",
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikit5avs22j32dc3k0kjo.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 71,
+            "comments": 62,
+            "likes": 715
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381809351167945",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋#",
+          "summary": "喜悦 @张淼怡 一心笃信夏飞雪 @常华森 ，白霜 @张璇0616 解开喜悦的记忆枷锁，往事翻涌。喜悦知晓夏飞雪是弑母仇人的后人，旧仇与爱恋交织，一时无法接受，心痛晕厥。小妖好担心😭！ @腾讯视频 独家热播。 打开腾讯视频搜索“斋家追剧”领卡免费看剧，追剧不等待！戳链直领：",
+          "platform": "微博",
+          "account": "@新聊斋官微",
+          "publishTimeBJT": "2026-12-30 13:00",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381809351167945",
+          "images": [
+            "https://wx1.sinaimg.cn/orj480/008GnCRcly1ikhyrdaxdmj31400u0ac7.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 21,
+            "comments": 106,
+            "likes": 2944
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381899947872171",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋#",
+          "summary": "水波轻漾，夜色温柔。“风花雪悦” @张淼怡 @常华森 并肩闲谈。过往无数险境，都是夏飞雪护着喜悦，如今喜悦也有能力为夏飞雪托底了！心动难抑，爱意难藏，这个吻，小妖等了好久！ @腾讯视频 独家热播。 打开腾讯视频搜索“斋家追剧”领卡免费看剧，追剧不等待！戳链直领：",
+          "platform": "微博",
+          "account": "@新聊斋官微",
+          "publishTimeBJT": "2026-12-30 19:00",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5381899947872171",
+          "images": [
+            "https://wx1.sinaimg.cn/orj480/008GnCRcly1ikhyziynucj31hc0u0ac2.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 7,
+            "comments": 72,
+            "likes": 789
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "douban-510230142",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "第一次看常华森的剧，追到今天32集了",
+          "summary": "",
+          "platform": "豆瓣",
+          "account": "聊斋",
+          "publishTimeBJT": "2026-12-30 13:53",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.douban.com/group/topic/510230142/",
+          "metrics": {
+            "replies": 9
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV19X2CzUEXu",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "夏飞雪 死皮赖脸的缠着喜悦，都会说情话了，想陪着她寻找父亲，喜悦无法放下对 飞雪 的恨， 夏飞雪 却说恨比爱长久【新聊斋】",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 才貌双全的幸运儿",
+          "publishTimeBJT": "2026-12-30 19:26",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV19X2CzUEXu",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/e51f351963c51aa46991fb4e516ddb8a7c8d106d.jpg"
+          ],
+          "mediaLabel": "时长 2:20",
+          "metrics": {
+            "play": 113,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1iS2CzDE5x",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "【新聊斋】族长看出喜悦放不下 夏飞雪 ，可他身受重伤又有咒印已经命不久矣，自己只能睁只眼闭只眼",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 猫贪余温QWE",
+          "publishTimeBJT": "2026-12-30 19:19",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1iS2CzDE5x",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/5c3464614f3e5f6c510cd6ae7873d88d43c8abf4.jpg"
+          ],
+          "mediaLabel": "时长 2:49",
+          "metrics": {
+            "play": 213,
+            "danmaku": 0,
+            "favorites": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1Wj2yzPEXe",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "喜悦亲手鲨了 夏飞雪 为母亲报仇， 飞雪 没有反抗任她刺了一剑，俩人终究走到刀剑相向的一步【新聊斋】",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 才貌双全的幸运儿",
+          "publishTimeBJT": "2026-12-30 18:23",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1Wj2yzPEXe",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/a3ad1eb62eef3312b6beef8aa14afd3475989b52.jpg"
+          ],
+          "mediaLabel": "时长 1:52",
+          "metrics": {
+            "play": 581,
+            "danmaku": 0,
+            "favorites": 4
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1W72yzaEyB",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "没想到 夏飞雪 也是阴湿男鬼超爱喜悦，就算你不爱我了，但是你恨我就代表你还在意我#新聊斋# 常华森 #张淼怡",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 在那河畔的少年",
+          "publishTimeBJT": "2026-12-30 18:21",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1W72yzaEyB",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/e184539b2bd3b950a788d42509f22882e260dcf4.jpg"
+          ],
+          "mediaLabel": "时长 0:44",
+          "metrics": {
+            "play": 223,
+            "danmaku": 0,
+            "favorites": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5381770998450814",
           "schemaVersion": 2,
@@ -6078,11 +6412,11 @@
           35,
           40
         ],
-        "status": "待播",
+        "status": "即将上线",
         "highlight": "终章高潮，破除宿命与归属感收束"
       }
     ],
-    "airedEpisodes": 29
+    "airedEpisodes": 33
   },
   "checkins": {
     "tasks": [
