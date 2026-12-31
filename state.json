@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798657948911,
-    "lastCutoffBJT": "2026-12-31 03:12 (北京时间)",
-    "lastRefreshAddedCount": 11,
+    "lastCutoffMs": 1798687797467,
+    "lastCutoffBJT": "2026-12-31 11:29 (北京时间)",
+    "lastRefreshAddedCount": 8,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,11 +83,11 @@
   "digests": [
     {
       "date": "2026-12-31",
-      "cutoffTimeBJT": "2026-12-31 03:12 (北京时间)",
+      "cutoffTimeBJT": "2026-12-31 11:29 (北京时间)",
       "windowDescription": "覆盖 2026-12-30 03:12 至 2026-12-31 03:12",
       "hasReliableNewItems": true,
       "topSummary": [
-        "🎬 工作室更新（9图）：深渊锁，困因果，逃不开的劫如何解？ 孤剑行，破迷障，化不去的怨何处平？ 随夏飞雪 @常华森 一起寻找破局之路！",
+        "🎬 工作室更新（1图）：🗓️ #常华森夏飞雪雪条补给站# 新一期飞雪破局手札掉落🌟 戏台上的旧曲，尚未落幕；尘封的冤情，仍待揭开。",
         "🔥 热门看点（2043赞）：#新聊斋# · “风花雪悦”情感之路好坎坷！喜悦 @张淼怡 知晓夏飞雪 @常华森 是弑母仇人的后人，"
       ],
       "urgentDeadlines": [
@@ -95,6 +95,273 @@
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5382147978299234",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "🗓️ #常华森夏飞雪雪条补给站# 新一期飞雪破局手札掉落🌟 戏台上的旧曲，尚未落幕；尘封的冤情，仍待揭开。跟着夏飞雪 @常华森 继续在 #新聊斋# 中一步步探索，拼凑案情的真相吧🔍",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-31 11:25",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382147978299234",
+          "images": [
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikjw9loqr1j31jk330kjn.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 8,
+            "comments": 14,
+            "likes": 57
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382126578697175",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "工作室最新动态",
+          "summary": "岁序更替，步履不停。万象新始，静待更多可能。 @常华森 一月行程送上，如有变动，另行通知。",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-31 10:00",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382126578697175",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/008gyNjpgy1ikjfq44l42j318g270b29.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikjfq6jy9uj33h04mo1l3.jpg"
+          ],
+          "mediaLabel": "2图",
+          "metrics": {
+            "reposts": 86,
+            "comments": 144,
+            "likes": 1186
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381572681535309",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "@霖雨时ling 分享",
+          "summary": "我真是想问问编剧是用脚趾头想出来的剧情吗？我就知道这集出来女主绝对要被骂成筛子，前后剧情逻辑混乱自己前面写的设定后脚就忘，我真的不知道从何骂起了，要么你就好好来个反转，写明白女主的母亲并不是一个恶妖，她当时是另有隐情，是夏家人误会了她，这样女主如果要恨也有能恨的立场，现在你把女主一家写得一无是处，男主一家正道伟光，还让女主反而去怨恨男主，女主能不被骂吗？前面男主知道女主是杀害自己父母凶手的后人，但是因为看到喜悦的善良，还是没有对她动手，但是现在反而女主知道真相之后突然就失智了，也不管和夏飞雪之间的情谊了，现在正是感情最浓烈的时候，你让她就这样对夏飞雪拔剑相向，你觉得这个剧情合理吗？明知道怎么把人设写得更讨喜，还要把女主写成这样，我真不知道编剧是怎么想的。。。现在女主被骂成这样你满意了吧",
+          "platform": "微博",
+          "account": "@霖雨时ling",
+          "publishTimeBJT": "2026-12-29 21:19",
+          "actualDate": "2026-12-29",
+          "isDelayed": true,
+          "originalDate": "2026-12-29",
+          "url": "https://m.weibo.cn/detail/5381572681535309",
+          "images": [
+            "https://wx4.sinaimg.cn/thumbnail/008Jww8uly8ikaub9sqi8j30u00ykq5a.jpg"
+          ],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 1,
+            "comments": 24,
+            "likes": 263
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382135773136171",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森张燧#",
+          "summary": "啊啊啊！新年快乐！ 有乖乖看森毛写的祝福语 还停下来跟大家打招呼了🥺",
+          "platform": "微博",
+          "account": "@丨多喝水丨少生气",
+          "publishTimeBJT": "2026-12-31 10:37",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382135773136171",
+          "images": [
+            "https://wx4.sinaimg.cn/orj480/007aK5byly1ikjvcakfo7j30u01hctbl.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 45,
+            "comments": 27,
+            "likes": 110
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森张燧",
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1sR2yzTENs",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "媳妇 快 狠一个让他们看看你有多爱我",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 令吾剪不丸",
+          "publishTimeBJT": "2026-12-31 00:36",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1sR2yzTENs",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/45f3933597f146216fc2a92f164884f62f0d892c.jpg"
+          ],
+          "mediaLabel": "时长 0:15",
+          "metrics": {
+            "play": 144,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1oG21z9ERp",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "事已至此来回顾一下纸 飞雪 和小昌河吧",
+          "summary": "其实本来准备了一个好贴男女主的bgm想等吻戏素材有了就剪的，被狠狠创飞了唉，需要调理一下 歌排：听风筝的远游",
+          "platform": "B站",
+          "account": "UP主 水边的红鸟",
+          "publishTimeBJT": "2026-12-30 23:43",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1oG21z9ERp",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/a2325c424b39ec962ba26d742a9476332a6fdfea.jpg"
+          ],
+          "mediaLabel": "时长 0:22",
+          "metrics": {
+            "play": 114,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1ig2CzEEbf",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "爱殇|风花雪悦催泪向",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 幺哥的2分钱梅子酒",
+          "publishTimeBJT": "2026-12-30 20:22",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1ig2CzEEbf",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/7bfe4a1fa085e8830f7fbb87cca154ab72440ac8.jpg"
+          ],
+          "mediaLabel": "时长 4:30",
+          "metrics": {
+            "play": 100,
+            "danmaku": 0,
+            "favorites": 4
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV15h2gzREr9",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "“虽是纸傀有主人的灵识却从未想过背叛他，直到舍命最后一刻还是劝他”",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 久沐追剧",
+          "publishTimeBJT": "2026-12-30 17:06",
+          "actualDate": "2026-12-30",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV15h2gzREr9",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/d9e965a04c66ccee8ac31838c66cd5c66a7cc616.jpg"
+          ],
+          "mediaLabel": "时长 3:39",
+          "metrics": {
+            "play": 244,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5381946383272184",
           "schemaVersion": 2,
