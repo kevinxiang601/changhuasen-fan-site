@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798687797467,
-    "lastCutoffBJT": "2026-12-31 11:29 (北京时间)",
-    "lastRefreshAddedCount": 8,
+    "lastCutoffMs": 1798718374347,
+    "lastCutoffBJT": "2026-12-31 19:59 (北京时间)",
+    "lastRefreshAddedCount": 12,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,11 +83,12 @@
   "digests": [
     {
       "date": "2026-12-31",
-      "cutoffTimeBJT": "2026-12-31 11:29 (北京时间)",
+      "cutoffTimeBJT": "2026-12-31 19:59 (北京时间)",
       "windowDescription": "覆盖 2026-12-30 03:12 至 2026-12-31 03:12",
       "hasReliableNewItems": true,
       "topSummary": [
-        "🎬 工作室更新（1图）：🗓️ #常华森夏飞雪雪条补给站# 新一期飞雪破局手札掉落🌟 戏台上的旧曲，尚未落幕；尘封的冤情，仍待揭开。",
+        "🌟 常华森本人（12-31 19:06）：「一起放烟花吗🎇」",
+        "🎬 工作室更新（4图）：新年倒计时！ @常华森 请大家看烟花啦🎆（猜猜写的什么",
         "🔥 热门看点（2043赞）：#新聊斋# · “风花雪悦”情感之路好坎坷！喜悦 @张淼怡 知晓夏飞雪 @常华森 是弑母仇人的后人，"
       ],
       "urgentDeadlines": [
@@ -95,6 +96,418 @@
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5382277334828110",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "工作室最新动态",
+          "summary": "新年倒计时！ @常华森 请大家看烟花啦🎆（猜猜写的什么",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-31 19:59",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382277334828110",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikkb3onmivj32c0340h7c.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikkb3nba3dj32al324e81.jpg",
+            "https://wx2.sinaimg.cn/orj360/008gyNjpgy1ikkb3hlyvpj323n2svb04.jpg"
+          ],
+          "mediaLabel": "4图",
+          "metrics": {
+            "reposts": 0,
+            "comments": 1,
+            "likes": 14
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382263951065719",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": true,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#非正式跨年派对#",
+          "summary": "一起放烟花吗🎇",
+          "platform": "微博",
+          "account": "@常华森",
+          "publishTimeBJT": "2026-12-31 19:06",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382263951065719",
+          "images": [
+            "https://wx2.sinaimg.cn/orj360/006aMxLygy1ikk9l1wciaj32c0340hdt.jpg",
+            "https://wx2.sinaimg.cn/orj360/006aMxLygy1ikk9ku3q1nj32c0340hdt.jpg",
+            "https://wx2.sinaimg.cn/orj360/006aMxLygy1ikk9kro017j32c03404qp.jpg"
+          ],
+          "mediaLabel": "4图",
+          "metrics": {
+            "reposts": 1074,
+            "comments": 3658,
+            "likes": 7924
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "非正式跨年派对",
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382248637666107",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "夏飞雪 @常华森 「夏」型人格已上线～从正数第一的“绷带”到完全不绷只需要这一条视频☝🏻",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-31 18:05",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382248637666107",
+          "images": [
+            "https://wx2.sinaimg.cn/orj480/008gyNjpgy1ikk7t7fxanj31hc0u0k8l.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 108,
+            "comments": 117,
+            "likes": 863
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382218026846530",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "旧案沉埋，龙踪隐匿； 随影寻途，终破迷局。 《小谢》章节启，随夏飞雪 @常华森 渡一场困局，昭一段旧冤🔗",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-31 16:03",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382218026846530",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/008gyNjpgy1ikk4bbzotfj33341iue86.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 64,
+            "comments": 86,
+            "likes": 771
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382262339410783",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋#",
+          "summary": "冷雨漫落，刀剑相向。喜悦 @张淼怡 一剑刺向夏飞雪 @常华森 ，恩怨至此一笔勾销，夏飞雪最后的心愿，是喜悦能够好好活下去。“风花雪悦”直接开虐，小妖怎么承受得了😭！ @腾讯视频 ，独家热播。",
+          "platform": "微博",
+          "account": "@新聊斋官微",
+          "publishTimeBJT": "2026-12-31 19:00",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382262339410783",
+          "images": [
+            "https://wx3.sinaimg.cn/orj480/008GnCRcly1ikj4j7j651j31hc0u03zt.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 1,
+            "comments": 27,
+            "likes": 266
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "小鹅陪你共团圆",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382274314930960",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "@好事花生-常华森 分享",
+          "summary": "生命是一片藏着无限可能的森， 愿你在其中自在生长，温柔而有力量。 祝你睡得安稳，身体康健，永远有奔赴前路的勇气，心境平和。 2027，祝大家平安顺遂，日日有光✨ 好事花生-常华森 的红包",
+          "platform": "微博",
+          "account": "@好事花生-常华森",
+          "publishTimeBJT": "2026-12-31 19:47",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382274314930960",
+          "images": [
+            "https://newimg.t.sinajs.cn/upload/festival/20260127/fshb_card_rightbj.png"
+          ],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 0,
+            "comments": 101,
+            "likes": 51
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381796925800782",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "@燕无鹊 分享",
+          "summary": "尽管内娱编剧依旧老土 但是新聊斋全剧最正常的人依然是夏飞雪 形象最好，最大红利依然也是夏飞雪 只是担心这剧长尾和评分。。。 毕竟男主实绩是要跟着男主走的",
+          "platform": "微博",
+          "account": "@燕无鹊",
+          "publishTimeBJT": "2026-12-30 12:10",
+          "actualDate": "2026-12-30",
+          "isDelayed": true,
+          "originalDate": "2026-12-30",
+          "url": "https://m.weibo.cn/detail/5381796925800782",
+          "images": [],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 0,
+            "comments": 24,
+            "likes": 161
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381624747524109",
+          "schemaVersion": 2,
+          "category": "线下公开活动与直播",
+          "credibility": "粉丝记录",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋观后感#",
+          "summary": "新聊斋 我的评分： #新聊斋观后感# #新聊斋# 老版聊斋单元剧最大的遗憾，是一个故事讲完，人物也就散了，观众记住了几个片段，却记不住一部完整的剧。这版《新聊斋》显然意识到了这个问题，它用“主线加单元”的结构做了一次升级。夏飞雪是出身捉妖世家的年轻捉妖师，喜悦是修行百年的白狐，一个持剑、一个化形，起初是追捕与被追捕的关系，却因为一桩古寺奇案被迫结伴，此后一路穿行市井、荒寺与古墓，在六个单元里充当见证者和参与者。 这种公路剧式的推进方式很聪明。每个单元独立成篇，新观众随时可以从任意一段入坑，不必补前情；而两位主角的身世、家族旧怨和彼此关系又在单元之间缓慢累积，追完一个故事，还会惦记下一段路上他们会怎样。六到七集的体量也控制得克制，冲突、反转和情感落点都在有限篇幅里完成，追剧没有负担。结构创新之外，它还让“人妖同行”本身成为主题线索：每到一处，两人都要重新面对同一个问题，妖一定是恶的吗，人是否有时比妖更可怕。 也正因为主线和单元彼此滋养，这部剧才区别于传统的短篇集，让人愿意跟着两位主角走完六段旅程。",
+          "platform": "微博",
+          "account": "@追星第一线",
+          "publishTimeBJT": "2026-12-30 00:46",
+          "actualDate": "2026-12-30",
+          "isDelayed": true,
+          "originalDate": "2026-12-30",
+          "url": "https://m.weibo.cn/detail/5381624747524109",
+          "images": [
+            "https://wx1.sinaimg.cn/large/008GnCRcly8ijtspya8slj30dw0dwtb6.jpg"
+          ],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 0,
+            "comments": 2,
+            "likes": 202
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋观后感",
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV15N2tziETY",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "所有人感受！",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 西间月",
+          "publishTimeBJT": "2026-12-31 19:47",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV15N2tziETY",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/f58c742d05784e70532338ecb3f319557a07b501.jpg"
+          ],
+          "mediaLabel": "时长 0:11",
+          "metrics": {
+            "play": 2,
+            "danmaku": 0,
+            "favorites": 0
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1vE2szFEsf",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "眼巴巴追妻的 夏飞雪 ，悦儿什么时候才能多看我一眼？#新聊斋# 常华森 #张淼怡",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 在那河畔的少年",
+          "publishTimeBJT": "2026-12-31 19:33",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1vE2szFEsf",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/30e04abbf403b39bc360d1a571220fa201d4358e.jpg"
+          ],
+          "mediaLabel": "时长 1:1",
+          "metrics": {
+            "play": 87,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1zu2szKEHQ",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "【新聊斋】 夏飞雪 的恶咒发作口中叫着喜悦，醒来天塌了，遇到的臭道士要拜自己为师，现在轮到 夏飞雪 追着喜悦徒弟了",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 猫贪余温QWE",
+          "publishTimeBJT": "2026-12-31 19:10",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1zu2szKEHQ",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/fac2a6452471393a5bc7f2a0c607b08092384400.jpg"
+          ],
+          "mediaLabel": "时长 2:4",
+          "metrics": {
+            "play": 378,
+            "danmaku": 0,
+            "favorites": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1fa2xzgEok",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "2026 常华森 角色路透混剪",
+          "summary": "转眼2026年就要过去啦，这一年月鳞播出，进组红月，进组荼蘼，美人余播出，进组八尾，古乐播出，聊斋播出。对森森和我们来说，都是充实的一年。 最后一天啦，用2.5次混剪小小的回顾一下森森今年播出及进组的角色吧。 2027年期待好演员常华森为我们带来更多的惊喜～",
+          "platform": "B站",
+          "account": "UP主 起床攀月亮",
+          "publishTimeBJT": "2026-12-31 16:10",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1fa2xzgEok",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/a5764f5a893ecb5db1b9b05b6b77171dc289cf6b.jpg"
+          ],
+          "mediaLabel": "时长 2:42",
+          "metrics": {
+            "play": 64,
+            "danmaku": 0,
+            "favorites": 7
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "千晓",
+            "美人余",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5382147978299234",
           "schemaVersion": 2,
@@ -6755,6 +7168,21 @@
   ],
   "events": [
     {
+      "id": "evt-cloud-1798718394324-0dr",
+      "title": "#新聊斋观后感#",
+      "status": "最新动态",
+      "credibility": "粉丝记录",
+      "type": "公开活动",
+      "date": "2026-12-30",
+      "dateDisplay": "2026-12-30",
+      "deadlineBJT": "",
+      "city": "以官宣为准",
+      "venue": "@追星第一线",
+      "requirement": "新聊斋 我的评分： #新聊斋观后感# #新聊斋# 老版聊斋单元剧最大的遗憾，是一个故事讲完，人物也就散了，观众记住了几个片段，却记不住一部完整的剧。这版《新聊斋》显然意识到了这个问题，它用“主线加单元”的结构做了一次升级。夏飞雪是出身捉妖世家的年轻捉妖师，喜悦是修行百年的白狐，一个持剑、一个化形，起初是追捕与被追捕的关系，却因为一桩古寺奇案被迫结伴，此后一路穿行市井、荒寺与古墓，在六个单元里充当见证者和参与者。 这种公路剧式的推进方式很聪明。每个单元独立成篇，新观众随时可以从任意一段入坑，不必补前情；而两位主角的身世、家族旧怨和彼此关系又在单元之间缓慢累积，追完一个故事，还会惦记下一段路上他们会怎样。六到七集的体量也控制得克制，冲突、反转和情感落点都在有限篇幅里完成，追剧没有负担。结构创新之外，它还让“人妖同行”本身成为主题线索：每到一处，两人都要重新面对同一个问题，妖一定是恶的吗，人是否有时比妖更可怕。 也正因为主线和单元彼此滋养，这部剧才区别于传统的短篇集，让人愿意跟着两位主角走完六段旅程。",
+      "entryUrl": "https://m.weibo.cn/detail/5381624747524109",
+      "changes": "自动同步（2026-12-31 19:59）"
+    },
+    {
       "id": "evt-cloud-1798365378043-4nm",
       "title": "#常华森带自己的狗一起追新聊斋#",
       "status": "最新动态",
@@ -7063,7 +7491,7 @@
           28,
           34
         ],
-        "status": "热播中",
+        "status": "已播完",
         "highlight": "鬼魅迷局与家族咒印线索浮现"
       },
       {
@@ -7072,11 +7500,11 @@
           35,
           40
         ],
-        "status": "即将上线",
+        "status": "热播中",
         "highlight": "终章高潮，破除宿命与归属感收束"
       }
     ],
-    "airedEpisodes": 31
+    "airedEpisodes": 35
   },
   "checkins": {
     "tasks": [
@@ -7143,6 +7571,26 @@
     }
   },
   "archive": [
+    {
+      "id": "arch-cloud-1798718394324-qqf",
+      "type": "高清图",
+      "roleTag": "夏飞雪·新聊斋",
+      "credibility": "粉丝记录",
+      "title": "2026 常华森 角色路透混剪",
+      "platform": "B站",
+      "account": "UP主 起床攀月亮",
+      "date": "2026-12-31",
+      "url": "https://www.bilibili.com/video/BV1fa2xzgEok",
+      "highlight": "转眼2026年就要过去啦，这一年月鳞播出，进组红月，进组荼蘼，美人余播出，进组八尾，古乐播出，聊斋播出。对森森和我们来说，都是充实的一年。 最后一天啦，用2.5次混剪小小的回顾一下森森今年播出及进组的角色吧。 2027年期待好演员常华森为我们带来更多的惊喜～",
+      "clipTips": "点击原链接查看完整内容",
+      "tags": [
+        "夏飞雪",
+        "千晓",
+        "美人余",
+        "B站"
+      ],
+      "favorited": false
+    },
     {
       "id": "arch-cloud-1798365378043-cgw",
       "type": "访谈/直播",
