@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798746380657,
-    "lastCutoffBJT": "2027-01-01 03:46 (北京时间)",
-    "lastRefreshAddedCount": 14,
+    "lastCutoffMs": 1798774578007,
+    "lastCutoffBJT": "2027-01-01 11:36 (北京时间)",
+    "lastRefreshAddedCount": 4,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,7 +83,7 @@
   "digests": [
     {
       "date": "2027-01-01",
-      "cutoffTimeBJT": "2027-01-01 03:46 (北京时间)",
+      "cutoffTimeBJT": "2027-01-01 11:36 (北京时间)",
       "windowDescription": "覆盖 2026-12-31 03:46 至 2027-01-01 03:46",
       "hasReliableNewItems": true,
       "topSummary": [
@@ -96,6 +96,134 @@
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "bili-BV11C2bzbEYj",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "”明知人妖殊途，捉妖师仍护狐妖徒弟闯过死战，此生只求与你携手走遍人间“",
+          "summary": "BGM:一吻天荒/无情画",
+          "platform": "B站",
+          "account": "UP主 晴沫恋雪",
+          "publishTimeBJT": "2027-01-01 09:00",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV11C2bzbEYj",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/daa528f52b2e12e105605f27d36d16a12bd7048a.jpg"
+          ],
+          "mediaLabel": "时长 3:56",
+          "metrics": {
+            "play": 71,
+            "danmaku": 0,
+            "favorites": 3
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV18q2bzYEpA",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "2026 常华森 已播剧盘点",
+          "summary": "2026很圆满，2027继续走花路叭～",
+          "platform": "B站",
+          "account": "UP主 东义郡慈",
+          "publishTimeBJT": "2027-01-01 00:37",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV18q2bzYEpA",
+          "images": [
+            "https://i1.hdslb.com/bfs/archive/b7e39896bd99f5883504741a72eb85210eb12e5c.jpg"
+          ],
+          "mediaLabel": "时长 1:19",
+          "metrics": {
+            "play": 144,
+            "danmaku": 0,
+            "favorites": 3
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "千晓",
+            "美人余"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1S52tz8EE8",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "直至世界终结 只剩我和你.【新聊斋】",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 暴躁狗姐",
+          "publishTimeBJT": "2026-12-31 20:46",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1S52tz8EE8",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/1ab4ad3fe964dc743fa98c863f289a5604e43bd5.jpg"
+          ],
+          "mediaLabel": "时长 0:31",
+          "metrics": {
+            "play": 130,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1Nk2SzDEZN",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "【 常华森夏飞雪 】20261229新聊斋剧宣直播 常华森 cut",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 森刻记录",
+          "publishTimeBJT": "2026-12-31 14:29",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1Nk2SzDEZN",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/678fcb1fdf84f7c19f405062eaf7448a5026212c.jpg"
+          ],
+          "mediaLabel": "时长 3:20",
+          "metrics": {
+            "play": 190,
+            "danmaku": 0,
+            "favorites": 3
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5382355994019548",
           "schemaVersion": 2,
