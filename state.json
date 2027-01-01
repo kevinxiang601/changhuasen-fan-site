@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798805957188,
-    "lastCutoffBJT": "2027-01-01 20:19 (北京时间)",
-    "lastRefreshAddedCount": 15,
+    "lastCutoffMs": 1798836155356,
+    "lastCutoffBJT": "2027-01-02 04:42 (北京时间)",
+    "lastRefreshAddedCount": 5,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -81,6 +81,185 @@
     }
   ],
   "digests": [
+    {
+      "date": "2027-01-02",
+      "cutoffTimeBJT": "2027-01-02 04:42 (北京时间)",
+      "windowDescription": "覆盖 2027-01-01 04:42 至 2027-01-02 04:42",
+      "hasReliableNewItems": true,
+      "topSummary": [
+        "🔥 热门看点（283回复）：🎁 5个🧋 聊斋今天超点，森毛 7.4w☁bc 宣传也尽力了！希望常华森越来越好吧 · "
+      ],
+      "urgentDeadlines": [
+        "📺 今晚 18:00《新聊斋》双更",
+        "⏰ 微博之夜今日票 23:59 清零"
+      ],
+      "items": [
+        {
+          "id": "wb-5382503923189601",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋#",
+          "summary": "岁换新章，元旦安康！一路风波不歇，幸得彼此相伴，“风花雪悦”祝各位“斋主”新岁无坎，万事称心~ @腾讯视频 ，独家热播。 #小鹅陪你共团圆# 领衔主演（按姓氏笔画排序）： @张淼怡 @常华森",
+          "platform": "微博",
+          "account": "@新聊斋官微",
+          "publishTimeBJT": "2027-01-01 11:00",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382503923189601",
+          "images": [
+            "https://wx2.sinaimg.cn/orj360/008GnCRcly1ikklflg4lgj33uw2klb2g.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 60,
+            "comments": 146,
+            "likes": 2104
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "小鹅陪你共团圆"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382627341109117",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#新聊斋#",
+          "summary": "- 夏飞雪 🍃🗡️ #新聊斋# ｜常华森",
+          "platform": "微博",
+          "account": "@塑料河",
+          "publishTimeBJT": "2027-01-01 19:10",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382627341109117",
+          "images": [
+            "https://wx4.sinaimg.cn/orj360/007HnZt0gy1iklf6xdy4gj31xg2klnph.jpg",
+            "https://wx1.sinaimg.cn/orj360/007HnZt0gy1iklf6nbu5ij31xg2klqv9.jpg",
+            "https://wx3.sinaimg.cn/orj360/007HnZt0gy1iklf66zo2gj31xg2kle85.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 81,
+            "comments": 22,
+            "likes": 246
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382666494676404",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "@kapikapu 分享",
+          "summary": "夏飞雪的命不是女主拿命换的啊 是白竹差点掐死自己的女儿，血溅到了龙骨上才使女主强行化龙（P2），害得自己女儿只能活三年。 白竹在害了一堆百姓、夏家人和自己女儿的情况下，因为自己和老公的爱情故事圆满了，心情大好，大发慈悲原谅夏家人化解怨气解咒（P3）。百姓和夏家全族都是这对爱情的play一环啊！ 真的是祸害遗千年啊。",
+          "platform": "微博",
+          "account": "@kapikapu",
+          "publishTimeBJT": "2027-01-01 21:46",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382666494676404",
+          "images": [
+            "https://wx2.sinaimg.cn/orj360/005w50cygy1ikli595shgj30sf0yzn2w.jpg",
+            "https://wx1.sinaimg.cn/orj360/005w50cygy1ikli58bwacj30rl0zon4y.jpg",
+            "https://wx1.sinaimg.cn/orj360/005w50cygy1ikli9h2husj30ss123tgc.jpg"
+          ],
+          "mediaLabel": "3图",
+          "metrics": {
+            "reposts": 60,
+            "comments": 31,
+            "likes": 288
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "douban-510518298",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "🎁 5个🧋 聊斋今天超点，森毛 7.4w☁bc 宣传也尽力了！希望常华森越来越好吧",
+          "summary": "",
+          "platform": "豆瓣",
+          "account": "豆瓣无定岛",
+          "publishTimeBJT": "2027-01-02 00:33",
+          "actualDate": "2027-01-02",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.douban.com/group/topic/510518298/",
+          "metrics": {
+            "replies": 283
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1BB2DzGE6e",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "捉妖师的职责就是“盯妖”啊～#新聊斋 #张淼怡 # 常华森 #喜悦 # 夏飞雪",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 爱浪少年",
+          "publishTimeBJT": "2026-12-31 11:59",
+          "actualDate": "2026-12-31",
+          "isDelayed": true,
+          "originalDate": "2026-12-31",
+          "url": "https://www.bilibili.com/video/BV1BB2DzGE6e",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/348cd10765c7f514d99c073ca5b5dc0dc4d2e5c5.jpg"
+          ],
+          "mediaLabel": "时长 0:40",
+          "metrics": {
+            "play": 386,
+            "danmaku": 0,
+            "favorites": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "cutoffTimeBJT": "2027-01-01 20:19 (北京时间)",
@@ -8631,7 +8810,7 @@
         "highlight": "终章高潮，破除宿命与归属感收束"
       }
     ],
-    "airedEpisodes": 37
+    "airedEpisodes": 35
   },
   "checkins": {
     "tasks": [
