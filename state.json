@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798774578007,
-    "lastCutoffBJT": "2027-01-01 11:36 (北京时间)",
-    "lastRefreshAddedCount": 4,
+    "lastCutoffMs": 1798805957188,
+    "lastCutoffBJT": "2027-01-01 20:19 (北京时间)",
+    "lastRefreshAddedCount": 15,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,19 +83,525 @@
   "digests": [
     {
       "date": "2027-01-01",
-      "cutoffTimeBJT": "2027-01-01 11:36 (北京时间)",
+      "cutoffTimeBJT": "2027-01-01 20:19 (北京时间)",
       "windowDescription": "覆盖 2026-12-31 03:46 至 2027-01-01 03:46",
       "hasReliableNewItems": true,
       "topSummary": [
-        "🌟 常华森本人（01-01 00:45）：「一起开启新的一年吧🔛」",
-        "🎬 工作室更新（7图）：Yes，sir！Yes，森！Yes，2027！✌🏻 @常华森 新的一年，继续一起Lucky Seven！晚安💛",
-        "🔥 热门看点（792赞）：#新聊斋# · 那些只属于喜悦 @张淼怡 与夏飞雪 @常华森 的美好反复浮现，命运翻涌波澜，盼时光倒流，回到并肩之时，"
+        "🌟 常华森本人（12-31 20:48）：「祝愿伟大祖国繁荣昌盛、国泰民安！」",
+        "🎬 工作室更新（6图）：耶咦耶咦耶咦耶啊喔↓♫新的一年这个 @常华森 喊耶喊得有点太大声了📢📢📢",
+        "🔥 热门看点（3.2万赞）：#小鹅陪你共团圆# · 时序更新，迎光向前。 新的一年，是谁这么幸运？原来就是你呀！元旦快乐 @腾讯视频 敬请期待。"
       ],
       "urgentDeadlines": [
         "📺 今晚 18:00《新聊斋》双更",
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5382564539534850",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "工作室最新动态",
+          "summary": "耶咦耶咦耶咦耶啊喔↓♫新的一年这个 @常华森 喊耶喊得有点太大声了📢📢📢",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2027-01-01 15:00",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382564539534850",
+          "images": [
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikl83vce5ej317q1tlb29.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjpgy1ikl83wdgb8j310g1iob0g.jpg",
+            "https://wx1.sinaimg.cn/orj360/008gyNjpgy1ikl83tvc3dj31421o3qri.jpg"
+          ],
+          "mediaLabel": "6图",
+          "metrics": {
+            "reposts": 487,
+            "comments": 451,
+            "likes": 3597
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382520235365461",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪雪条补给站#",
+          "summary": "♾️ #常华森夏飞雪雪条补给站# 站在命运的齿轮上，看着夏飞雪和千晓两个小苦瓜，眼睛开始生产出一些咸的水来💧 @常华森",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2027-01-01 12:04",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382520235365461",
+          "images": [
+            "https://wx2.sinaimg.cn/orj480/008gyNjpgy1ikl30o16sgj31400mjk2g.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 249,
+            "comments": 205,
+            "likes": 1863
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪雪条补给站",
+            "新聊斋",
+            "夏飞雪",
+            "千晓"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382300856488262",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "工作室最新动态",
+          "summary": "2026🔜2027常华森宇宙跨年派对时刻！参加此次派对的有🙌 枯飒大妖🔥旱魃 王牌律师🏆焦旭 清冷乐灵🪕千晓 捉妖天菜❄️夏飞雪 洒脱暖男☀️梁思源 心动狙击🔫壁虎 浪漫治愈✂️左文思 见习掌柜🧮张燧 以及❗️新年领跨 @常华森 👏🏻👏🏻👏🏻 回望2026，是演员常华森深耕打磨、稳步向上、满心充盈的一程 盼2027继续「常」得所愿，「常」有收获，「常」能相见！和每一份新的际遇一起，奔赴下一程华光✨2027新年快乐🎈",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-31 21:33",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382300856488262",
+          "images": [
+            "https://wx2.sinaimg.cn/orj360/008gyNjply1ikkdrmntxuj38491ni7wq.jpg",
+            "https://wx4.sinaimg.cn/orj360/008gyNjply1ikkdspea96j30u0140djs.jpg"
+          ],
+          "mediaLabel": "视频 · 2图",
+          "metrics": {
+            "reposts": 467,
+            "comments": 485,
+            "likes": 2212
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪",
+            "千晓"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382289992717737",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#你好2027#",
+          "summary": "愿祖国风调雨顺、国泰民安，愿大家岁岁平安、喜气洋洋！ #你好2027# #祝祖国时和岁稔物阜民丰# // @常华森 :祝愿伟大祖国繁荣昌盛、国泰民安！",
+          "platform": "微博",
+          "account": "@常华森Waston工作室",
+          "publishTimeBJT": "2026-12-31 20:49",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382289992717737",
+          "images": [],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 13,
+            "comments": 17,
+            "likes": 315
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "你好2027",
+            "祝祖国时和岁稔物阜民丰",
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382289715888821",
+          "schemaVersion": 2,
+          "category": "本人及工作室更新",
+          "credibility": "官宣",
+          "isOfficialAuthor": true,
+          "isSelf": true,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#你好2027#",
+          "summary": "祝愿伟大祖国繁荣昌盛、国泰民安！",
+          "platform": "微博",
+          "account": "@常华森",
+          "publishTimeBJT": "2026-12-31 20:48",
+          "actualDate": "2026-12-31",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382289715888821",
+          "images": [],
+          "mediaLabel": "",
+          "metrics": {
+            "reposts": 274,
+            "comments": 1016,
+            "likes": 6004
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "你好2027",
+            "祝祖国时和岁稔物阜民丰",
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382488834968755",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#小鹅陪你共团圆#",
+          "summary": "时序更新，迎光向前。 新的一年，是谁这么幸运？原来就是你呀！元旦快乐 @腾讯视频 敬请期待。 领衔主演（按姓氏笔画排序）：白梦妍（白鹿） @白鹿my 高海宁 @高海寧 常华森 @常华森 特别出演（按姓氏笔画排序）：彭冠英 @彭冠英 腾讯视频预约： 微博预约： 开到荼蘼",
+          "platform": "微博",
+          "account": "@开到荼蘼官微",
+          "publishTimeBJT": "2027-01-01 10:00",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382488834968755",
+          "images": [
+            "https://wx1.sinaimg.cn/orj480/009YPzgYly1ikj3hfaulgj30u6148wut.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 1223,
+            "comments": 1967,
+            "likes": 31574
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "小鹅陪你共团圆",
+            "开到荼蘼",
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382526812291318",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#八尾#",
+          "summary": "长生库小分队合体给大家送元旦祝福啦，请注意查收！新岁已至，同行搭档继续并肩，愿大家所念皆有归处，所行皆遇微光！ #元旦# #小鹅陪你共团圆# 领衔主演（按姓氏笔画排序）：陈鑫海 @陈鑫海Ocean 常华森 @常华森 特别出演（按姓氏笔画排序）：孔雪儿 @孔雪儿 李治良 @治良治良李治良 腾讯视频预约： 微博预约： 八尾",
+          "platform": "微博",
+          "account": "@八尾官微",
+          "publishTimeBJT": "2027-01-01 12:30",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382526812291318",
+          "images": [
+            "https://wx4.sinaimg.cn/orj480/009c4H3ily1ikkhnajymzj30u0141kah.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 57,
+            "comments": 191,
+            "likes": 4761
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "八尾",
+            "元旦",
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382559640064182",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪12月男性角色冠军#",
+          "summary": "恭喜由 @常华森 饰演的“夏飞雪”获 #腾讯娱乐12月影响力排行# 男性角色热度冠军！ @常华森Waston工作室 @常华森粉丝后援会",
+          "platform": "微博",
+          "account": "@腾讯娱乐",
+          "publishTimeBJT": "2027-01-01 14:41",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382559640064182",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/bdafef81ly1ikl7jqfwl3j20u01p4ave.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 133,
+            "comments": 121,
+            "likes": 934
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪12月男性角色冠军",
+            "腾讯娱乐12月影响力排行",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381937721770595",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "@yl哒哒哒 分享",
+          "summary": "我对新聊斋编剧好无力你ooc了知道吗。。。 喜悦不可能做出捅夏飞雪之后给她扔在那不闻不问，一定要强行虐心互捅追妻火葬场就这么篡改人设我替风花雪悦心痛啊。。。 把那个舍己救人善良心软懵懂饭不失智的喜悦还给我，把那个救济苍生坚守本心有爱就不怕的夏飞雪还给我，把爱得天崩地裂海枯石烂的我产的人设还给我，把夏飞雪写的信还给我。。。。 我和淼森都被沙琪玛和瘪暗陷害了。。。",
+          "platform": "微博",
+          "account": "@yl哒哒哒",
+          "publishTimeBJT": "2026-12-30 21:30",
+          "actualDate": "2026-12-30",
+          "isDelayed": true,
+          "originalDate": "2026-12-30",
+          "url": "https://m.weibo.cn/detail/5381937721770595",
+          "images": [
+            "https://wx3.sinaimg.cn/orj360/006wTSVXgy1ikj7u1abg2g306w06o4m2.gif"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 15,
+            "comments": 22,
+            "likes": 306
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382534721705109",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": true,
+          "title": "@花花花要晕呐 分享",
+          "summary": "不是常华森粉丝发什么神经，一点打开热搜就是他们在那祥林嫂？平时卖🍵说想赘流量花的男主现在又在埋剧？人米古月屁事多 粉丝不满意踩自己角色完事，踩剧向来是大忌，更何况是别人的大女主剧，配角还作妖。",
+          "platform": "微博",
+          "account": "@花花花要晕呐",
+          "publishTimeBJT": "2027-01-01 13:02",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382534721705109",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/68fff2b0gy1ikl4oqejbkj210o1qiqba.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 0,
+            "comments": 29,
+            "likes": 282
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "douban-510461998",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "夏飞雪拿了🪿12月站内男性角色影响力热度top1",
+          "summary": "",
+          "platform": "豆瓣",
+          "account": "聊斋",
+          "publishTimeBJT": "2027-01-01 14:48",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.douban.com/group/topic/510461998/",
+          "metrics": {
+            "replies": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1Jg2izNEQG",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "明戳戳献殷勤想扶喜悦的 夏飞雪 #新聊斋# 常华森 #张淼怡",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 在那河畔的少年",
+          "publishTimeBJT": "2027-01-01 18:49",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1Jg2izNEQG",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/78cb6de6bc3319d88ed9b7a3ae14adf92a73cb11.jpg"
+          ],
+          "mediaLabel": "时长 1:16",
+          "metrics": {
+            "play": 196,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV13c2YzyEtL",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "飞雪 ，要不看看这个徒弟咋样！｜捉鬼师喊捉妖师师父吗？！有点意思。（别管我了，已经被新聊斋剧情逼疯了，让我浅浅磕一口）",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 钟爱甜妹的一生",
+          "publishTimeBJT": "2027-01-01 09:37",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV13c2YzyEtL",
+          "images": [
+            "https://i2.hdslb.com/bfs/archive/6d2513c609a5253d03abe532063a07b57654afe1.jpg"
+          ],
+          "mediaLabel": "时长 3:19",
+          "metrics": {
+            "play": 445,
+            "danmaku": 0,
+            "favorites": 9
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1A12SzUE2W",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "同一个动作品出两种风味",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 括号杀我",
+          "publishTimeBJT": "2026-12-31 14:06",
+          "actualDate": "2026-12-31",
+          "isDelayed": true,
+          "originalDate": "2026-12-31",
+          "url": "https://www.bilibili.com/video/BV1A12SzUE2W",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/c61ece765f2df739b2bbf1e5d2d5c466cbac4d60.jpg"
+          ],
+          "mediaLabel": "时长 0:6",
+          "metrics": {
+            "play": 250,
+            "danmaku": 0,
+            "favorites": 5
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1sW2DzQE6o",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "title": "纯爱捉妖师&百年狐妖，爱上仇人之女情不自禁， 夏飞雪 不要太爱了",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 元気挖宝酱",
+          "publishTimeBJT": "2026-12-31 13:43",
+          "actualDate": "2026-12-31",
+          "isDelayed": true,
+          "originalDate": "2026-12-31",
+          "url": "https://www.bilibili.com/video/BV1sW2DzQE6o",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/88404fce111b33f5ad93818de209828a1268d715.jpg"
+          ],
+          "mediaLabel": "时长 1:1",
+          "metrics": {
+            "play": 1797,
+            "danmaku": 0,
+            "favorites": 26
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "bili-BV11C2bzbEYj",
           "schemaVersion": 2,
@@ -8112,7 +8618,7 @@
           28,
           34
         ],
-        "status": "热播中",
+        "status": "已播完",
         "highlight": "鬼魅迷局与家族咒印线索浮现"
       },
       {
@@ -8121,11 +8627,11 @@
           35,
           40
         ],
-        "status": "即将上线",
+        "status": "热播中",
         "highlight": "终章高潮，破除宿命与归属感收束"
       }
     ],
-    "airedEpisodes": 33
+    "airedEpisodes": 37
   },
   "checkins": {
     "tasks": [
