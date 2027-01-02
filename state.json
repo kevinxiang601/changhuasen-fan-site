@@ -3,9 +3,9 @@
     "siteName": "飞雪小筑 · 常华森花生追星手账",
     "fandomName": "花生",
     "birthday": "09-06",
-    "lastCutoffMs": 1798836155356,
-    "lastCutoffBJT": "2027-01-02 04:42 (北京时间)",
-    "lastRefreshAddedCount": 5,
+    "lastCutoffMs": 1798859484529,
+    "lastCutoffBJT": "2027-01-02 11:11 (北京时间)",
+    "lastRefreshAddedCount": 6,
     "autoScheduleNote": "云端每天 09:00 / 21:00 自动抓取并发布"
   },
   "officialPortals": [
@@ -83,7 +83,7 @@
   "digests": [
     {
       "date": "2027-01-02",
-      "cutoffTimeBJT": "2027-01-02 04:42 (北京时间)",
+      "cutoffTimeBJT": "2027-01-02 11:11 (北京时间)",
       "windowDescription": "覆盖 2027-01-01 04:42 至 2027-01-02 04:42",
       "hasReliableNewItems": true,
       "topSummary": [
@@ -94,6 +94,199 @@
         "⏰ 微博之夜今日票 23:59 清零"
       ],
       "items": [
+        {
+          "id": "wb-5382136471495303",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "粉丝记录",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森#",
+          "summary": "厂花暗河转开机时的颜值一直是个谜 @常华森",
+          "platform": "微博",
+          "account": "@默梨li",
+          "publishTimeBJT": "2026-12-31 10:39",
+          "actualDate": "2026-12-31",
+          "isDelayed": true,
+          "originalDate": "2026-12-31",
+          "url": "https://m.weibo.cn/detail/5382136471495303",
+          "images": [
+            "https://wx4.sinaimg.cn/orj360/008A7vj6gy1ikjuxzjzifj31ih29p7wi.jpg",
+            "https://wx3.sinaimg.cn/orj360/008A7vj6gy1ikjuxzlmoej31p42jonpe.jpg",
+            "https://wx1.sinaimg.cn/orj360/008A7vj6gy1ikjuxzlo40j31p42joqv6.jpg"
+          ],
+          "mediaLabel": "9图",
+          "metrics": {
+            "reposts": 160,
+            "comments": 160,
+            "likes": 185
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5381853647212440",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": false,
+          "hideRedundantTitle": false,
+          "title": "#常华森夏飞雪#",
+          "summary": "榜上唯一一个第一次播S级一番男主剧的人☝🏻森毛牛逼 #常华森夏飞雪# 常华森",
+          "platform": "微博",
+          "account": "@-哗然-",
+          "publishTimeBJT": "2026-12-30 15:56",
+          "actualDate": "2026-12-30",
+          "isDelayed": true,
+          "originalDate": "2026-12-30",
+          "url": "https://m.weibo.cn/detail/5381853647212440",
+          "images": [
+            "https://wx1.sinaimg.cn/orj360/008yqG7yly1ikiyfjfxkij31fl1wrgz5.jpg"
+          ],
+          "mediaLabel": "1图",
+          "metrics": {
+            "reposts": 24,
+            "comments": 8,
+            "likes": 302
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森夏飞雪",
+            "夏飞雪"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "wb-5382575259912522",
+          "schemaVersion": 2,
+          "category": "剧综与幕后花絮",
+          "credibility": "媒体报道",
+          "isOfficialAuthor": false,
+          "isSelf": false,
+          "isShortQuote": true,
+          "hideRedundantTitle": true,
+          "title": "@徒手劈香蕉 分享",
+          "summary": "哈哈哈哈哈常华森你也在看大芒果嘛，怎么用的青稚语音bgm，我笑晕了🤣",
+          "platform": "微博",
+          "account": "@徒手劈香蕉",
+          "publishTimeBJT": "2027-01-01 15:43",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://m.weibo.cn/detail/5382575259912522",
+          "images": [
+            "https://wx2.sinaimg.cn/orj480/dfc0c44ely1ikl9blysy4j20u0140q4s.jpg"
+          ],
+          "mediaLabel": "视频",
+          "metrics": {
+            "reposts": 13,
+            "comments": 11,
+            "likes": 162
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "douban-510533501",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "这里有没有非常了解常华森的粉丝",
+          "summary": "",
+          "platform": "豆瓣",
+          "account": "聊斋",
+          "publishTimeBJT": "2027-01-02 10:01",
+          "actualDate": "2027-01-02",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.douban.com/group/topic/510533501/",
+          "metrics": {
+            "replies": 8
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "常华森"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1SN2vzUEX7",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "判官看出 夏飞雪 寿数将近，难道真的无法挽回吗？#新聊斋 # 常华森 #张淼怡 #宋祖儿 #陈小纭",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 爱浪少年",
+          "publishTimeBJT": "2027-01-01 22:05",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1SN2vzUEX7",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/77d1bb2911c9969431a67c3d3ea123b0c8583d3e.jpg"
+          ],
+          "mediaLabel": "时长 0:30",
+          "metrics": {
+            "play": 343,
+            "danmaku": 0,
+            "favorites": 1
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
+        {
+          "id": "bili-BV1JM2ezfEnx",
+          "schemaVersion": 2,
+          "category": "粉丝原创与社交平台讨论",
+          "credibility": "粉丝记录",
+          "title": "【 常华森 】2027继续喜欢！",
+          "summary": "",
+          "platform": "B站",
+          "account": "UP主 吐司遇森森_",
+          "publishTimeBJT": "2027-01-01 15:35",
+          "actualDate": "2027-01-01",
+          "isDelayed": false,
+          "originalDate": "",
+          "url": "https://www.bilibili.com/video/BV1JM2ezfEnx",
+          "images": [
+            "https://i0.hdslb.com/bfs/archive/dc07d1a103bd4411f355271a4ed8abcf83ef2b1a.jpg"
+          ],
+          "mediaLabel": "时长 0:25",
+          "metrics": {
+            "play": 121,
+            "danmaku": 0,
+            "favorites": 2
+          },
+          "sourceNote": "",
+          "mergedPlatforms": [],
+          "tags": [
+            "新聊斋",
+            "夏飞雪",
+            "B站"
+          ],
+          "clipHighlight": ""
+        },
         {
           "id": "wb-5382503923189601",
           "schemaVersion": 2,
